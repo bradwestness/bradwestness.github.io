@@ -33,6 +33,7 @@ Everyone on those threads wanted the exact same thing I did: I want to walk into
 
 {% include figure.html 
     filename="xkcd-wisdom-of-the-ancients.png" 
+    link="https://xkcd.com/979/" 
     alt="Never have I felt so close to another soul and yet so helplessly alone, as when I Google an error and there's one result: a thread by someone with the same problem and no answer, last posted to in 2003. A person violently shakes a computer monitor yelling: 'Who were you, DenverCoder9? What did you see?!'" 
     description="“Wisdom of the Ancients” by Randall Munroe (xkcd.com/979), licensed under CC BY-NC 2.5." 
 %}
