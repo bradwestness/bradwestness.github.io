@@ -70,12 +70,12 @@ Panels are a versioned JSON UI schema instead of UI code the plugin runs, which 
 
 ## Get the Nightly
 
-The `nightly` image is published automatically whenever main passes the full test suite and both platform image checks, for amd64 and arm64. The package is public, so there's nothing to authenticate. There's also a pinned alpha release (`v1.0.0-alpha.6`) if you'd rather not follow main.
+There's one channel until 1.0, and it's `nightly`. Whenever main passes the full test suite and both platform image checks, the `nightly` image (amd64 and arm64) is published, and the downloads on the [nightly release](https://github.com/openwebide/openwebide/releases/tag/nightly) are refreshed to match. The package is public, so there's nothing to authenticate.
 
-The release assets include a Compose file that pins the alpha. To follow `nightly` instead, drop it in its own directory with a `.env` file next to it:
+Grab the Compose file from that release, drop it in its own directory, and it already points at `nightly`:
 
 ```sh
-echo 'OPENWEBIDE_IMAGE=ghcr.io/openwebide/openwebide:nightly' > .env
+curl -LO https://github.com/openwebide/openwebide/releases/download/nightly/docker-compose.yml
 mkdir -p ~/source
 docker compose pull
 docker compose up -d
