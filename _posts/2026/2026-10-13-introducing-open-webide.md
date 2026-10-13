@@ -9,7 +9,14 @@ image_alt: "The Open WebIDE banner on a dark grid background: a blue house icon 
 
 Local models take a while to respond, and that gets old when you're sitting at your desk watching a spinner. I've been writing about [putting a coding agent on every desk](/2026/08/26/running-qwen3-coder-next-on-bazzite/), [adding a second GPU](/2026/09/07/two-gpus-and-a-bigger-context-window/), and [running a fast model in a sidecar](/2026/09/15/fast-model-in-a-sidecar/). The models keep getting better, but I was still tethered to my desk waiting on them.
 
-What I wanted was to start a task, walk away, and get a notification on my phone when the turn was done. Then I'd pick up where the agent left off from whatever device I had handy, with everything still running on my own hardware. So I built it, and as of this week there are pre-1.0 nightly builds you can run yourself.
+What I wanted was to start a task, walk away, and get a notification on my phone when the turn was done. Then I'd pick up where the agent left off from whatever device I had handy, with everything still running on my own hardware. So I built it, and as of this week there are pre-1.0 nightly builds you can run yourself. I also nerd sniped myself into the classic developer trap of buying a domain name for a hobby project, so it has its own home at [openwebide.com](https://openwebide.com/).
+
+{% include figure.html 
+    filename="xkcd-nerd-sniping.png" 
+    link="https://xkcd.com/356/" 
+    alt="A seven-panel xkcd comic. A stick figure says there's a certain type of brain that's easily disabled: show it an interesting problem and it involuntarily drops everything else to work on it. He has invented a new sport, nerd sniping, and points out a physicist crossing the road. He holds up a sign showing an infinite grid of one-ohm resistors and asking for the equivalent resistance between two marked nodes. The physicist stops to think about it, muttering 'Hmm, interesting', and is hit by a truck. The first stick figure says he will have no part in this, and his friend tells him to make a sign, it's fun." 
+    description="“Nerd Sniping” by Randall Munroe (xkcd.com/356), licensed under CC BY-NC 2.5." 
+%}
 
 ## Why Build It
 
@@ -65,9 +72,10 @@ Panels are a versioned JSON UI schema instead of UI code the plugin runs, which 
 
 The `nightly` image is published automatically whenever main passes the full test suite and both platform image checks, for amd64 and arm64. The package is public, so there's nothing to authenticate. There's also a pinned alpha release (`v1.0.0-alpha.6`) if you'd rather not follow main.
 
-The release assets include a Compose file. Drop it in its own directory, then:
+The release assets include a Compose file that pins the alpha. To follow `nightly` instead, drop it in its own directory with a `.env` file next to it:
 
 ```sh
+echo 'OPENWEBIDE_IMAGE=ghcr.io/openwebide/openwebide:nightly' > .env
 mkdir -p ~/source
 docker compose pull
 docker compose up -d
