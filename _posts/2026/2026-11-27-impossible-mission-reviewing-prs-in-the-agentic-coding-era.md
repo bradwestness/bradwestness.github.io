@@ -71,7 +71,7 @@ The scene that stuck with me wasn't a stunt. Ethan Hunt corners Owen Davian (Phi
 
 > The pleasure of Buzby's company is what I most enjoy. He put a tack on Miss Yancy's chair when she called him a horrible boy. At the end of the month he was flinging two kittens across the width of the room. I count on his schemes to reveal the way to escape my gloom.
 
-{% include figure.html filename="mi3-davian-reads-the-card.jpg" alt="A low-angle still from Mission: Impossible III. Owen Davian, a blond man in a white dress shirt and black bow tie, looks down at a small white card covered in text that he holds up beside his face." description="Owen Davian (Philip Seymour Hoffman) reads the card. Still from Mission: Impossible III (Paramount Pictures, 2006)." %}
+{% include figure.html filename="mi3-ethan-voice-changer.jpg" alt="A still from Mission: Impossible III. Ethan Hunt, a dark-haired man in a white dress shirt with an open collar, grimaces with both hands at his throat while testing the voice changer, as the blond head of the Davian mask sits at the edge of the frame." description="Ethan Hunt (Tom Cruise) tests the voice changer on his throat. Still from Mission: Impossible III (Paramount Pictures, 2006)." %}
 
 I remembered it because it was so odd. It reminded me of the pangrams you see in a word processor's font picker, "The quick brown fox jumps over the lazy dog" or "Sphinx of black quartz, judge my vow," except I'd never seen this one anywhere else. The movie only gives it to you in pieces, too: it's cut across three scenes, and Davian breaks off partway through to ask "what the hell is this?" before Ethan tells him to finish. I always wondered whether it was actually phonetically useful or just movie nonsense.
 
