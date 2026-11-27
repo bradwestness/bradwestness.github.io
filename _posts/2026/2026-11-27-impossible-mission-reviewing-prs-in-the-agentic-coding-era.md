@@ -147,7 +147,7 @@ Here's the same poem again, with my KVoiceWalk voice run through KokoClone:
 
 <audio controls preload="none" src="/content/audio/buzby-brad-kokoclone.mp3"></audio>
 
-That's a vastly improved clone. It's the voice I use for the explainer videos now.
+That's a vastly improved clone. It's a voice I can use for the explainer videos now.
 
 One thing neither step changes is pronunciation. Kokoro turns text into phonemes with its own American English pronunciation lexicon before the voice ever gets involved. The voice's numbers control what it sounds like and how it paces itself, and KokoClone only converts audio Kokoro has already pronounced, so neither one picks the vowels. That works out fine for me, since I don't have much of a regional accent to lose. Neal assumed a typical midwestern speaker, and that's more or less what Kokoro assumes too. Someone with a strong accent would get their own timbre with Kokoro's vowels, unless they wrote out the phonemes by hand.
 
@@ -155,4 +155,4 @@ One thing neither step changes is pronunciation. Kokoro turns text into phonemes
 
 The movie is a lot closer to possible than it was in 2006. Twenty seconds of my audio, Kokoro, two open source projects built on it and a home lab got me the voice I narrate the videos with now. The KVoiceWalk voice alone wasn't enough, but with KokoClone on top it got there. It's a little unsettling how little audio that takes now, which is a good reason to only ever do this with your own voice. The live version, a sticker on Ethan's neck swapping voices in real time, is still firmly movie territory.
 
-The voice was only ever a means to an end: I want the explainer videos to sound like a person on the team telling you what changed, and now they do. The videos and the agent interviews are experiments in keeping a team's mental model intact while code gets written faster than anyone can read it, and containerized tests are how I'm trying to keep confidence in the changes up at the same time. None of them is a perfect answer. I think it's worth trying things anyway, and I'm curious to see what comes next.
+The voice was only ever a means to an end: I want the explainer videos to sound like a person on the team telling you what changed, and now they can. The videos and the agent interviews are experiments in keeping a team's mental model intact while code gets written faster than anyone can read it, and containerized tests are how I'm trying to keep confidence in the changes up at the same time. None of them is a perfect answer. I think it's worth trying things anyway, and I'm curious to see what comes next.
