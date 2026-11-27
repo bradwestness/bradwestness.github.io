@@ -119,33 +119,35 @@ I recorded "Please call Stella" three times, plus the first paragraph of the [Ra
 
 Then I ran a walk for each take, which is where the [two-GPU machine](/2026/09/07/two-gpus-and-a-bigger-context-window/) earned its keep. Each run saves a checkpoint whenever its score improves, and I scored all of them against the held-out Rainbow recording. The later checkpoints sounded more like me on the Stella recordings and less like me on new text, which is overfitting, so I kept an early one. It's closer to my voice than the stock voice it started from, but only modestly.
 
-That wasn't the end of it. [KokoClone](https://github.com/Ashish-Patnaik/kokoclone) is a community project that adds zero-shot voice conversion on top of Kokoro. It takes the audio Kokoro produces and converts it to match a short reference recording of the target speaker, with no search step. So I kept my KVoiceWalk voice for the pacing and delivery, then ran its output through KokoClone with one of my Stella recordings as the reference. On the held-out Rainbow recording, similarity jumped from about 0.68 to about 0.89.
-
-My first attempt had a faint background hiss, because the conversion copies the room along with the voice, and my reference recording had a little noise in it. Cleaning the reference with DeepFilterNet3, a neural noise remover, and normalizing its loudness got rid of the hiss and nudged the similarity up a bit more.
-
 ## Me vs. Me
 
-Here is the Buzby poem four ways. The poem was never part of the training audio, so this is a fair test.
+Here is the Buzby poem three ways. The poem was never part of the training audio, so this is a fair test.
 
 Me, reading it myself:
 
 <audio controls preload="none" src="/content/audio/buzby-brad-real.mp3"></audio>
 
+The stock Kokoro voice the walk started from, `am_michael`:
+
+<audio controls preload="none" src="/content/audio/buzby-kokoro-stock.mp3"></audio>
+
 My KVoiceWalk voice in Kokoro:
 
 <audio controls preload="none" src="/content/audio/buzby-brad-kokoro.mp3"></audio>
 
-The stock Kokoro voice the walk started from:
+I was a bit surprised the walk picked `am_michael` as its starting point, because I think some of the other Kokoro voices sound more like me. The KVoiceWalk version sounds like a tweaked `am_michael`. The timing and pacing are a little better than the stock voice, but it doesn't really sound like me, and nobody would mistake it for my real voice. I wasn't satisfied with that.
 
-<audio controls preload="none" src="/content/audio/buzby-kokoro-stock.mp3"></audio>
+## Adding KokoClone
 
-My KVoiceWalk voice run through KokoClone:
+So I tried adding one more step. [KokoClone](https://github.com/Ashish-Patnaik/kokoclone) is a community project that adds zero-shot voice conversion on top of Kokoro. It takes the audio Kokoro produces and converts it to match a short reference recording of the target speaker, with no search step. So I kept my KVoiceWalk voice for the pacing and delivery, then ran its output through KokoClone with one of my Stella recordings as the reference. On the held-out Rainbow recording, similarity jumped from about 0.68 to about 0.89.
+
+My first attempt had a faint background hiss, because the conversion copies the room along with the voice, and my reference recording had a little noise in it. Cleaning the reference with DeepFilterNet3, a neural noise remover, and normalizing its loudness got rid of the hiss and nudged the similarity up a bit more.
+
+Here's the same poem again, with my KVoiceWalk voice run through KokoClone:
 
 <audio controls preload="none" src="/content/audio/buzby-brad-kokoclone.mp3"></audio>
 
-I was a bit surprised the walk picked `am_michael` as its starting point, because I think some of the other Kokoro voices sound more like me. On its own, the KVoiceWalk version sounds like a tweaked `am_michael`. The timing and pacing are a little better than the stock voice, but it doesn't really sound like me, and nobody would mistake it for my real voice.
-
-Running it through KokoClone is a vastly improved clone. It's the voice I use for the explainer videos now.
+That's a vastly improved clone. It's the voice I use for the explainer videos now.
 
 One thing the KVoiceWalk voice can't change is pronunciation. Kokoro turns text into phonemes with its own American English pronunciation lexicon before the voice ever gets involved, so those numbers control what the voice sounds like and how it paces itself, but not which vowels it uses. That works out fine for me, since I don't have much of a regional accent to lose. Neal assumed a typical midwestern speaker, and that's more or less what Kokoro assumes too. Someone with a strong accent would get their own timbre with Kokoro's vowels, unless they wrote out the phonemes by hand.
 
