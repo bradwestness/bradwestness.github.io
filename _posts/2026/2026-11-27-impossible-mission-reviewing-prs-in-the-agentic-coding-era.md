@@ -43,13 +43,13 @@ In a recent review, the agent came back with a long list of findings. I threw ou
 
 The human in the loop matters as much as the agent. A peer who interviews the review agent is vetting the change and building their own picture of how the system fits together, and that shared picture is what a team loses when nobody reads the code. They're also triaging. A review agent will flag something as unvalidated when it just can't see it, like a database script that already ran in prod, and a human with that context can dismiss it in seconds. Without that step, review turns into a slop cannon: a headless agent spraying a million nits across a PR that has almost certainly been through several rounds of agentic review already.
 
-GitHub already has Copilot reviews, but in my experience they leave a lot to be desired. They're noisy with false positives, and they'll claim something won't compile when CI has already built it and run the tests. I've been trying to get the interview approach adopted where I work, and I expect GitHub and the other hosts to ship something like it soon: an independent review instance on every PR that you can question. A review that waits to be asked, and that you can push back on, is more useful than one that posts and walks away. I think that's closer to how review will look from here on than reading every line.
+GitHub already has Copilot reviews, but in my experience they leave a lot to be desired. They're noisy with false positives, and they'll claim something won't compile when CI has already built it and run the tests. I've been trying to get the interview approach adopted where I work. I also expect GitHub and the other hosts to ship something like it soon: an independent review instance on every PR that you can question. A review you can push back on is more useful than one that posts and walks away, and I think that's closer to how review will look from here on than reading every line.
 
 Right now everyone is doing some version of this on their own, in their own agent instances with their own rules and skills. Over the long run I think a shared, persistent review agent that the whole team talks to is worth more. Then there's one set of rules, and whatever it learns about the codebase and the team's decisions sticks around instead of dying with one person's session.
 
 ## Tests Are a Different Problem
 
-Interviewing an agent is about coherence. Tests are about confidence, and about keeping quality engineering up while velocity climbs. Containerized integration tests, with something like [Aspire](https://aspire.dev) spinning up the real database, broker and cache, let you check what a change does against the real system, however big the diff is.
+Interviewing an agent is about coherence. Tests are about confidence, and about keeping quality engineering up while velocity climbs. Containerized integration tests, with something like [Aspire](https://aspire.dev) spinning up the real database, broker and cache, let you check what a change does against real dependencies, however big the diff is.
 
 Before agents, plenty of teams skipped suites like that because they took too long to write and maintain. Agents will write them, so now it's realistic to ask for them on every change. A green suite still doesn't tell anyone on the team how the system fits together, which is why I want both.
 
@@ -59,7 +59,7 @@ The other thing I've been trying for coherence is short explainer videos: thirty
 
 The skill interviews me first about which scenario to highlight, and nothing goes to anyone until I've watched it and approved it. Otherwise I'd be sending people unvetted AI output.
 
-The narration has been the weak spot. Kokoro's stock voices are good, but they sound like stock voices, and a stock voice makes the whole video feel machine-generated, when the point is that a person on the team made it to explain the change. A video demonstrating something I've developed or a system I helped design should sound like me.
+The narration has been the weak spot. Kokoro's stock voices are good, but they sound like stock voices, and that makes the whole video feel machine-generated when the point is that a person on the team made it to explain the change. I work remotely, so what I put out is a big part of how my team knows me, and I want to keep a personal profile on it instead of having it feel zero-shotted by an AI. I also don't want to be what Cory Doctorow calls a [reverse centaur](https://pluralistic.net/2025/12/05/pop-that-bubble/), a Claude puppet clicking whatever the LLM tells me to click. I don't have time to record a narrated demo for every PR, but I still want the video to give a sense that a human was involved. If it's showing something I built or a system I helped design, it should sound like me.
 
 That got me thinking about a scene from _Mission: Impossible III_, which sent me down a rabbit hole that ended with my home lab learning to talk like me.
 
@@ -117,7 +117,7 @@ KVoiceWalk wants 20 to 30 seconds of clean, single-speaker audio. "Please call S
 
 I recorded "Please call Stella" three times, plus the first paragraph of the [Rainbow Passage](https://www.dialectsarchive.com/the-rainbow-passage) once. The Rainbow recording never goes into training. It's held out to check whether the finished voice sounds like me on text it never saw. The recordings came out clean, so all the prep was trimming the silence and converting them to the format KVoiceWalk expects.
 
-Then I ran a walk for each take, which is where the [two-GPU machine](/2026/09/07/two-gpus-and-a-bigger-context-window/) earned its keep. Each run saves a checkpoint whenever its score improves, and I scored all of them against the held-out Rainbow recording. The later checkpoints sounded more like me on the Stella recordings and less like me on new text, which is overfitting, so I kept an early one. It's closer to my voice than the stock voice it started from, but only modestly.
+Then I ran a walk for each take, which is where the [two-GPU machine](/2026/09/07/two-gpus-and-a-bigger-context-window/) earned its keep. Each run saves a checkpoint whenever its score improves, and I scored all of them against the held-out Rainbow recording. The later checkpoints sounded more like me on the Stella recordings and less like me on new text, which is overfitting, so I kept an early one.
 
 ## Me vs. Me
 
@@ -135,13 +135,13 @@ My KVoiceWalk voice in Kokoro:
 
 <audio controls preload="none" src="/content/audio/buzby-brad-kokoro.mp3"></audio>
 
-I was a bit surprised the walk picked `am_michael` as its starting point, because I think some of the other Kokoro voices sound more like me. The KVoiceWalk version sounds like a tweaked `am_michael`. The timing and pacing are a little better than the stock voice, but it doesn't really sound like me, and nobody would mistake it for my real voice. I wasn't satisfied with that.
+I was a bit surprised the walk picked `am_michael` as its starting point, because I think some of the other Kokoro voices sound more like me. The KVoiceWalk version sounds like a tweaked `am_michael`. The timing and pacing are a little closer to mine than the stock voice's, but nobody would mistake it for my real voice. I wasn't satisfied with that.
 
 ## Adding KokoClone
 
-So I tried adding one more step. [KokoClone](https://github.com/Ashish-Patnaik/kokoclone) is a community project that adds zero-shot voice conversion on top of Kokoro. It takes the audio Kokoro produces and converts it to match a short reference recording of the target speaker, with no search step. So I kept my KVoiceWalk voice for the pacing and delivery, then ran its output through KokoClone with one of my Stella recordings as the reference. On the held-out Rainbow recording, similarity jumped from about 0.68 to about 0.89.
+So I added one more step. [KokoClone](https://github.com/Ashish-Patnaik/kokoclone) is a community project that adds zero-shot voice conversion on top of Kokoro. It takes the audio Kokoro produces and converts it to match a short reference recording of the target speaker, with no search step. I kept my KVoiceWalk voice for the pacing and delivery, then ran its output through KokoClone with one of my Stella recordings as the reference. Against the Rainbow recording, similarity jumped from about 0.68 to about 0.89. I'd already used that recording to pick the checkpoint, though, so I trust my ears more than the number.
 
-My first attempt had a faint background hiss, because the conversion copies the room along with the voice, and my reference recording had a little noise in it. Cleaning the reference with DeepFilterNet3, a neural noise remover, and normalizing its loudness got rid of the hiss and nudged the similarity up a bit more.
+My first attempt had a faint background hiss, because the conversion copies the room along with the voice, and my reference recording had a little noise in it. Cleaning the reference with DeepFilterNet3, a neural noise remover, and normalizing its loudness got rid of the hiss.
 
 Here's the same poem again, with my KVoiceWalk voice run through KokoClone:
 
@@ -149,10 +149,10 @@ Here's the same poem again, with my KVoiceWalk voice run through KokoClone:
 
 That's a vastly improved clone. It's the voice I use for the explainer videos now.
 
-One thing the KVoiceWalk voice can't change is pronunciation. Kokoro turns text into phonemes with its own American English pronunciation lexicon before the voice ever gets involved, so those numbers control what the voice sounds like and how it paces itself, but not which vowels it uses. That works out fine for me, since I don't have much of a regional accent to lose. Neal assumed a typical midwestern speaker, and that's more or less what Kokoro assumes too. Someone with a strong accent would get their own timbre with Kokoro's vowels, unless they wrote out the phonemes by hand.
+One thing neither step changes is pronunciation. Kokoro turns text into phonemes with its own American English pronunciation lexicon before the voice ever gets involved. The voice's numbers control what it sounds like and how it paces itself, and KokoClone only converts audio Kokoro has already pronounced, so neither one picks the vowels. That works out fine for me, since I don't have much of a regional accent to lose. Neal assumed a typical midwestern speaker, and that's more or less what Kokoro assumes too. Someone with a strong accent would get their own timbre with Kokoro's vowels, unless they wrote out the phonemes by hand.
 
 ## Twenty Years Later
 
-The movie is a lot closer to possible than it was in 2006. Twenty seconds of my audio, two open source projects and a home lab got me a vastly improved clone of my voice. Kokoro alone wasn't enough, but with KokoClone on top it got there. Cloning a voice from a few sentences was movie magic then, and it's a little unsettling how little audio it takes now, which is a good reason to only ever do this with your own voice. The live version, a sticker on his neck swapping voices in real time, is still firmly movie territory.
+The movie is a lot closer to possible than it was in 2006. Twenty seconds of my audio, Kokoro, two open source projects built on it and a home lab got me the voice I narrate the videos with now. The KVoiceWalk voice alone wasn't enough, but with KokoClone on top it got there. It's a little unsettling how little audio that takes now, which is a good reason to only ever do this with your own voice. The live version, a sticker on Ethan's neck swapping voices in real time, is still firmly movie territory.
 
 The voice was only ever a means to an end: I want the explainer videos to sound like a person on the team telling you what changed, and now they do. The videos and the agent interviews are experiments in keeping a team's mental model intact while code gets written faster than anyone can read it, and containerized tests are how I'm trying to keep confidence in the changes up at the same time. None of them is a perfect answer. I think it's worth trying things anyway, and I'm curious to see what comes next.
