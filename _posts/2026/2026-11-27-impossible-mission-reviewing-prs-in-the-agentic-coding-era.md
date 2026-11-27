@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Impossible Mission: Reviewing PRs in the Agentic Coding Era"
-description: "Nobody reads every line of every pull request anymore, so I've been interviewing agents and making narrated explainers, which led me to the Mission: Impossible III voice-capture poem and to trying to clone my own voice for Kokoro."
+description: "Nobody reads every line of every pull request anymore, so I've been interviewing agents and making narrated explainers, which led me to the Mission: Impossible III voice-capture poem and to cloning my own voice with Kokoro and KokoClone."
 categories: [Software, AI, Home Lab, Film & TV]
 image: content/images/impossible-mission-reviewing-prs.jpg
 image_alt: Owen Davian, in a white dress shirt and black bow tie, looks down at the small card he is holding up to read, in a still from Mission Impossible III.
@@ -61,7 +61,7 @@ The skill interviews me first about which scenario to highlight, and nothing goe
 
 The narration has been the weak spot. Kokoro's stock voices are good, but they sound like stock voices, and a stock voice makes the whole video feel machine-generated, when the point is that a person on the team made it to explain the change. A video demonstrating something I've developed or a system I helped design should sound like me.
 
-That got me thinking about a scene from _Mission: Impossible III_, which sent me down a rabbit hole that ended with my home lab trying to learn to talk like me.
+That got me thinking about a scene from _Mission: Impossible III_, which sent me down a rabbit hole that ended with my home lab learning to talk like me.
 
 ## The Pleasure of Buzby's Company
 
@@ -105,9 +105,9 @@ In 2006 it wasn't how they'd do it. A linguist named Jay, who worked on text-to-
 
 He added that even the best concatenative engines of the day, built from 40 or more hours of one person's recordings, wouldn't sound just like that person. A commenter pointed out that the movie's gadget is closer to voice conversion than text-to-speech, since Ethan does the talking and the device makes him sound like Davian. Jay agreed, but the data problem was the same either way. A few sentences recorded next to a loud party weren't getting anyone anywhere in 2006.
 
-Twenty years later, a few sentences get you further than they used to.
+Twenty years later, a few sentences get you a lot further.
 
-## A Kokoro Voice From 20 Seconds
+## A Voice From 20 Seconds
 
 Kokoro has no built-in voice cloning, but each of its voices is just a small set of numbers that controls timbre and delivery, so you can search for a new set.
 
@@ -119,9 +119,13 @@ I recorded "Please call Stella" three times, plus the first paragraph of the [Ra
 
 Then I ran a walk for each take, which is where the [two-GPU machine](/2026/09/07/two-gpus-and-a-bigger-context-window/) earned its keep. Each run saves a checkpoint whenever its score improves, and I scored all of them against the held-out Rainbow recording. The later checkpoints sounded more like me on the Stella recordings and less like me on new text, which is overfitting, so I kept an early one. It's closer to my voice than the stock voice it started from, but only modestly.
 
+That wasn't the end of it. [KokoClone](https://github.com/Ashish-Patnaik/kokoclone) is a community project that adds zero-shot voice conversion on top of Kokoro. It takes the audio Kokoro produces and converts it to match a short reference recording of the target speaker, with no search step. So I kept my KVoiceWalk voice for the pacing and delivery, then ran its output through KokoClone with one of my Stella recordings as the reference. On the held-out Rainbow recording, similarity jumped from about 0.68 to about 0.89.
+
+My first attempt had a faint background hiss, because the conversion copies the room along with the voice, and my reference recording had a little noise in it. Cleaning the reference with DeepFilterNet3, a neural noise remover, and normalizing its loudness got rid of the hiss and nudged the similarity up a bit more.
+
 ## Me vs. Me
 
-Here is the Buzby poem three ways. The poem was never part of the training audio, so this is a fair test.
+Here is the Buzby poem four ways. The poem was never part of the training audio, so this is a fair test.
 
 Me, reading it myself:
 
@@ -135,12 +139,18 @@ The stock Kokoro voice the walk started from:
 
 <audio controls preload="none" src="/content/audio/buzby-kokoro-stock.mp3"></audio>
 
-I was a bit surprised the walk picked `am_michael` as its starting point, because I think some of the other Kokoro voices sound more like me. The final version sounds like a tweaked `am_michael`. The timing and pacing are a little better than the stock voice, but it doesn't really sound like me, and nobody would mistake it for my real voice.
+My KVoiceWalk voice run through KokoClone:
 
-One thing a new voice can't change is pronunciation. Kokoro turns text into phonemes with its own American English pronunciation lexicon before the voice ever gets involved, so those numbers control what the voice sounds like and how it paces itself, but not which vowels it uses. That works out fine for me, since I don't have much of a regional accent to lose. Neal assumed a typical midwestern speaker, and that's more or less what Kokoro assumes too. Someone with a strong accent would get their own timbre with Kokoro's vowels, unless they wrote out the phonemes by hand.
+<audio controls preload="none" src="/content/audio/buzby-brad-kokoclone.mp3"></audio>
+
+I was a bit surprised the walk picked `am_michael` as its starting point, because I think some of the other Kokoro voices sound more like me. On its own, the KVoiceWalk version sounds like a tweaked `am_michael`. The timing and pacing are a little better than the stock voice, but it doesn't really sound like me, and nobody would mistake it for my real voice.
+
+Running it through KokoClone is a vastly improved clone. It's the voice I use for the explainer videos now.
+
+One thing the KVoiceWalk voice can't change is pronunciation. Kokoro turns text into phonemes with its own American English pronunciation lexicon before the voice ever gets involved, so those numbers control what the voice sounds like and how it paces itself, but not which vowels it uses. That works out fine for me, since I don't have much of a regional accent to lose. Neal assumed a typical midwestern speaker, and that's more or less what Kokoro assumes too. Someone with a strong accent would get their own timbre with Kokoro's vowels, unless they wrote out the phonemes by hand.
 
 ## Twenty Years Later
 
-The movie is closer to possible than it was in 2006, but not by as much as I hoped. Twenty seconds of audio and a home lab got me a lightly tweaked stock voice, and Ethan Hunt isn't going to fool anybody with Kokoro. The open source tooling for Kokoro isn't quite there yet. The live version, a sticker on his neck swapping voices in real time, is still firmly movie territory. It's an interesting problem, though.
+The movie is a lot closer to possible than it was in 2006. Twenty seconds of my audio, two open source projects and a home lab got me a vastly improved clone of my voice. Kokoro alone wasn't enough, but with KokoClone on top it got there. Cloning a voice from a few sentences was movie magic then, and it's a little unsettling how little audio it takes now, which is a good reason to only ever do this with your own voice. The live version, a sticker on his neck swapping voices in real time, is still firmly movie territory.
 
-The voice was only ever a means to an end: I want the explainer videos to sound like a person on the team telling you what changed. The videos and the agent interviews are experiments in keeping a team's mental model intact while code gets written faster than anyone can read it, and containerized tests are how I'm trying to keep confidence in the changes up at the same time. None of them is a perfect answer. I think it's worth trying things anyway, and I'm curious to see what comes next.
+The voice was only ever a means to an end: I want the explainer videos to sound like a person on the team telling you what changed, and now they do. The videos and the agent interviews are experiments in keeping a team's mental model intact while code gets written faster than anyone can read it, and containerized tests are how I'm trying to keep confidence in the changes up at the same time. None of them is a perfect answer. I think it's worth trying things anyway, and I'm curious to see what comes next.
