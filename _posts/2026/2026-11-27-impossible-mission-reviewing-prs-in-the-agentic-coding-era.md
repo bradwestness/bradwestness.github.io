@@ -153,7 +153,7 @@ One thing neither step changes is pronunciation. Kokoro turns text into phonemes
 
 ## Twenty Years Later
 
-The movie is a lot closer to possible than it was in 2006. Twenty seconds of my audio, Kokoro, two open source projects built on it and a home lab got me a voice that's recognizably mine. It's a little unsettling how little audio that takes, which is a good reason to only ever do this with your own voice. The live version, a sticker on Ethan's neck swapping voices in real time, is still firmly movie territory.
+The movie is a lot closer to possible than it was in 2006. Twenty seconds of my audio, Kokoro, two open source projects built on it and a home lab got me a voice that's recognizably mine. It's a little unsettling how little audio that takes, which is a good reason to only ever do this with your own voice. The movie version, a sticker on Ethan's neck swapping voices in real time, is still firmly movie territory.
 
 I'm not sure I'll actually use it, though. I wanted the videos to sound less machine-generated, but the uncanny valley effect is real, and I wonder if an intentionally robotic voice would be the better choice, one that makes it obvious the content is AI generated. That's one piece of a bigger question: when and how should we disclose AI involvement in the things we make internally, like PRs, videos and presentations?
 
