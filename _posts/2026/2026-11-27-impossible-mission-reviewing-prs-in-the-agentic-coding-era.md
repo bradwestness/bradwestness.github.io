@@ -147,12 +147,22 @@ Here's the same poem again, with my KVoiceWalk voice run through KokoClone:
 
 <audio controls preload="none" src="/content/audio/buzby-brad-kokoclone.mp3"></audio>
 
-That's a vastly improved clone. It's a voice I can use for the explainer videos now.
+That's a vastly improved clone. It's also close enough to me that the small flaws stand out, like an early AI image with one finger too many.
 
 One thing neither step changes is pronunciation. Kokoro turns text into phonemes with its own American English pronunciation lexicon before the voice ever gets involved. The voice's numbers control what it sounds like and how it paces itself, and KokoClone only converts audio Kokoro has already pronounced, so neither one picks the vowels. That works out fine for me, since I don't have much of a regional accent to lose. Neal assumed a typical midwestern speaker, and that's more or less what Kokoro assumes too. Someone with a strong accent would get their own timbre with Kokoro's vowels, unless they wrote out the phonemes by hand.
 
 ## Twenty Years Later
 
-The movie is a lot closer to possible than it was in 2006. Twenty seconds of my audio, Kokoro, two open source projects built on it and a home lab got me a voice I can narrate the videos with now. The KVoiceWalk voice alone wasn't enough, but with KokoClone on top it got there. It's a little unsettling how little audio that takes now, which is a good reason to only ever do this with your own voice. The live version, a sticker on Ethan's neck swapping voices in real time, is still firmly movie territory.
+The movie is a lot closer to possible than it was in 2006. Twenty seconds of my audio, Kokoro, two open source projects built on it and a home lab got me a voice that's recognizably mine. It's a little unsettling how little audio that takes, which is a good reason to only ever do this with your own voice. The live version, a sticker on Ethan's neck swapping voices in real time, is still firmly movie territory.
 
-The voice was only ever a means to an end: I want the explainer videos to sound like a person on the team telling you what changed, and now they can. The videos and the agent interviews are experiments in keeping a team's mental model intact while code gets written faster than anyone can read it, and containerized tests are how I'm trying to keep confidence in the changes up at the same time. None of them is a perfect answer. I think it's worth trying things anyway, and I'm curious to see what comes next.
+I'm not sure I'll actually use it, though. I wanted the videos to sound less machine-generated, but the uncanny valley effect is real, and I wonder if an intentionally robotic voice would be the better choice, one that makes it obvious the content is AI generated. That's one piece of a bigger question: when and how should we disclose AI involvement in the things we make internally, like PRs, videos and presentations?
+
+Linus Torvalds weighed in on it recently. Kernel maintainers dropped their `Assisted-by` tag for AI tool use, a developer objected, and [The Register reported](https://www.theregister.com/a/5303140) his reply:
+
+> The kind of expectations I have is that people do their best and I expect people to understand what they are doing. But that understanding has very little to do with what tools they use.
+> 
+> — Linus Torvalds, on the [kernel mailing list](https://lore.kernel.org/lkml/CAHk-=whTs09_ozN+e09GU68N1wPP56MUzDjrg9rnKxQUa0A_4Q@mail.gmail.com/), October 2026
+
+I agree that the goal is for people to understand the changes being shipped, and I agree that an `Assisted-by` tag is mostly redundant if every single PR is going to have it. The explainer videos, the agent interviews and the containerized tests are all exploratory attempts toward the goal of keeping a team's mental model intact and its confidence in the changes up while code gets written faster than anyone can read it.
+
+It was a fun experiment, and it's cool to see how far you can get with only open source tools. None of this is a perfect answer. I plan to keep trying different things, and I'm curious to see what comes next.
