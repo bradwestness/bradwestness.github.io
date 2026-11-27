@@ -89,7 +89,7 @@ My favorite detail, as a midwesterner, is this line from his reply to Orci:
 > 
 > — Neal Whitman, reply to Bob Orci, in [A Panphonic Poem for _Mission: Impossible 3_](https://literalminded.wordpress.com/2006/05/05/a-panphonic-poem-for-mission-impossible-3/)
 
-That left the thing I'd always wondered, so I checked. The [CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict) describes General American with 39 phonemes, and both Neal's original and the movie's version cover all 39 in under 60 words, so the movie's edits didn't break it. The odd word choices are doing the work: "pleasure" is there for the "zh" sound, "enjoy" for the "j" and the "oy," "Yancy" for the "y," "put" for the vowel in "book," "count" for the "ow" in "cow." For comparison, one of the standard passages dialect researchers use, the [Speech Accent Archive](https://accent.gmu.edu/)'s "Please call Stella," is 69 words and misses five of those phonemes.
+That left the thing I'd always wondered, so I checked. The [CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict) describes General American with 39 phonemes, and both Neal's original and the movie's version cover all 39 in under 60 words, so the movie's edits didn't break it. The odd word choices are doing the work: "pleasure" is there for the "zh" sound, "enjoy" for the "j" and the "oy," "Yancy" for the "y," "put" for the vowel in "book," "count" for the "ow" in "cow." For comparison, one of the standard passages dialect researchers use, the [Speech Accent Archive](https://accent.gmu.edu/)'s ["Please call Stella"](https://accent.gmu.edu/howto/), is 69 words and misses five of those phonemes.
 
 {% include figure.html filename="buzby-phoneme-coverage.png" alt="A grid of the 39 General American phonemes in two rows, one for the Buzby poem and one for Please call Stella. Every phoneme is filled in for the Buzby poem, which has 55 words. The Stella row, at 69 words, leaves AW, JH, UH, Y, and ZH unfilled." description="Phoneme coverage by passage, checked against the CMU Pronouncing Dictionary." %}
 
@@ -109,7 +109,7 @@ Twenty years later, a few sentences get you a lot further.
 
 ## A Voice From 20 Seconds
 
-Kokoro has no built-in voice cloning, but each of its voices is just a small set of numbers that controls timbre and delivery, so you can search for a new set.
+[Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) is the open source text-to-speech model I use to narrate the explainer videos. It's small, Apache licensed and runs fine on a laptop, and it ships with a set of stock voices. It has no built-in voice cloning, but each of its voices is just a small set of numbers that controls timbre and delivery, so you can search for a new set.
 
 That's what [KVoiceWalk](https://github.com/RobViren/kvoicewalk) does. You give it a recording of the target voice and a transcript of exactly what was said. It starts from the stock voices that sound closest, then makes small random tweaks to the numbers and keeps each one only if the result sounds more like the recording. The author's notes are worth a read. Scoring on similarity alone gave him "overfitted garbage," so it also checks that the voice stays stable and the audio stays clean.
 
