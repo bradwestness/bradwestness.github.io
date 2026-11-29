@@ -103,4 +103,12 @@ dotnet add package Celly.Json.AspNetCore
 dotnet add package Celly.Json.Query
 ```
 
-The code, benchmarks, and docs are at [github.com/bradwestness/Celly.Json](https://github.com/bradwestness/Celly.Json) (and the [Wiki](https://github.com/bradwestness/Celly.Json/wiki)). Next on the [roadmap](https://github.com/bradwestness/Celly.Json/blob/main/ROADMAP.md) are query safety guardrails for untrusted API filters (field allowlists, max AST depth, comprehension limits), opt-in query caching, and `Meter` / `ActivitySource` instrumentation. If you run into an edge case or a dialect quirk, open an issue.
+The code, benchmarks, and docs are at [github.com/bradwestness/Celly.Json](https://github.com/bradwestness/Celly.Json) and on the [Wiki](https://github.com/bradwestness/Celly.Json/wiki).
+
+## The Road Ahead
+
+`v1.2.0` covers the core evaluation, ASP.NET Core, and query-translation surface, but there is still plenty left on the [roadmap](https://github.com/bradwestness/Celly.Json/blob/main/ROADMAP.md). Near term, I'm focused on query safety guardrails for untrusted API filters (field allowlists and denylists, max AST depth, list-size and comprehension nesting limits), opt-in caching for translated LINQ expressions and SQL templates, and zero-dependency `Meter` and `ActivitySource` instrumentation for ASP.NET Core.
+
+After that, I want to add PostgreSQL `jsonb` GIN index (`@>`) support so equality and array-containment predicates can hit `jsonb_path_ops` indexes, Minimal API query binders (`CelFilter<T>` / `CelOrderBy<T>`) with automatic `ProblemDetails` responses, request-body CEL policies, JSON projection/redaction straight into `Utf8JsonWriter`, and OpenAPI 3.0 `"nullable": true` schema support. Longer term, a compile-time Roslyn analyzer to validate constant CEL literals in the IDE and dynamic `SELECT` field-mask projection are both on the list.
+
+If you try it out and hit an edge case or a database dialect quirk, open an issue.
