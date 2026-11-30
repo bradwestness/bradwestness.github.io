@@ -37,8 +37,9 @@ description = "High-performance, minimal-allocation System.Text.Json adapter, JS
 name = "OBS HomeRun"
 repo = "https://github.com/bradwestness/obs-homerun"
 post = "/2026/10/07/introducing-obs-homerun/"
-image = "content/images/introducing-obs-homerun.jpg"
-image_alt = "A hand holding a television remote control pointed toward a turned-on flat screen TV."
+image = "content/images/obs-homerun-logo.png"
+image_alt = "Retro teal-and-cream rabbit-ears CRT television with broadcast waves and the three-blade OBS Studio emblem glowing on the screen."
+image_style = "logo"
 tags = ["Rust", "Tokio", "Axum"]
 description = "Turns an OBS Studio stream into a virtual HDTV tuner (UPnP/DLNA) for Smart TVs, packaged with MediaMTX in a multi-arch container image."
 +++
