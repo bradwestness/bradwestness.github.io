@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="about">
+    <header class="page-header about-header">
+        <img src="{{ config.extra.logo }}" alt="{{ config.extra.default_image_alt }}" width="160" height="160" />
+        <div>
+            <h1>About</h1>
+            <p class="lead">{{ config.description }}</p>
+            {% include "partials/social-links.html" %}
+        </div>
+    </header>
+
+    <div class="page-content">
+        {{ section.content | safe }}
+    </div>
+</article>
+{% endblock %}

@@ -2,7 +2,10 @@ name: Build and deploy GitHub Pages
 
 on:
   push:
-    branches: [trunk]
+    branches: [main]
+  schedule:
+    # Daily at 13:00 UTC (7:00 AM CST / 8:00 AM CDT) so future-dated posts publish automatically.
+    - cron: "0 13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,6 +17,9 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  ZOLA_VERSION: "0.23.6"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,31 +30,51 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
+      - name: Install Zola
+        run: |
+          curl -fsSL "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /usr/local/bin
 
-      - name: Install image tooling
-        run: npm ci
+      - name: Exclude future-dated posts
+        run: |
+          python3 - <<'EOF'
+          import datetime, glob, os, re, tomllib
+          from zoneinfo import ZoneInfo
 
-      - name: Generate responsive images
-        run: npm run optimize-images
+          tz = ZoneInfo("America/Chicago")
+          now = datetime.datetime.now(tz)
+          today = now.date()
 
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-          bundler-cache: true
+          for path in sorted(glob.glob("content/posts/*.md")):
+              if os.path.basename(path) == "_index.md":
+                  continue
+              text = open(path, encoding="utf-8").read()
+              m = re.match(r"^\+\+\+\s*\n(.*?)\n\+\+\+", text, re.S)
+              if not m:
+                  continue
+              fm = tomllib.loads(m.group(1))
+              d = fm.get("date")
+              if isinstance(d, datetime.datetime):
+                  if d.tzinfo is None:
+                      d = d.replace(tzinfo=tz)
+                  is_future = d > now
+              elif isinstance(d, datetime.date):
+                  is_future = d > today
+              else:
+                  is_future = False
 
-      - name: Build with Jekyll
-        env:
-          JEKYLL_ENV: production
-        run: bundle exec jekyll build
+              if is_future:
+                  print(f"Skipping future-dated post ({d}): {path}")
+                  os.remove(path)
+          EOF
+
+      - name: Build with Zola
+        run: zola build
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
 
   deploy:
     environment:

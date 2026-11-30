@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set blog = get_section(path="_index.md") -%}
+<header class="page-header">
+    <h1>Archive</h1>
+    <p class="lead">Every post, newest first &mdash; {{ blog.pages | length }} in all.</p>
+</header>
+
+<nav class="jump-list" aria-label="Jump to year">
+    {%- set_global seen_year = 0 -%}
+    {%- for post in blog.pages -%}
+        {%- if post.year != seen_year -%}
+            {%- set_global seen_year = post.year -%}
+    <a class="tag" href="#{{ post.year }}">{{ post.year }}</a>
+        {%- endif -%}
+    {%- endfor %}
+</nav>
+
+{%- set_global seen_year = 0 -%}
+{%- for post in blog.pages -%}
+    {%- if post.year != seen_year -%}
+        {%- set_global seen_year = post.year -%}
+        {%- set_global year_count = 0 -%}
+        {%- for p in blog.pages -%}{%- if p.year == post.year -%}{%- set_global year_count = year_count + 1 -%}{%- endif -%}{%- endfor -%}
+<section class="index-group">
+    <h2 id="{{ post.year }}">{{ post.year }} <small>{{ year_count }}</small></h2>
+    <ul class="index-list">
+        {% for ypost in blog.pages %}
+        {% if ypost.year == post.year %}
+        <li>
+            <time datetime="{{ ypost.date | date(format='%Y-%m-%dT00:00:00Z') }}">{{ ypost.date | date(format="%b %-d") }}</time>
+            <a href="{{ ypost.path }}">{{ ypost.title }}</a>
+        </li>
+        {% endif %}
+        {% endfor %}
+    </ul>
+</section>
+    {%- endif -%}
+{%- endfor %}
+{% endblock %}

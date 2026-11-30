@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set_global largest_category_size = 0 -%}
+{%- for term in terms -%}
+    {%- set count = term.pages | length -%}
+    {%- if count > largest_category_size -%}
+        {%- set_global largest_category_size = count -%}
+    {%- endif -%}
+{%- endfor -%}
+
+<header class="page-header">
+    <h1>Categories</h1>
+    <p class="lead">Posts grouped by topic, most popular first.</p>
+</header>
+
+<nav class="jump-list" aria-label="Jump to category">
+    {% for i in range(end=largest_category_size) | reverse %}
+    {% set post_count = i + 1 %}
+    {% for term in terms %}
+    {% if term.pages | length == post_count %}
+    <a class="tag" href="#{{ term.slug }}">{{ term.name }} <small>{{ post_count }}</small></a>
+    {% endif %}
+    {% endfor %}
+    {% endfor %}
+</nav>
+
+{% for i in range(end=largest_category_size) | reverse %}
+{% set post_count = i + 1 %}
+{% for term in terms %}
+{% if term.pages | length == post_count %}
+<section class="index-group">
+    <h2 id="{{ term.slug }}">{{ term.name }} <small>{{ post_count }}</small></h2>
+    <ul class="index-list">
+        {% for post in term.pages %}
+        <li>
+            <time datetime="{{ post.date | date(format='%Y-%m-%dT00:00:00Z') }}">{{ post.date | date(format="%b %Y") }}</time>
+            <a href="{{ post.path }}">{{ post.title }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+{% endfor %}
+{% endfor %}
+{% endblock %}

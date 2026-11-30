@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block main_class %} wide{% endblock %}
+
+{% block content %}
+{% if paginator.current_index == 1 %}
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+        <p class="eyebrow">Brad Westness &middot; Wisconsin</p>
+        <h1 id="hero-title">Software, baseball, and whatever else sticks in my craw.</h1>
+        <p class="lead">
+            I&rsquo;m a software architect in south-central Wisconsin. I write about software
+            architecture, .NET, self-hosting, Brewers baseball, and pop culture.
+        </p>
+        {% include "partials/social-links.html" %}
+    </div>
+    <a href="/about/" class="hero-avatar">
+        <img src="{{ config.extra.logo }}" alt="{{ config.extra.default_image_alt }}" width="224" height="224" />
+    </a>
+</section>
+{% endif %}
+
+<section class="post-list" itemscope itemtype="http://schema.org/Blog" aria-label="{% if paginator.current_index == 1 %}Latest posts{% else %}Posts, page {{ paginator.current_index }}{% endif %}">
+    {% for post in paginator.pages %}
+    {% set featured = loop.first and paginator.current_index == 1 %}
+    <article class="post-card{% if featured %} featured{% endif %}" itemscope itemtype="http://schema.org/BlogPosting">
+        <a class="post-card-image" href="{{ post.path }}" tabindex="-1" aria-hidden="true">
+            {% if post.extra.image is defined and post.extra.image != "" %}
+            {% set thumbnail_alt = post.extra.image_alt | default(value=post.title) %}
+            {% if loop.first %}
+                {% set thumbnail_loading = "" %}
+                {% set thumbnail_priority = "high" %}
+            {% else %}
+                {% set thumbnail_loading = "lazy" %}
+                {% set thumbnail_priority = "" %}
+            {% endif %}
+            {% if featured %}
+                {% set thumbnail_sizes = "(min-width: 1200px) 640px, (min-width: 900px) 55vw, calc(100vw - 2rem)" %}
+            {% else %}
+                {% set thumbnail_sizes = "(min-width: 1200px) 380px, (min-width: 640px) 45vw, calc(100vw - 2rem)" %}
+            {% endif %}
+            {{ <responsive_image src={post.extra.image} alt={thumbnail_alt} sizes={thumbnail_sizes} loading={thumbnail_loading} fetchpriority={thumbnail_priority} /> }}
+            {% else %}
+            <span class="placeholder">{% if post.taxonomies.categories is defined and post.taxonomies.categories | length > 0 %}{{ post.taxonomies.categories | first }}{% else %}Blog{% endif %}</span>
+            {% endif %}
+        </a>
+        <div class="post-card-body">
+            {% include "partials/post-meta.html" %}
+            {% if featured %}<p class="eyebrow">Latest post</p>{% endif %}
+            <h2 itemprop="name" class="post-card-title">
+                <a href="{{ post.path }}">{{ post.title }}</a>
+            </h2>
+            {% if featured %}
+            <p itemprop="description" class="post-card-excerpt">{{ post.content | striptags | trim | truncate(length=360) }}</p>
+            <a class="read-more" href="{{ post.path }}" aria-hidden="true" tabindex="-1">Keep reading &rarr;</a>
+            {% else %}
+            <p itemprop="description" class="post-card-excerpt">{{ post.content | striptags | trim | truncate(length=165) }}</p>
+            {% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</section>
+
+{% if paginator.number_pagers > 1 %}
+<nav class="pagination" aria-label="Blog pages">
+    {% if paginator.previous %}
+    <a role="button" class="outline" href="{{ paginator.previous | replace(from=config.base_url, to='') }}" rel="prev">&larr; Newer</a>
+    {% else %}
+    <span></span>
+    {% endif %}
+    <span class="page-count">Page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span>
+    {% if paginator.next %}
+    <a role="button" class="outline" href="{{ paginator.next | replace(from=config.base_url, to='') }}" rel="next">Older &rarr;</a>
+    {% else %}
+    <span></span>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

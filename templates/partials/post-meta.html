@@ -1,0 +1,7 @@
+{%- set meta_minutes = post.reading_time -%}
+{%- if meta_minutes < 1 %}{%- set meta_minutes = 1 -%}{%- endif -%}
+<p class="post-meta">
+    <time datetime="{{ post.date | date(format='%Y-%m-%dT00:00:00Z') }}">{{ post.date | date(format="%b %-d, %Y") }}</time>
+    <span aria-hidden="true">&middot;</span>
+    <span>{{ meta_minutes }} min read</span>
+</p>

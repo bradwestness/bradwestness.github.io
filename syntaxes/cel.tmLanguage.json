@@ -1,0 +1,121 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "CEL",
+  "scopeName": "source.cel",
+  "fileTypes": ["cel"],
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.cel",
+      "match": "//[^\\n]*"
+    },
+    {
+      "name": "string.quoted.triple.raw.cel",
+      "begin": "[rRbB]{1,2}\"\"\"",
+      "end": "\"\"\""
+    },
+    {
+      "name": "string.quoted.triple.raw.cel",
+      "begin": "[rRbB]{1,2}'''",
+      "end": "'''"
+    },
+    {
+      "name": "string.quoted.triple.cel",
+      "begin": "\"\"\"",
+      "end": "\"\"\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.cel",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.triple.cel",
+      "begin": "'''",
+      "end": "'''",
+      "patterns": [
+        {
+          "name": "constant.character.escape.cel",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.double.raw.cel",
+      "match": "[rRbB]{1,2}\"[^\"\\n]*\""
+    },
+    {
+      "name": "string.quoted.single.raw.cel",
+      "match": "[rRbB]{1,2}'[^'\\n]*'"
+    },
+    {
+      "name": "string.quoted.double.cel",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.cel",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.cel",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.cel",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "constant.numeric.hex.cel",
+      "match": "\\b0[xX][0-9a-fA-F]+[uU]?\\b"
+    },
+    {
+      "name": "constant.numeric.float.cel",
+      "match": "\\b\\d+\\.\\d+(?:[eE][+-]?\\d+)?\\b|\\b\\d+[eE][+-]?\\d+\\b"
+    },
+    {
+      "name": "constant.numeric.integer.unsigned.cel",
+      "match": "\\b\\d+[uU]\\b"
+    },
+    {
+      "name": "constant.numeric.integer.cel",
+      "match": "\\b\\d+\\b"
+    },
+    {
+      "name": "keyword.operator.cel",
+      "match": "&&|\\|\\||==|!=|<=|>=|[<>+\\-*/%!?:]"
+    },
+    {
+      "name": "punctuation.cel",
+      "match": "[()\\[\\]{},]"
+    },
+    {
+      "match": "(\\.)([a-zA-Z_][a-zA-Z0-9_]*)(\\s*)(?=\\()",
+      "captures": {
+        "1": { "name": "punctuation.accessor.cel" },
+        "2": { "name": "entity.name.function.cel" }
+      }
+    },
+    {
+      "name": "punctuation.accessor.cel",
+      "match": "\\."
+    },
+    {
+      "name": "keyword.control.cel",
+      "match": "\\bin\\b"
+    },
+    {
+      "name": "constant.language.cel",
+      "match": "\\b(?:true|false|null)\\b"
+    },
+    {
+      "name": "support.function.builtin.cel",
+      "match": "\\b(?:has|all|exists|exists_one|map|filter|size|matches|startsWith|endsWith|contains|int|uint|double|string|bytes|bool|type|dyn|duration|timestamp)\\b"
+    }
+  ]
+}

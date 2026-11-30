@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="post">
+    {%- set post_minutes = page.reading_time -%}
+    {%- if post_minutes < 1 %}{%- set post_minutes = 1 -%}{%- endif -%}
+    <header class="post-header">
+        {% if page.taxonomies.categories is defined and page.taxonomies.categories | length > 0 %}
+        <p class="post-tags">
+            {%- for category in page.taxonomies.categories %}
+            <a class="tag" href="/categories/#{{ category | slugify }}">{{ category }}</a>
+            {%- endfor %}
+        </p>
+        {% endif %}
+        <h1 class="post-title">{{ page.title }}</h1>
+        <div class="byline">
+            <img src="{{ config.extra.logo }}" alt="" width="44" height="44" />
+            <p>
+                <a href="/about/" rel="author">{{ config.extra.author_name }}</a>
+                <span>
+                    <time datetime="{{ page.date | date(format='%Y-%m-%dT00:00:00Z') }}">{{ page.date | date(format="%B %-d, %Y") }}</time>
+                    <span aria-hidden="true">&middot;</span>
+                    {{ post_minutes }} min read
+                </span>
+            </p>
+        </div>
+    </header>
+
+    {% if page.extra.image is defined and page.extra.image != "" %}
+    <figure class="post-image">
+        {{ <responsive_image src={page.extra.image} alt={page.extra.image_alt | default(value="")} sizes="(min-width: 1120px) 1088px, calc(100vw - 2rem)" fetchpriority="high" /> }}
+    </figure>
+    {% endif %}
+
+    <section class="post-content">
+        {{ page.content | safe }}
+    </section>
+
+    <footer class="post-footer">
+        <aside class="author-card" aria-label="About the author">
+            <a href="/about/">
+                <img src="{{ config.extra.logo }}" alt="" width="72" height="72" loading="lazy" />
+            </a>
+            <div>
+                <p class="author-name"><a href="/about/">{{ config.extra.author_name }}</a></p>
+                <p class="author-bio">{{ config.description }}</p>
+                {% include "partials/social-links.html" %}
+            </div>
+        </aside>
+
+        {% if page.higher or page.lower %}
+        <nav class="post-nav" aria-label="Post navigation">
+            {% if page.higher %}
+            <a class="post-nav-link prev" href="{{ page.higher.path }}" rel="prev">
+                <small>&larr; Previous</small>
+                <span>{{ page.higher.title }}</span>
+            </a>
+            {% else %}
+            <span></span>
+            {% endif %}
+            {% if page.lower %}
+            <a class="post-nav-link next" href="{{ page.lower.path }}" rel="next">
+                <small>Next &rarr;</small>
+                <span>{{ page.lower.title }}</span>
+            </a>
+            {% endif %}
+        </nav>
+        {% endif %}
+    </footer>
+</article>
+{% endblock %}

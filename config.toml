@@ -1,0 +1,36 @@
+base_url = "https://brad.westness.cc"
+title = "Brad Westness"
+description = "Wisconsinite, Software architect, Brewers baseball fan, he/him"
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+    { name = "categories", feed = false },
+]
+
+[markdown]
+smart_punctuation = false
+external_links_target_blank = false
+
+[markdown.highlighting]
+style = "inline"
+light_theme = "github-light"
+dark_theme = "github-dark"
+add_color_scheme = false
+extra_grammars = ["syntaxes/cel.tmLanguage.json"]
+
+[extra]
+sitename = "Brad Westness"
+logo = "/content/images/caricature.jpg"
+default_image_alt = "A caricature of Brad Westness wearing glasses and smiling."
+locale = "en_US"
+author_name = "Brad Westness"
+author_url = "https://brad.westness.cc/about/"
+copyright = "Brad Westness"
+social_links = [
+    "https://github.com/bradwestness",
+    "https://bsky.app/profile/brad.westness.cc",
+]

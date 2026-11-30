@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    {% include "partials/seo.html" %}
+    <meta name="copyright" content="{{ config.extra.copyright }}" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#f4eedc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12284b" media="(prefers-color-scheme: dark)">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <script>
+    (function () {
+        try {
+            var saved = localStorage.getItem("theme");
+            if (saved === "light" || saved === "dark") {
+                document.documentElement.setAttribute("data-theme", saved);
+            }
+        } catch (e) {}
+    })();
+    </script>
+
+    <link rel="stylesheet" href="/content/pico.min.css" />
+    <link rel="stylesheet" href="/content/site.css" />
+
+    <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="/atom.xml" />
+    <link rel="me" type="text/html" href="{{ config.base_url }}/" />
+    <link rel="me" type="text/html" href="https://github.com/bradwestness" />
+    <link rel="me" type="text/html" href="https://bsky.app/profile/brad.westness.cc" />
+    <link rel="me" type="text/html" href="https://infosec.exchange/@bradwestness" />
+</head>
+
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    {%- set nav_path = current_path | default(value="") -%}
+    <header class="site-header">
+        <nav class="container wide" aria-label="Primary">
+            <ul>
+                <li>
+                    <a class="brand" href="/"{% if nav_path == "/" %} aria-current="page"{% endif %}>
+                        <img src="{{ config.extra.logo }}" alt="" width="40" height="40" />
+                        <span>{{ config.extra.sitename }}</span>
+                    </a>
+                </li>
+            </ul>
+            <ul>
+                <li><a href="/about/"{% if nav_path == "/about/" %} aria-current="page"{% endif %}>About</a></li>
+                <li><a href="/archive/"{% if nav_path == "/archive/" %} aria-current="page"{% endif %}>Archive</a></li>
+                <li><a href="/categories/"{% if nav_path == "/categories/" %} aria-current="page"{% endif %}>Categories</a></li>
+                <li><a href="/atom.xml" aria-label="Atom feed" title="Atom feed">{{ <icon name="rss" /> }}</a></li>
+                <li>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" title="Switch color theme">
+                        {{ <icon name="sun" class="icon-sun" /> }}
+                        {{ <icon name="moon" class="icon-moon" /> }}
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="content" class="container{% block main_class %}{% endblock %}">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container wide">
+            {% include "partials/social-links.html" %}
+            <p>&copy; {{ now() | date(format="%Y") }} {{ config.extra.sitename }}</p>
+        </div>
+    </footer>
+
+    <script src="/scripts/site.js" defer></script>
+</body>
+
+</html>
