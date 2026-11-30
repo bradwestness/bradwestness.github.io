@@ -74,6 +74,7 @@ Posts can use the Tera 2 components defined in `templates/components.html`:
 │   ├── _index.md                # Homepage pagination config
 │   ├── about/_index.md          # About page
 │   ├── archive/_index.md        # Yearly archive page
+│   ├── projects/_index.md       # Projects portfolio page
 │   └── posts/                   # Blog posts (YYYY-MM-DD-slug.md)
 ├── static/
 │   ├── CNAME                    # Custom domain (brad.westness.cc)
