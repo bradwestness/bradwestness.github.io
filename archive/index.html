@@ -5,29 +5,28 @@ title: Archive
 description: Browse every post from Brad Westness, organized by year.
 ---
 
-<section class="post-list">
-    {% for post in site.posts %}
-    {% capture date %}{{ post.date }}{% endcapture %}
-    {% capture this_year %}{{ date | date: "%Y" }}{% endcapture %}
-    {% unless year == this_year %}
-    {% assign year = this_year %}
-    {% unless forloop.first %}
-            </ul>
-        </div>
-    </div>
-    {% endunless %}
-    <div class="row">
-        <div class="col-4 text-end">
-            <h2 id="{{ date | date: '%Y' }}" class="year">{{ date | date: "%Y" }}</h2>
-        </div>
-        <div class="col-8">
-            <ul class="list-unstyled">
-            {% endunless %}
-                <li>
-                    <a href="{{ post.url }}">{{ post.title }}</a>
-                </li>
-            {% endfor %}
-            </ul>
-        </div>
-    </div>
+<header class="page-header">
+    <h1>Archive</h1>
+    <p class="lead">Every post, newest first &mdash; {{ site.posts.size }} in all.</p>
+</header>
+
+{% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+<nav class="jump-list" aria-label="Jump to year">
+    {% for year in posts_by_year %}
+    <a class="tag" href="#{{ year.name }}">{{ year.name }}</a>
+    {% endfor %}
+</nav>
+
+{% for year in posts_by_year %}
+<section class="index-group">
+    <h2 id="{{ year.name }}">{{ year.name }} <small>{{ year.items.size }}</small></h2>
+    <ul class="index-list">
+        {% for post in year.items %}
+        <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </li>
+        {% endfor %}
+    </ul>
 </section>
+{% endfor %}

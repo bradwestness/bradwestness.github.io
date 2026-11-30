@@ -9,7 +9,7 @@ Here's a new project I just started over the weekend that I'm
 pretty excited about: it's called Dossier.NET and it's a transactional
 file management library for the .NET Framework.
 
-<div class="alert alert-warning" role="alert">
+<div class="callout" role="note">
     <strong>Historical note:</strong> Dossier.NET has been decommissioned and is no longer maintained. This post remains available for historical context. <a href="https://github.com/chinhdo/txFileManager">TxFileManager</a> provides a similar transactional file-management API, although it is also an older dependency and should be evaluated carefully before adopting it.
 </div>
 

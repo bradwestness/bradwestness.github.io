@@ -5,35 +5,48 @@ title: Categories
 description: Browse posts from Brad Westness by topic, including software, .NET, architecture, infrastructure, DIY, games, film, and television.
 ---
 
-<section class="post-list">
-    {% assign sorted_categories = site.categories | sort %}
-    {% assign largest_category_size = 0 %}
-    {% for category in sorted_categories %}
-        {% assign category_posts = category | last %}
-        {% if category_posts.size > largest_category_size %}
-            {% assign largest_category_size = category_posts.size %}
-        {% endif %}
-    {% endfor %}
+{% assign sorted_categories = site.categories | sort %}
+{% assign largest_category_size = 0 %}
+{% for category in sorted_categories %}
+    {% assign category_posts = category | last %}
+    {% if category_posts.size > largest_category_size %}
+        {% assign largest_category_size = category_posts.size %}
+    {% endif %}
+{% endfor %}
+
+<header class="page-header">
+    <h1>Categories</h1>
+    <p class="lead">Posts grouped by topic, most popular first.</p>
+</header>
+
+<nav class="jump-list" aria-label="Jump to category">
     {% for post_count in (1..largest_category_size) reversed %}
     {% for category in sorted_categories %}
-    {% assign category_name = category | first %}
     {% assign category_posts = category | last %}
     {% if category_posts.size == post_count %}
-    <div class="row">
-        <div class="col-4 text-end">
-            <h2 id="{{ category_name | slugify }}" class="category">{{ category_name }}</h2>
-        </div>
-        <div class="col-8">
-            <ul class="list-unstyled">
-                {% for post in category_posts %}
-                <li>
-                    <a href="{{ post.url }}">{{ post.title }}</a>
-                </li>
-                {% endfor %}    
-            </ul>
-        </div>
-    </div>
+    {% assign category_name = category | first %}
+    <a class="tag" href="#{{ category_name | slugify }}">{{ category_name }} <small>{{ post_count }}</small></a>
     {% endif %}
     {% endfor %}
     {% endfor %}
+</nav>
+
+{% for post_count in (1..largest_category_size) reversed %}
+{% for category in sorted_categories %}
+{% assign category_name = category | first %}
+{% assign category_posts = category | last %}
+{% if category_posts.size == post_count %}
+<section class="index-group">
+    <h2 id="{{ category_name | slugify }}">{{ category_name }} <small>{{ post_count }}</small></h2>
+    <ul class="index-list">
+        {% for post in category_posts %}
+        <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </li>
+        {% endfor %}
+    </ul>
 </section>
+{% endif %}
+{% endfor %}
+{% endfor %}

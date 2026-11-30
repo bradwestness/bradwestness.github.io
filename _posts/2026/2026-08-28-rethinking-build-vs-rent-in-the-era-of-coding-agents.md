@@ -118,17 +118,16 @@ The useful boundary is between [application policy and infrastructure mechanism]
 
 A shared library can become its own small piece of critical infrastructure:
 
-<figure class="figure w-100">
+<figure class="figure">
     <a href="https://xkcd.com/2347/">
         {% include responsive-image.html
             src="/content/images/xkcd-dependency.png"
             alt="A precarious tower labeled as modern digital infrastructure balanced on one small block maintained by a person in Nebraska."
-            class="figure-img img-fluid rounded mx-auto d-block"
             sizes="385px"
             loading="lazy"
         %}
     </a>
-    <figcaption class="figure-caption text-center">
+    <figcaption>
         <a href="https://xkcd.com/2347/">“Dependency”</a> by Randall Munroe, licensed under
         <a href="https://creativecommons.org/licenses/by-nc/2.5/">CC BY-NC 2.5</a>.
     </figcaption>

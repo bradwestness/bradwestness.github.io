@@ -5,5 +5,11 @@ title: Not Found
 description: The requested page could not be found.
 ---
 
-<h1>Not Found <span frown>:(</span></h1>
-<p>Sorry, but the page you were trying to view does not exist.</p>
+<section class="not-found">
+    <h1>Not Found <span aria-hidden="true">:(</span></h1>
+    <p class="lead">Sorry, but the page you were trying to view does not exist.</p>
+    <p>
+        <a role="button" href="{{ '/' | relative_url }}">Back to the homepage</a>
+        <a role="button" class="outline" href="{{ '/archive/' | relative_url }}">Browse the archive</a>
+    </p>
+</section>

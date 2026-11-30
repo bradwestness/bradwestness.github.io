@@ -8,7 +8,7 @@ image_alt: A split graphic labeled HTML on the left, showing raw markup in a dar
 
 It's the bane of every web developer's existence (perhaps I'm projecting there?), but if you work on web applications long enough - eventually, you're going to be asked to dynamically generate some PDFs.
 
-<div class="alert alert-warning" role="alert">
+<div class="callout" role="note">
     <strong>Historical note:</strong> RazorDinkToPdf has been decommissioned and is no longer maintained, and the underlying WKHtmlToPDF project has also been archived. This post remains available for historical context. For new projects, <a href="https://playwright.dev/dotnet/docs/api/class-page#page-pdf-async">Playwright for .NET can generate PDFs using Chromium</a>.
 </div>
 
