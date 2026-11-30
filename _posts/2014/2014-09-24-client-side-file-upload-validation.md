@@ -8,7 +8,8 @@ Here's a little ASP.NET MVC validation attribute you might find useful: file siz
 
 First, the server-side validation attribute:
 
-<pre><code class="language-csharp">using System;
+```csharp
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Web;
@@ -60,11 +61,13 @@ namespace MyProject.Web
             yield return rule;
         }
     }
-}</code></pre>
+}
+```
 
 Second, the client-side implementation for jQuery.Validate:
 
-<pre><code class="language-javascript">$(function () {
+```javascript
+$(function () {
     jQuery.validator.unobtrusive.adapters.add('filesize', ['maxbytes'], function (options) {
         // Set up test parameters
         var params = {
@@ -100,16 +103,19 @@ Second, the client-side implementation for jQuery.Validate:
         // since returning false would prevent submitting the form 
         return true;
     });
-}(jQuery));</code></pre>
+}(jQuery));
+```
 
-Note that this validation doesn't imply that the file upload is required, you would still need to use a <code class="language-csharp">[Required]</code> attribute if you want that behavior. Also, [if the user's browser doesn't support the File API](http://caniuse.com/#feat=fileapi), it will just validate the input no matter what, and fall back to server-side validation.
+Note that this validation doesn't imply that the file upload is required, you would still need to use a `[Required]` attribute if you want that behavior. Also, [if the user's browser doesn't support the File API](http://caniuse.com/#feat=fileapi), it will just validate the input no matter what, and fall back to server-side validation.
 
-Also, if you're going over the default (4 MB as of this writing), you can do so by setting a <code class="language-aspnet">maxAllowedContentLength</code> attribute in your projects <code class="language-aspnet">web.config</code>:
+Also, if you're going over the default (4 MB as of this writing), you can do so by setting a `maxAllowedContentLength` attribute in your projects `web.config`:
 
-<pre><code class="language-aspnet">&lt;system.webServer&gt;
-    &lt;security&gt;
-      &lt;requestFiltering&gt;
-        &lt;requestLimits maxAllowedContentLength="52428800" /&gt; &lt;!--50MB--&gt;
-      &lt;/requestFiltering&gt;
-    &lt;/security&gt;
-  &lt;/system.webServer&gt;</code></pre>
+```xml
+<system.webServer>
+  <security>
+    <requestFiltering>
+      <requestLimits maxAllowedContentLength="52428800" /> <!--50MB-->
+    </requestFiltering>
+  </security>
+</system.webServer>
+```

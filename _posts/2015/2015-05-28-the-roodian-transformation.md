@@ -72,7 +72,7 @@ The nice thing with this method is that once you generate the "Roodian" value of
 
 Here's the Roodian transform implemented in C#. My team put this in our shared utilities library so we know that all of our apps are using a consistent implementation of the Roodian transform, so we could potentially compare values between our apps since they've been generated the same way.
 
-<pre><code class="language-csharp">
+```csharp
 /// <summary>
 /// Provides a method for fuzzy-matching addresses to determine whether they
 /// are likely matches even if the two are spelled differently or abbreviated.
@@ -156,4 +156,4 @@ public static class Roodian
 
     #endregion
 }
-</code></pre>
+```

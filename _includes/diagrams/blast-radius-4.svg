@@ -1,0 +1,166 @@
+<svg role="img" aria-label="Tangled dependency graph showing sideways and circular dependencies between User service, Order service, Product service, repositories, and databases." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 711.947 872.8999999999999" width="711.947" height="872.8999999999999">
+<style>
+  text { font-family: var(--pico-font-family, system-ui, sans-serif); }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="br4-arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="br4-arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="332.19412500000004,76.9 332.19412500000004,112.9 73.5,112.9 73.5,334.40000000000003 312.40825000000007,334.40000000000003 312.40825000000007,346.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="A" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="382.438625,76.9 382.438625,112.9 612.407,112.9 612.407,451.6000000000001 524.9605,451.6000000000001 524.9605,475.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="A" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="357.31637500000005,76.9 357.31637500000005,193.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="372.28575,383.3 372.28575,395.30000000000007 466.2143333333334,395.30000000000007 466.2143333333334,463.6000000000001 479.11416666666673,463.6000000000001 479.11416666666673,475.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="B" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="342.34700000000004,346.40000000000003 342.34700000000004,334.40000000000003 328.91042500000003,334.40000000000003 328.91042500000003,266.1 344.74807500000003,266.1 344.74807500000003,230.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="B" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="312.40825000000007,383.3 312.40825000000007,395.30000000000007 219.32780000000002,395.30000000000007 219.32780000000002,475.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="B" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="342.34700000000004,383.3 342.34700000000004,572.5 359.788,572.5 359.788,616.8 253.06850000000003,616.8 253.06850000000003,628.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="C" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="502.0373333333334,512.5 502.0373333333334,616.8 515.7819166666667,616.8 515.7819166666667,628.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="D" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="319.61147500000004,230.10000000000002 319.61147500000004,266.1 122.85829999999999,266.1 122.85829999999999,616.8 223.06850000000003,616.8 223.06850000000003,628.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="D" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="369.884675,230.10000000000002 369.884675,266.1 406.9904250000001,266.1 406.9904250000001,334.40000000000003 372.28575,334.40000000000003 372.28575,346.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="395.02127500000006,230.10000000000002 395.02127500000006,254.10000000000002 567.907,254.10000000000002 567.907,463.6000000000001 580.8068333333334,463.6000000000001 580.8068333333334,616.8 567.0622500000001,616.8 567.0622500000001,628.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="E" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="219.32780000000002,512.5 219.32780000000002,548.5 212.81850000000003,548.5 212.81850000000003,604.8 238.06850000000003,604.8 238.06850000000003,628.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="E" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="185.31355000000002,512.5 185.31355000000002,548.5 157.55425000000002,548.5 157.55425000000002,604.8 97.26425,604.8 97.26425,745.9999999999999 124.5718333333333,745.9999999999999 124.5718333333333,769.9999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="E" data-to="J" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="253.34205000000003,512.5 253.34205000000003,604.8 310.4891666666667,604.8 310.4891666666667,669.4 369.81916666666666,669.4 369.81916666666666,757.9999999999999 306.1578,757.9999999999999 306.1578,769.9999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="F" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="541.4220833333334,665.6999999999999 541.4220833333334,769.9999999999999 501.415675,769.9999999999999 501.415675,769.9999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="G" data-to="J" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="238.06850000000003,665.6999999999999 238.06850000000003,769.9999999999999 286.1578,769.9999999999999 286.1578,769.9999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="G" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="223.06850000000003,665.6999999999999 223.06850000000003,677.6999999999999 159.9885,677.6999999999999 159.9885,745.9999999999999 150.90516666666667,745.9999999999999 150.90516666666667,769.9999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<polyline class="edge" data-from="G" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Depends on" points="253.06850000000003,665.6999999999999 253.06850000000003,701.6999999999999 327.2391666666667,701.6999999999999 327.2391666666667,769.9999999999999 469.15434166666665,769.9999999999999 469.15434166666665,769.9999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#br4-arrowhead)" />
+<g class="edge-label" data-from="A" data-to="B" data-label="Depends on">
+  <rect x="36" y="297.1" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="73.04" y="312.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="A" data-to="C" data-label="Depends on">
+  <rect x="574.907" y="370.00000000000006" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="611.947" y="385.15000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="A" data-to="D" data-label="Depends on">
+  <rect x="319.81637500000005" y="119.9" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="356.85637500000007" y="135.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="B" data-to="C" data-label="Depends on">
+  <rect x="428.7143333333334" y="402.30000000000007" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="465.7543333333334" y="417.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="B" data-to="D" data-label="Depends on">
+  <rect x="291.41042500000003" y="273.1" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="328.45042500000005" y="288.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="B" data-to="E" data-label="Depends on">
+  <rect x="181.82780000000002" y="402.30000000000007" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="218.86780000000005" y="417.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="B" data-to="G" data-label="Depends on">
+  <rect x="322.288" y="579.5" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="359.32800000000003" y="594.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="C" data-to="F" data-label="Depends on">
+  <rect x="464.5373333333334" y="555.5" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="501.5773333333334" y="570.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="D" data-to="G" data-label="Depends on">
+  <rect x="85.35829999999999" y="402.30000000000007" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="122.39829999999999" y="417.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="D" data-to="B" data-label="Depends on">
+  <rect x="369.4904250000001" y="273.1" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="406.5304250000001" y="288.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="D" data-to="F" data-label="Depends on">
+  <rect x="530.407" y="402.30000000000007" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="567.447" y="417.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="E" data-to="G" data-label="Depends on">
+  <rect x="175.31850000000003" y="555.5" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="212.35850000000005" y="570.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="E" data-to="H" data-label="Depends on">
+  <rect x="59.764250000000004" y="652.4" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="96.80425000000001" y="667.55" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="E" data-to="J" data-label="Depends on">
+  <rect x="332.31916666666666" y="676.4" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="369.3591666666667" y="691.55" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="F" data-to="I" data-label="Depends on">
+  <rect x="503.9220833333333" y="708.6999999999999" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="540.9620833333333" y="723.8499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="G" data-to="J" data-label="Depends on">
+  <rect x="200.56850000000003" y="708.6999999999999" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="237.60850000000005" y="723.8499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="G" data-to="H" data-label="Depends on">
+  <rect x="122.4885" y="684.6999999999999" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="159.5285" y="699.8499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="edge-label" data-from="G" data-to="I" data-label="Depends on">
+  <rect x="289.7391666666667" y="708.6999999999999" width="74.08000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="326.7791666666667" y="723.8499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Depends on</text>
+</g>
+<g class="node" data-id="br4-A" data-label="HTTP API" data-shape="rectangle">
+  <rect x="307.07187500000003" y="40" width="100.489" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="357.31637500000005" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">HTTP API</text>
+</g>
+<g class="node" data-id="br4-B" data-label="User service" data-shape="rounded">
+  <rect x="282.46950000000004" y="346.40000000000003" width="119.755" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="342.34700000000004" y="364.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">User service</text>
+</g>
+<g class="node" data-id="br4-C" data-label="Product service" data-shape="rounded">
+  <rect x="433.2678333333334" y="475.6000000000001" width="137.539" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="502.0373333333334" y="494.05000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Product service</text>
+</g>
+<g class="node" data-id="br4-D" data-label="Order service" data-shape="rounded">
+  <rect x="294.47487500000005" y="193.2" width="125.68299999999998" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="357.31637500000005" y="211.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Order service</text>
+</g>
+<g class="node" data-id="br4-E" data-label="User repository" data-shape="rounded">
+  <rect x="151.29930000000002" y="475.6000000000001" width="136.05700000000002" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="219.32780000000002" y="494.05000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">User repository</text>
+</g>
+<g class="node" data-id="br4-G" data-label="G" data-shape="rectangle">
+  <rect x="208.06850000000003" y="628.8" width="60" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="238.06850000000003" y="647.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">G</text>
+</g>
+<g class="node" data-id="br4-F" data-label="Product repository" data-shape="rounded">
+  <rect x="464.50158333333343" y="628.8" width="153.841" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="541.4220833333334" y="647.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Product repository</text>
+</g>
+<g class="node" data-id="br4-H" data-label="Users" data-shape="cylinder">
+  <rect x="98.23849999999999" y="776.9999999999999" width="79" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="98.23849999999999" y1="776.9999999999999" x2="98.23849999999999" y2="813.8999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="177.2385" y1="776.9999999999999" x2="177.2385" y2="813.8999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="137.7385" cy="813.8999999999999" rx="39.5" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="137.7385" cy="776.9999999999999" rx="39.5" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="137.7385" y="795.4499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Users</text>
+</g>
+<g class="node" data-id="br4-J" data-label="J" data-shape="rectangle">
+  <rect x="266.1578" y="769.9999999999999" width="60" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="296.1578" y="788.4499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">J</text>
+</g>
+<g class="node" data-id="br4-I" data-label="Products" data-shape="cylinder">
+  <rect x="436.89300833333334" y="776.9999999999999" width="96.78399999999999" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="436.89300833333334" y1="776.9999999999999" x2="436.89300833333334" y2="813.8999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="533.6770083333333" y1="776.9999999999999" x2="533.6770083333333" y2="813.8999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="485.28500833333334" cy="813.8999999999999" rx="48.391999999999996" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="485.28500833333334" cy="776.9999999999999" rx="48.391999999999996" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="485.28500833333334" y="795.4499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Products</text>
+</g>
+</svg>
