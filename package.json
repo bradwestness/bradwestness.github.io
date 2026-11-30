@@ -5,6 +5,6 @@
     "optimize-images": "node scripts/generate-responsive-images.mjs"
   },
   "devDependencies": {
-    "sharp": "0.35.4"
+    "sharp": "0.35.5"
   }
 }
