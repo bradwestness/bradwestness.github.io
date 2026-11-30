@@ -11,10 +11,10 @@ Let's say you're working on an ASP.NET web app and want to create a report of al
     <strong>Historical note:</strong> EPPlusEnumerable has been decommissioned and is no longer maintained. This post remains available for historical context. For new projects, <a href="https://docs.closedxml.io/en/latest/features/bulk-insert-data.html">ClosedXML can insert .NET object collections into worksheets</a>.
 </div>
 
-<pre><code class="language-csharp">
+```csharp
 public ActionResult DownloadReport()
 {
-    var data = new List<ienumerable<object>>();
+    var data = new List<IEnumerable<object>>();
 
     using(var db = new DataContext())
     {
@@ -25,7 +25,7 @@ public ActionResult DownloadReport()
     var bytes = Spreadsheet.Create(data);
     return File(bytes, "application/vnd.ms-excel", "MySpreadsheet.xslx");
 }
-</code></pre>
+```
 
 That will give you a nicely-formatted Excel spreadsheet with tabs for both "Users" and "Orders," like so:
 
@@ -33,7 +33,7 @@ That will give you a nicely-formatted Excel spreadsheet with tabs for both "User
 
 There's also a `SpreadsheetLinkAttribute` class which you can use to generate links between tabs on your spreadsheet.
 
-<pre><code class="language-csharp">
+```csharp
 [DisplayName("Orders")]
 public class Order
 {
@@ -44,7 +44,7 @@ public class Order
     public decimal Price { get; set; }
     public DateTime Date { get; set; }
 }
-</code></pre>
+```
 
 In this example, the "Customer" values in the Orders tab will be linked to the corresponding Customers tab row where the Name is equal to the value of the Order object's Customer property.
 ![links](https://raw.githubusercontent.com/bradwestness/EPPlusEnumerable/master/links.png)

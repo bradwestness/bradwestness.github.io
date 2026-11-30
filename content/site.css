@@ -70,6 +70,21 @@
     --site-placeholder-a: var(--brew-navy);
     --site-placeholder-b: #1f3d6d;
     --site-placeholder-fg: var(--brew-gold);
+
+    --syn-text: #1d2a40;
+    --syn-comment: #6a737d;
+    --syn-keyword: #9c254d;
+    --syn-string: #1a6d3f;
+    --syn-number: #b34d00;
+    --syn-func: #1c4a8f;
+    --syn-type: #7a4b00;
+    --syn-tag: #0b5d56;
+    --syn-attr: #6f42c1;
+    --syn-op: #55607a;
+    --syn-del: #b31d28;
+    --syn-del-bg: #ffeef0;
+    --syn-add: #22863a;
+    --syn-add-bg: #e6ffed;
 }
 
 @media only screen and (prefers-color-scheme: dark) {
@@ -117,6 +132,21 @@
         --site-placeholder-a: var(--brew-navy-deep);
         --site-placeholder-b: #1c3a68;
         --site-placeholder-fg: var(--brew-gold);
+
+        --syn-text: #ebe5d2;
+        --syn-comment: #8b9bb8;
+        --syn-keyword: #ff8fa3;
+        --syn-string: #7ee787;
+        --syn-number: #ffc52f;
+        --syn-func: #79c0ff;
+        --syn-type: #ffd766;
+        --syn-tag: #56d4dd;
+        --syn-attr: #d2a8ff;
+        --syn-op: #aeb8cc;
+        --syn-del: #ffa198;
+        --syn-del-bg: rgb(248 81 73 / 0.15);
+        --syn-add: #7ee787;
+        --syn-add-bg: rgb(46 160 67 / 0.15);
     }
 }
 
@@ -164,6 +194,21 @@
     --site-placeholder-a: var(--brew-navy-deep);
     --site-placeholder-b: #1c3a68;
     --site-placeholder-fg: var(--brew-gold);
+
+    --syn-text: #ebe5d2;
+    --syn-comment: #8b9bb8;
+    --syn-keyword: #ff8fa3;
+    --syn-string: #7ee787;
+    --syn-number: #ffc52f;
+    --syn-func: #79c0ff;
+    --syn-type: #ffd766;
+    --syn-tag: #56d4dd;
+    --syn-attr: #d2a8ff;
+    --syn-op: #aeb8cc;
+    --syn-del: #ffa198;
+    --syn-del-bg: rgb(248 81 73 / 0.15);
+    --syn-add: #7ee787;
+    --syn-add-bg: rgb(46 160 67 / 0.15);
 }
 
 /* =========================================================================
@@ -448,6 +493,26 @@ body > footer.site-footer {
     .site-footer .social-links {
         justify-content: center;
     }
+}
+
+/* ---------- Inline SVG icons ---------- */
+
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
+.site-header nav a .icon {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.site-header .theme-toggle .icon {
+    width: 1.1rem;
+    height: 1.1rem;
 }
 
 /* ---------- Social links ---------- */
@@ -952,24 +1017,28 @@ article.about > header {
     font-size: 0.95em;
 }
 
-/* Code: Prism owns token colors; the site owns the frame. */
-.post-content pre,
-.post-content pre[class*="language-"] {
+/* Code: Rouge generates tokens at build time; the site owns colors and frame. */
+.post-content .highlight {
+    position: relative;
+}
+
+.post-content pre {
     margin: 0 0 var(--pico-typography-spacing-vertical);
     padding: 1.1rem 1.25rem;
     border: 1px solid var(--pico-muted-border-color);
     border-radius: var(--site-radius-sm);
     background: var(--site-code-bg);
+    color: var(--syn-text);
     font-size: 0.85rem;
     line-height: 1.6;
-    text-shadow: none;
+    overflow-x: auto;
 }
 
-pre[class*="language-"] > code,
-pre > code {
+.post-content pre > code {
     padding: 0;
     background: none;
-    text-shadow: none;
+    color: inherit;
+    font-size: inherit;
 }
 
 :not(pre) > code {
@@ -978,12 +1047,10 @@ pre > code {
     font-size: 0.875em;
 }
 
-div.code-toolbar > .toolbar {
+.code-copy {
+    position: absolute;
     top: 0.5rem;
     right: 0.5rem;
-}
-
-div.code-toolbar > .toolbar button {
     width: auto;
     margin: 0;
     padding: 0.2rem 0.65rem;
@@ -992,13 +1059,95 @@ div.code-toolbar > .toolbar button {
     background: var(--pico-card-background-color);
     box-shadow: none;
     color: var(--pico-muted-color);
+    font-family: var(--site-mono);
     font-size: 0.7rem;
     line-height: 1.4;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-pre.mermaid {
+.post-content .highlight:hover .code-copy,
+.post-content .highlight:focus-within .code-copy,
+.code-copy:focus-visible {
+    opacity: 1;
+}
+
+.code-copy:hover {
+    color: var(--pico-primary);
+    border-color: var(--pico-primary);
+}
+
+/* Rouge syntax tokens */
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cpf,
+.highlight .c1, .highlight .cm, .highlight .cp, .highlight .cs {
+    color: var(--syn-comment);
+    font-style: italic;
+}
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn,
+.highlight .kp, .highlight .kr, .highlight .kv {
+    color: var(--syn-keyword);
+    font-weight: 600;
+}
+.highlight .kt, .highlight .nc, .highlight .nn, .highlight .no, .highlight .nb {
+    color: var(--syn-type);
+}
+.highlight .s, .highlight .sa, .highlight .sb, .highlight .sc, .highlight .dl,
+.highlight .sd, .highlight .s2, .highlight .se, .highlight .sh, .highlight .si,
+.highlight .sx, .highlight .sr, .highlight .s1, .highlight .ss {
+    color: var(--syn-string);
+}
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh,
+.highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+    color: var(--syn-number);
+}
+.highlight .nf, .highlight .fm, .highlight .nx {
+    color: var(--syn-func);
+}
+.highlight .nt {
+    color: var(--syn-tag);
+}
+.highlight .na, .highlight .nd, .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi {
+    color: var(--syn-attr);
+}
+.highlight .o, .highlight .ow, .highlight .p {
+    color: var(--syn-op);
+}
+.highlight .gd {
+    color: var(--syn-del);
+    background: var(--syn-del-bg);
+}
+.highlight .gi {
+    color: var(--syn-add);
+    background: var(--syn-add-bg);
+}
+.highlight .err {
+    color: var(--syn-del);
+}
+
+/* Pre-rendered SVG diagrams */
+.diagram {
+    margin: 0 0 var(--pico-typography-spacing-vertical);
+    padding: 1.25rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--site-radius-sm);
     background: var(--pico-card-background-color);
     text-align: center;
+    overflow-x: auto;
+}
+
+.diagram svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    --bg: var(--pico-card-background-color);
+    --fg: var(--pico-color);
+    --muted: var(--pico-muted-color);
+    --border: var(--pico-muted-border-color);
+    --surface: var(--pico-background-color);
+    --accent: var(--pico-primary);
+    --line: var(--pico-muted-color);
 }
 
 /* ---------- Author card + previous/next ---------- */
@@ -1225,44 +1374,6 @@ pre.mermaid {
 }
 
 /* =========================================================================
-   Cookie notice
-   ========================================================================= */
-
-.cookie-alert {
-    position: fixed;
-    left: 50%;
-    bottom: 1rem;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    width: min(calc(100% - 2rem), 38rem);
-    padding: 0.75rem 1rem;
-    transform: translateX(-50%);
-    border: 1px solid var(--pico-muted-border-color);
-    border-radius: var(--site-radius);
-    background: var(--pico-card-background-color);
-    box-shadow: var(--pico-card-box-shadow);
-    font-size: 0.85rem;
-}
-
-.cookie-alert[hidden] {
-    display: none;
-}
-
-.cookie-alert p {
-    flex: 1;
-    margin: 0;
-}
-
-.cookie-alert button {
-    width: auto;
-    margin: 0;
-    padding: 0.4rem 1rem;
-    font-size: inherit;
-}
-
-/* =========================================================================
    Motion & print
    ========================================================================= */
 
@@ -1284,9 +1395,9 @@ pre.mermaid {
     .site-header,
     .site-footer,
     .post-nav,
-    .cookie-alert,
     .author-card .social-links,
-    .skip-link {
+    .skip-link,
+    .code-copy {
         display: none !important;
     }
 

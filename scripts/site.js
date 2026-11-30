@@ -8,8 +8,6 @@
     var THEME_KEY = "theme";
     var root = document.documentElement;
     var themeToggle = document.getElementById("theme-toggle");
-    var prismLight = document.getElementById("prism-light");
-    var prismDark = document.getElementById("prism-dark");
 
     var getSystemTheme = function () {
         return darkMode.matches ? "dark" : "light";
@@ -41,19 +39,6 @@
     var syncThemeUI = function () {
         var override = root.getAttribute("data-theme");
         var effective = override || getSystemTheme();
-
-        if (prismLight && prismDark) {
-            if (override === "light") {
-                prismLight.media = "all";
-                prismDark.media = "not all";
-            } else if (override === "dark") {
-                prismLight.media = "not all";
-                prismDark.media = "all";
-            } else {
-                prismLight.media = "(prefers-color-scheme: light)";
-                prismDark.media = "(prefers-color-scheme: dark)";
-            }
-        }
 
         if (themeToggle) {
             var next = effective === "dark" ? "light" : "dark";
@@ -96,35 +81,6 @@
 
     syncThemeUI();
 
-    // Cookie notice ---------------------------------------------------------
-
-    var cookieName = "acceptCookies";
-
-    var hasCookie = function (key) {
-        return document.cookie.split(";").some(function (c) {
-            return c.trim().indexOf(key + "=") === 0;
-        });
-    };
-
-    var setCookie = function (key, value, expiryDays) {
-        var expires = new Date(Date.now() + expiryDays * 864e5).toUTCString();
-        document.cookie = key + "=" + encodeURIComponent(value) + ";expires=" + expires + ";path=/;SameSite=Lax";
-    };
-
-    var cookieAlert = document.getElementById("cookie-alert");
-    var acceptCookies = document.getElementById("accept-cookies");
-
-    if (cookieAlert && !hasCookie(cookieName)) {
-        cookieAlert.hidden = false;
-    }
-
-    if (acceptCookies) {
-        acceptCookies.addEventListener("click", function () {
-            setCookie(cookieName, true, 365);
-            cookieAlert.hidden = true;
-        });
-    }
-
     // Post content enhancements --------------------------------------------
 
     // Wrap tables so wide ones scroll horizontally instead of breaking layout.
@@ -138,12 +94,27 @@
         wrapper.appendChild(table);
     });
 
-    // Diagrams --------------------------------------------------------------
-
-    if (window.mermaid) {
-        window.mermaid.initialize({
-            startOnLoad: true,
-            theme: getEffectiveTheme() === "dark" ? "dark" : "neutral"
+    // Add a lightweight copy button to fenced code blocks.
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        document.querySelectorAll(".post-content div.highlight").forEach(function (block) {
+            var code = block.querySelector("code");
+            if (!code) {
+                return;
+            }
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "code-copy";
+            button.textContent = "Copy";
+            button.setAttribute("aria-label", "Copy code to clipboard");
+            button.addEventListener("click", function () {
+                navigator.clipboard.writeText(code.textContent).then(function () {
+                    button.textContent = "Copied";
+                    window.setTimeout(function () {
+                        button.textContent = "Copy";
+                    }, 1800);
+                });
+            });
+            block.appendChild(button);
         });
     }
 })();
