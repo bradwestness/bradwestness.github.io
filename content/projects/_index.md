@@ -18,6 +18,7 @@ description = "A self-hosted, WebAssembly-based IDE for working with coding agen
 name = "Ferrous"
 url = "https://ferrous.westness.cc"
 repo = "https://github.com/bradwestness/Ferrous"
+post = "/2026/11/30/introducing-ferrous/"
 image = "content/images/ferrous-logo.png"
 image_alt = "The Ferrous project logo."
 image_style = "logo"
