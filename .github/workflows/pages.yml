@@ -36,11 +36,16 @@ jobs:
       - name: Generate responsive images
         run: npm run optimize-images
 
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
         with:
-          source: ./
-          destination: ./_site
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build with Jekyll
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4
