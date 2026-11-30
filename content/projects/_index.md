@@ -8,9 +8,9 @@ name = "Open WebIDE"
 url = "https://openwebide.westness.cc"
 repo = "https://github.com/openwebide/openwebide"
 post = "/2026/10/13/introducing-open-webide/"
-image = "content/images/introducing-open-webide.png"
-image_alt = "The Open WebIDE banner on a dark grid background with a blue house terminal icon and the tagline Your code. Your models. Your browser."
-image_style = "banner"
+image = "content/images/openwebide-logo.png"
+image_alt = "The Open WebIDE logo: a blue house icon containing a terminal prompt on a dark rounded square."
+image_style = "logo"
 tags = ["Rust", "WebAssembly", "PWA"]
 description = "A self-hosted, WebAssembly-based IDE for working with coding agents across desktop and mobile, with an extensible plugin SDK and marketplace."
 
