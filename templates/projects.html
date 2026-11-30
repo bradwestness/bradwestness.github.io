@@ -11,7 +11,16 @@
 <section class="project-grid" aria-label="Personal projects">
     {% for project in section.extra.projects %}
     {%- set primary_url = project.url | default(value=project.repo) -%}
+    {%- set img_style = project.image_style | default(value="cover") -%}
     <article class="project-card">
+        <a class="project-card-image{% if img_style == 'logo' %} is-logo{% elif img_style == 'banner' %} is-banner{% endif %}" href="{{ primary_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            {% if project.image is defined and project.image != "" %}
+            {%- set img_alt = project.image_alt | default(value=project.name) -%}
+            {{ <responsive_image src={project.image} alt={img_alt} sizes="(min-width: 1200px) 560px, (min-width: 768px) 48vw, calc(100vw - 2rem)" loading="lazy" /> }}
+            {% else %}
+            <span class="placeholder">{{ project.name }}</span>
+            {% endif %}
+        </a>
         <div class="project-card-body">
             {% if project.tags is defined and project.tags | length > 0 %}
             <p class="project-card-tags">

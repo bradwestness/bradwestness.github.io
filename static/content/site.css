@@ -1311,6 +1311,68 @@ article.project-card:focus-within {
     transform: translateY(-3px);
 }
 
+.project-card-image {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--pico-card-sectioning-background-color);
+    text-decoration: none;
+}
+
+.project-card-image picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.project-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.project-card-image.is-logo {
+    padding: 1.75rem;
+    background:
+        radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.08), transparent 45%),
+        linear-gradient(135deg, var(--site-placeholder-a), var(--site-placeholder-b));
+}
+
+.project-card-image.is-logo img {
+    object-fit: contain;
+}
+
+.project-card-image.is-banner {
+    padding: 0.75rem;
+    background: #272e38;
+}
+
+.project-card-image.is-banner img {
+    object-fit: contain;
+}
+
+article.project-card:hover .project-card-image img {
+    transform: scale(1.03);
+}
+
+.project-card-image .placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 1.5rem;
+    background:
+        radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.08), transparent 45%),
+        linear-gradient(135deg, var(--site-placeholder-a), var(--site-placeholder-b));
+    color: var(--site-placeholder-fg);
+    font-family: var(--site-serif);
+    font-size: 1.85rem;
+    font-weight: 700;
+    font-style: italic;
+    text-align: center;
+}
+
 .project-card-body {
     display: flex;
     flex: 1;

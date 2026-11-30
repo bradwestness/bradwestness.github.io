@@ -8,6 +8,9 @@ name = "Open WebIDE"
 url = "https://openwebide.westness.cc"
 repo = "https://github.com/openwebide/openwebide"
 post = "/2026/10/13/introducing-open-webide/"
+image = "content/images/introducing-open-webide.png"
+image_alt = "The Open WebIDE banner on a dark grid background with a blue house terminal icon and the tagline Your code. Your models. Your browser."
+image_style = "banner"
 tags = ["Rust", "WebAssembly", "PWA"]
 description = "A self-hosted, WebAssembly-based IDE for working with coding agents across desktop and mobile, with an extensible plugin SDK and marketplace."
 
@@ -15,6 +18,9 @@ description = "A self-hosted, WebAssembly-based IDE for working with coding agen
 name = "Ferrous"
 url = "https://ferrous.westness.cc"
 repo = "https://github.com/bradwestness/Ferrous"
+image = "content/images/ferrous-logo.png"
+image_alt = "The Ferrous project logo."
+image_style = "logo"
 tags = ["C#", ".NET", "Roslyn"]
 description = "Rust-grade compile-time safety, zero-allocation primitives, source generators, and Clippy-style Roslyn analyzers for .NET 10 & .NET 11 / C# 15."
 
@@ -22,6 +28,8 @@ description = "Rust-grade compile-time safety, zero-allocation primitives, sourc
 name = "Celly.Json"
 repo = "https://github.com/bradwestness/Celly.Json"
 post = "/2026/11/29/introducing-celly-json/"
+image = "content/images/introducing-celly-json.jpg"
+image_alt = "Rows of vintage paper index cards arranged in a dark wooden filing rack."
 tags = ["C#", ".NET", "CEL"]
 description = "High-performance, minimal-allocation System.Text.Json adapter, JSON Schema static type checker, EF Core LINQ translator, and query generator for CEL in .NET."
 
@@ -29,6 +37,8 @@ description = "High-performance, minimal-allocation System.Text.Json adapter, JS
 name = "OBS HomeRun"
 repo = "https://github.com/bradwestness/obs-homerun"
 post = "/2026/10/07/introducing-obs-homerun/"
+image = "content/images/introducing-obs-homerun.jpg"
+image_alt = "A hand holding a television remote control pointed toward a turned-on flat screen TV."
 tags = ["Rust", "Tokio", "Axum"]
 description = "Turns an OBS Studio stream into a virtual HDTV tuner (UPnP/DLNA) for Smart TVs, packaged with MediaMTX in a multi-arch container image."
 +++
