@@ -29,8 +29,9 @@ description = "Rust-grade compile-time safety, zero-allocation primitives, sourc
 name = "Celly.Json"
 repo = "https://github.com/bradwestness/Celly.Json"
 post = "/2026/11/29/introducing-celly-json/"
-image = "content/images/introducing-celly-json.jpg"
-image_alt = "Rows of vintage paper index cards arranged in a dark wooden filing rack."
+image = "content/images/celly-json-logo.png"
+image_alt = "The Celly.Json logo: cream JSON curly braces framing three interlocking rings in periwinkle, plum, and gold."
+image_style = "logo"
 tags = ["C#", ".NET", "CEL"]
 description = "High-performance, minimal-allocation System.Text.Json adapter, JSON Schema static type checker, EF Core LINQ translator, and query generator for CEL in .NET."
 
