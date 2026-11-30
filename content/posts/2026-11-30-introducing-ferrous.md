@@ -2,10 +2,10 @@
 title = "Introducing Ferrous - Rust-Grade Compile-Time Safety for .NET"
 date = 2026-11-30
 path = "2026/11/30/introducing-ferrous"
-description = "After reading the Brown University Rust Book with my team's weekly book club, I built Ferrous: zero-allocation primitives, source generators, and Roslyn analyzers that bring Rust-style compile-time safety to .NET 10 and light up natively on .NET 11 / C# 15."
+description = "After reading the Brown University Rust Book with my team's weekly book club, I built Ferrous: zero-allocation primitives, source generators, and Roslyn analyzers that bring Rust-style, deterministic compile-time safety to .NET 10 and .NET 11—for both humans and the agentic coding loop."
 
 [taxonomies]
-categories = ["Software", ".NET", "Rust", "Libraries", "Architecture"]
+categories = ["Software", ".NET", "Rust", "AI", "Libraries", "Architecture"]
 
 [extra]
 image = "content/images/introducing-ferrous.jpg"
@@ -19,13 +19,21 @@ The catch, of course, is that we're primarily a .NET shop. You don't wake up on 
 
 That rabbit hole became **[Ferrous](https://ferrous.westness.cc/)**: a modular suite of zero-allocation primitives, source generators, Roslyn analyzers, IDE quick-fixes, and a `dotnet fe` CLI for .NET 10 and .NET 11.
 
-## Why This Feels Worth the Squeeze Now
+## Deterministic Guardrails for the Agentic Coding Loop
 
-A few years ago, building a full suite of Roslyn control-flow analyzers, source generators, and Clippy-style lints for C# would have felt like a lot of ceremony for the payoff. That calculus has changed in the era of coding agents—a theme I've been circling in recent posts on [build vs. rent](/2026/08/28/rethinking-build-vs-rent-in-the-era-of-coding-agents/), [using doc comments as agent instructions](/2026/08/06/some-assembly-required-using-doc-comments-as-agent-instructions/), and [reviewing PRs when nobody reads every line](/2026/11/27/impossible-mission-reviewing-prs-in-the-agentic-coding-era/).
+A big part of the goal behind Ferrous isn't just making C# feel more like Rust for human developers—it's giving the **agentic coding loop** deterministic, compile-time safety.
 
-It cuts both ways. On one hand, it's easier than ever to spin up new tools in Rust directly—and equally easier to build and maintain serious compile-time tooling for the .NET codebases you already own. On the other hand, when coding agents are producing large diffs at high speed, **compile-time rigor pays off way more than it used to**.
+In my last post, [Impossible Mission: Reviewing PRs in the Agentic Coding Era](/2026/11/27/impossible-mission-reviewing-prs-in-the-agentic-coding-era/), I argued that the era of a human reading every line of every pull request is over. When a single agentic PR can touch dozens of files and thousands of lines, line-by-line review turns into a rubber stamp, and the hardest question becomes: **how do you trust code you didn't read line by line?** In that post I split the problem into *coherence* (keeping a shared mental model of the system) and *confidence* (knowing the code actually holds up), building on earlier posts on [build vs. rent](/2026/08/28/rethinking-build-vs-rent-in-the-era-of-coding-agents/) and [using doc comments as agent instructions](/2026/08/06/some-assembly-required-using-doc-comments-as-agent-instructions/).
 
-A coding agent can happily write a subtle bug that looks fine in a skim: swallowing a return value, holding a lock across an `await`, forgetting a new enum case in a `switch`, or reusing an object after a state transition. If those invariants live in tribal knowledge or PR comments, they will eventually slip through. If they live in the compiler—and fail the build with `rustc`-style diagnostics that include the exact cause and an actionable `help:` hint—both humans and agents fix them immediately in the inner loop.
+Containerized integration tests are one pillar of confidence. **Compile-time enforcement is the other.**
+
+Most of the guardrails people put around coding agents today are **probabilistic**. Prompts, `AGENTS.md` files, doc comments, and even LLM-powered PR reviews are genuinely useful, and you should use them—but they are still suggestions to a stochastic system. When a context window gets long or a diff gets large, probabilistic rules eventually get bent, forgotten, or skimmed past. Relying on human eyeballs—or another LLM—to catch every subtle mistake in a 3,000-line diff is a losing game.
+
+A compiler doesn't forget, doesn't get tired, and doesn't negotiate.
+
+A coding agent can happily produce locally plausible code with a subtle bug that looks completely fine in a skim: swallowing a return value, holding a lock across an `await`, forgetting a new enum case in a `switch`, passing raw primitives in the wrong order, or reusing an object after a state transition. If those invariants live in tribal knowledge, Markdown instructions, or PR comments, they will eventually slip through—and erode your trust in agentic output. If they live in the type system and the compiler—and deterministically fail `dotnet build` with `rustc`-style diagnostics that pinpoint the exact cause and include an actionable `help:` hint—the agent gets an immediate, unambiguous signal in its inner loop and fixes the bug on the very next turn, before a human ever opens the PR.
+
+That changes what code review has to carry. When you know the build will refuse to pass if an error is ignored, a lock is mishandled, or a workflow skips a required state transition, you don't have to hunt for those bugs in a massive diff—you can spend your review energy on system design and coherence instead. A few years ago, building a full suite of Roslyn control-flow analyzers, source generators, and Clippy-style lints for C# would have felt like a lot of ceremony for the payoff. In the agentic coding era, that tight, deterministic feedback loop is a huge reason Rust has become such a compelling target for agents—and Ferrous is my attempt to bring that same compile-time safety net to the .NET codebases we already build and maintain.
 
 ## Just the Hits
 
@@ -100,7 +108,7 @@ _ = new Published();
 //   help: transition from an initial state via a [ConsumesSelf] method
 ```
 
-Every `FE*` diagnostic is modeled on `rustc`'s output—short summary, causal location wired into IDE `AdditionalLocations`, an actionable `help:` hint, and a link to the docs—paired with Roslyn IDE quick-fixes for the most common rules.
+Every `FE*` diagnostic is modeled on `rustc`'s output—short summary, causal location wired into IDE `AdditionalLocations`, an actionable `help:` hint, and a link to the docs—paired with Roslyn IDE quick-fixes for the most common rules. Those structured `help:` hints are just as valuable for a coding agent parsing `dotnet build` output as they are for a human in an IDE.
 
 ### 4. Data-Owning Concurrency and Thread-Safety Analyzers
 
@@ -128,4 +136,4 @@ Toy snippets only tell you so much. To pressure-test how these patterns actually
 
 You can walk through the full 7-chapter case study at **[ferrous.westness.cc/music-store/](https://ferrous.westness.cc/music-store/)**, browse the [companion repository](https://github.com/bradwestness/FerrousMusicStore), or poke around the [live Music Store API docs](https://ferrous.westness.cc/music-store/api/).
 
-The main documentation is at [ferrous.westness.cc](https://ferrous.westness.cc/) and the source is on GitHub at [github.com/bradwestness/Ferrous](https://github.com/bradwestness/Ferrous). If you're a .NET shop that's been eyeing Rust's compile-time guarantees—or looking for stricter guardrails for your coding agents—give it a spin and let me know what you think.
+The main documentation is at [ferrous.westness.cc](https://ferrous.westness.cc/) and the source is on GitHub at [github.com/bradwestness/Ferrous](https://github.com/bradwestness/Ferrous). If you're a .NET shop that's been eyeing Rust's compile-time guarantees—or looking for deterministic, compiler-enforced guardrails for your agentic coding loop—give it a spin and let me know what you think.
