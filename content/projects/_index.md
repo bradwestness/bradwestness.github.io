@@ -35,6 +35,7 @@ description = "High-performance, minimal-allocation System.Text.Json adapter, JS
 
 [[extra.projects]]
 name = "OBS HomeRun"
+url = "https://obshomerun.westness.cc"
 repo = "https://github.com/bradwestness/obs-homerun"
 post = "/2026/10/07/introducing-obs-homerun/"
 image = "content/images/obs-homerun-logo.png"
