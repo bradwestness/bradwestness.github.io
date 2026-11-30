@@ -1080,7 +1080,8 @@ article.about > header {
 
 /* Rouge syntax tokens */
 .highlight .c, .highlight .ch, .highlight .cd, .highlight .cpf,
-.highlight .c1, .highlight .cm, .highlight .cp, .highlight .cs {
+.highlight .c1, .highlight .cm, .highlight .cp, .highlight .cs,
+.highlight .go, .highlight .gp {
     color: var(--syn-comment);
     font-style: italic;
 }
@@ -1089,7 +1090,8 @@ article.about > header {
     color: var(--syn-keyword);
     font-weight: 600;
 }
-.highlight .kt, .highlight .nc, .highlight .nn, .highlight .no, .highlight .nb {
+.highlight .kt, .highlight .nc, .highlight .nn, .highlight .no,
+.highlight .nb, .highlight .bp, .highlight .ne, .highlight .ni {
     color: var(--syn-type);
 }
 .highlight .s, .highlight .sa, .highlight .sb, .highlight .sc, .highlight .dl,
@@ -1101,17 +1103,24 @@ article.about > header {
 .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
     color: var(--syn-number);
 }
-.highlight .nf, .highlight .fm, .highlight .nx {
+.highlight .nf, .highlight .fm, .highlight .nx, .highlight .gh, .highlight .gu {
     color: var(--syn-func);
 }
 .highlight .nt {
     color: var(--syn-tag);
 }
-.highlight .na, .highlight .nd, .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi {
+.highlight .na, .highlight .nd, .highlight .nl, .highlight .py,
+.highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi {
     color: var(--syn-attr);
 }
-.highlight .o, .highlight .ow, .highlight .p {
+.highlight .o, .highlight .ow, .highlight .p, .highlight .pi {
     color: var(--syn-op);
+}
+.highlight .ge {
+    font-style: italic;
+}
+.highlight .gs {
+    font-weight: 600;
 }
 .highlight .gd {
     color: var(--syn-del);
