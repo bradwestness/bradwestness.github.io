@@ -17,7 +17,9 @@
     {%- endif %}
     <img src="{{ include.src | relative_url }}"
         alt="{{ include.alt | escape }}"
+        {%- if include.class %}
         class="{{ include.class }}"
+        {%- endif %}
         {%- if responsive_image %}
         width="{{ responsive_image.width }}"
         height="{{ responsive_image.height }}"

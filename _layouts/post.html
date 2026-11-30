@@ -3,79 +3,75 @@ layout: default
 single: true
 ---
 
-<article>
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if post %}
-        {% assign categories = post.categories %}
-    {% else %}
-        {% assign categories = page.categories %}
-    {% endif %}
-    {% if categories and categories.size > 0 %}
-        <div class="meta">
-            <div class="tags">
-                <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                {% for category in categories %}
-                <a class="badge text-bg-secondary text-decoration-none" href="{{ '/categories/' | relative_url }}#{{ category | slugify }}">{{ category }}</a>
-                {% endfor %}
-            </div>
-        </div>
-    {% endif %}   
-    <section class="post-content">
-        {% if page and post.image %}
-            {% assign image = post.image %}
-            {% assign image_alt = post.image_alt %}
-        {% elsif page and page.image %}
-            {% assign image = page.image %}
-            {% assign image_alt = page.image_alt %}
+<article class="post">
+    {%- assign post_words = content | strip_html | number_of_words -%}
+    {%- assign post_minutes = post_words | divided_by: 230 | at_least: 1 -%}
+    <header class="post-header">
+        {% if page.categories and page.categories.size > 0 %}
+        <p class="post-tags">
+            {%- for category in page.categories %}
+            <a class="tag" href="{{ '/categories/' | relative_url }}#{{ category | slugify }}">{{ category }}</a>
+            {%- endfor %}
+        </p>
         {% endif %}
-        {% if image %}
-            <p class="post-image">
-                {% include responsive-image.html
-                    src=image
-                    alt=image_alt
-                    class="img-fluid w-100"
-                    sizes="(min-width: 1400px) 856px, (min-width: 1200px) 736px, (min-width: 992px) 616px, (min-width: 768px) 696px, (min-width: 576px) 516px, calc(100vw - 24px)"
-                    fetchpriority="high"
-                %}
+        <h1 class="post-title">{{ page.title }}</h1>
+        <div class="byline">
+            <img src="{{ site.logo | relative_url }}" alt="" width="44" height="44" />
+            <p>
+                <a href="{{ '/about/' | relative_url }}" rel="author">{{ site.author.name }}</a>
+                <span>
+                    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+                    <span aria-hidden="true">&middot;</span>
+                    {{ post_minutes }} min read
+                </span>
             </p>
-        {% endif %}
+        </div>
+    </header>
+
+    {% if page.image %}
+    <figure class="post-image">
+        {% include responsive-image.html
+            src=page.image
+            alt=page.image_alt
+            sizes="(min-width: 1120px) 1088px, calc(100vw - 2rem)"
+            fetchpriority="high"
+        %}
+    </figure>
+    {% endif %}
+
+    <section class="post-content">
         {{ content }}
     </section>
+
     <footer class="post-footer">
-        <div class="clearfix">
-            <section class="author float-start">
-                <h4>Brad Westness</h4>
-                <p class="text-secondary">
-                    <em>
-                        <time datetime="{{ page.date }}">
-                            {{ page.date | date_to_string }}
-                        </time>
-                    </em>
-                </p>
-            </section>
-        </div>
+        <aside class="author-card" aria-label="About the author">
+            <a href="{{ '/about/' | relative_url }}">
+                <img src="{{ site.logo | relative_url }}" alt="" width="72" height="72" loading="lazy" />
+            </a>
+            <div>
+                <p class="author-name"><a href="{{ '/about/' | relative_url }}">{{ site.author.name }}</a></p>
+                <p class="author-bio">{{ site.description }}</p>
+                {% include social-links.html %}
+            </div>
+        </aside>
 
         {% if page.previous.url or page.next.url %}
-        <nav aria-label="Post navigation" class="d-print-none">
-            <ul class="pagination">
-                {% if page.previous.url %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ page.previous.url }}">
-                        <span aria-hidden="true">&laquo;</span> {{ page.previous.title }}
-                    </a>
-                </li>
-                {% endif %}
-
-                {% if page.next.url %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ page.next.url }}">
-                        {{ page.next.title }} <span aria-hidden="true">&raquo;</span>
-                    </a>
-                </li>
-                {% endif %}
-            </ul>
+        <nav class="post-nav" aria-label="Post navigation">
+            {% if page.previous.url %}
+            <a class="post-nav-link prev" href="{{ page.previous.url | relative_url }}" rel="prev">
+                <small>&larr; Previous</small>
+                <span>{{ page.previous.title }}</span>
+            </a>
+            {% else %}
+            <span></span>
+            {% endif %}
+            {% if page.next.url %}
+            <a class="post-nav-link next" href="{{ page.next.url | relative_url }}" rel="next">
+                <small>Next &rarr;</small>
+                <span>{{ page.next.title }}</span>
+            </a>
+            {% endif %}
         </nav>
         {% endif %}
-
     </footer>
 </article>

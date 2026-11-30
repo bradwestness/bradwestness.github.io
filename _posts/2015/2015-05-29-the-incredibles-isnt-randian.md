@@ -24,7 +24,7 @@ lack of involvement in his children's lives while selfishly
 endangering their secret identities to feel good about himself. 
 
 
-<div class="embed-responsive embed-responsive-16by9">
+<div class="embed">
 <iframe width="560" height="315" src="https://www.youtube.com/embed/p7c1HDUHlJo" frameborder="0" allowfullscreen></iframe>
 </div>
 
@@ -45,7 +45,7 @@ The other scene people use to support this argument is Dash
 complaining about how calling everyone special is "another way of 
 saying no-one is." 
 
-<div class="embed-responsive embed-responsive-16by9">
+<div class="embed">
 <iframe width="560" height="315" src="https://www.youtube.com/embed/1E9pKU_N15A" frameborder="0" allowfullscreen></iframe>
 </div>
 
@@ -92,7 +92,7 @@ to think that "making everyone equal is bad" is the film's ethos
 &mdash; it's the villain's plan, for crying out loud &mdash; 
 this is again wilfully ignoring the details. 
 
-<div class="embed-responsive embed-responsive-16by9">
+<div class="embed">
 <iframe width="560" height="315" src="https://www.youtube.com/embed/iRlh_w6uRds" frameborder="0" allowfullscreen></iframe>
 </div>
 
@@ -141,7 +141,7 @@ which is meant to be funny):
 
 > Except when I rap so I guess it ain't true 
 
-<div class="embed-responsive embed-responsive-16by9">
+<div class="embed">
 <iframe width="560" height="315" src="https://www.youtube.com/embed/i-QadwBCqQw" frameborder="0" allowfullscreen></iframe>
 </div>
 

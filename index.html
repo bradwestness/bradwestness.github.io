@@ -1,85 +1,87 @@
 ---
 layout: default
+wide: true
 title: Software architecture, Brewers baseball, pop culture, etc.
 description: Brad Westness writes about software architecture, .NET, self-hosting, Brewers baseball, and pop culture.
 ---
 
-{% assign index = true %}
-<section class="post-list" itemscope="" itemtype="http://schema.org/Blog">
+{% if paginator.page == 1 %}
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+        <p class="eyebrow">Brad Westness &middot; Wisconsin</p>
+        <h1 id="hero-title">Software, baseball, and whatever else sticks in my craw.</h1>
+        <p class="lead">
+            I&rsquo;m a software architect in south-central Wisconsin. I write about software
+            architecture, .NET, self-hosting, Brewers baseball, and pop culture.
+        </p>
+        {% include social-links.html %}
+    </div>
+    <a href="{{ '/about/' | relative_url }}" class="hero-avatar">
+        <img src="{{ site.logo | relative_url }}" alt="A caricature of Brad Westness wearing glasses and smiling." width="224" height="224" />
+    </a>
+</section>
+{% endif %}
+
+<section class="post-list" itemscope itemtype="http://schema.org/Blog" aria-label="{% if paginator.page == 1 %}Latest posts{% else %}Posts, page {{ paginator.page }}{% endif %}">
     {% for post in paginator.posts %}
-    {% assign content = post.content %}
-    <article itemscope="" itemtype="http://schema.org/BlogPosting" role="article" class="post-item post">
-        <header class="post-item-header">
-            <h2 itemprop="name" class="post-item-title">
-                <a href="{{ post.url }}">{{ post.title }}</a>
+    {% assign featured = false %}
+    {% if forloop.first and paginator.page == 1 %}{% assign featured = true %}{% endif %}
+    <article class="post-card{% if featured %} featured{% endif %}" itemscope itemtype="http://schema.org/BlogPosting">
+        <a class="post-card-image" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+            {% if post.image and post.image.size > 0 %}
+            {% assign thumbnail_alt = post.image_alt | default: post.title %}
+            {% if forloop.first %}
+                {% assign thumbnail_loading = nil %}
+                {% assign thumbnail_priority = "high" %}
+            {% else %}
+                {% assign thumbnail_loading = "lazy" %}
+                {% assign thumbnail_priority = nil %}
+            {% endif %}
+            {% if featured %}
+                {% assign thumbnail_sizes = "(min-width: 1200px) 640px, (min-width: 900px) 55vw, calc(100vw - 2rem)" %}
+            {% else %}
+                {% assign thumbnail_sizes = "(min-width: 1200px) 380px, (min-width: 640px) 45vw, calc(100vw - 2rem)" %}
+            {% endif %}
+            {% include responsive-image.html
+                src=post.image
+                alt=thumbnail_alt
+                sizes=thumbnail_sizes
+                loading=thumbnail_loading
+                fetchpriority=thumbnail_priority
+            %}
+            {% else %}
+            <span class="placeholder">{{ post.categories | first | default: "Blog" }}</span>
+            {% endif %}
+        </a>
+        <div class="post-card-body">
+            {% include post-meta.html post=post %}
+            {% if featured %}<p class="eyebrow">Latest post</p>{% endif %}
+            <h2 itemprop="name" class="post-card-title">
+                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
             </h2>
-        </header>
-        {% if post.categories and post.categories.size > 0 %}
-            <div class="meta">
-                <div class="tags">
-                    <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                    {% for category in post.categories %}
-                    <a class="badge text-bg-secondary text-decoration-none" href="{{ '/categories/' | relative_url }}#{{ category | slugify }}">{{ category }}</a>
-                    {% endfor %}
-                </div>
-            </div>
-        {% endif %}
-        <section itemprop="description" class="post-item-excerpt">
-            <div class="row">
-                <div class="col">
-                    <p class="excerpt">
-                        <a class="excerpt" href="{{ post.url }}">{{- post.excerpt | strip_html -}}</a>
-                    </p>
-                </div>                
-                {% if post.image and post.image.size > 0 %}
-                    <div class="col-3">
-                        <a class="excerpt" href="{{ post.url }}">
-                            {% assign thumbnail_alt = post.image_alt | default: post.title %}
-                            {% if forloop.first %}
-                                {% assign thumbnail_loading = nil %}
-                                {% assign thumbnail_priority = "high" %}
-                            {% else %}
-                                {% assign thumbnail_loading = "lazy" %}
-                                {% assign thumbnail_priority = nil %}
-                            {% endif %}
-                            {% include responsive-image.html
-                                src=post.image
-                                alt=thumbnail_alt
-                                class="img-thumbnail"
-                                sizes="(min-width: 1400px) 196px, (min-width: 1200px) 166px, (min-width: 992px) 136px, (min-width: 768px) 156px, (min-width: 576px) 111px, calc(25vw - 24px)"
-                                loading=thumbnail_loading
-                                fetchpriority=thumbnail_priority
-                            %}
-                        </a>
-                    </div>
-                {% endif %}      
-            </div>      
-        </section>
-        <footer class="post-item-footer">
-            <ul class="post-item-meta-list list-inline">
-                <li class="post-item-meta-item list-inline-item text-secondary">
-                    <em>{{ post.date | date_to_string }}</em>
-                </li>
-            </ul>
-        </footer>
+            {% if featured %}
+            <p itemprop="description" class="post-card-excerpt">{{ post.excerpt | strip_html | strip | truncatewords: 60 }}</p>
+            <a class="read-more" href="{{ post.url | relative_url }}" aria-hidden="true" tabindex="-1">Keep reading &rarr;</a>
+            {% else %}
+            <p itemprop="description" class="post-card-excerpt">{{ post.excerpt | strip_html | strip | truncatewords: 26 }}</p>
+            {% endif %}
+        </div>
     </article>
     {% endfor %}
 </section>
 
 {% if paginator.total_pages > 1 %}
-<nav aria-label="Blog pages">
-    <ul class="pagination">
-        {% if paginator.next_page %}
-        <li class="page-item">
-            <a class="page-link" href="{{ paginator.next_page_path }}"><span aria-hidden="true">&laquo;</span> Older Posts</a>
-        </li>
-        {% endif %}
-
-        {% if paginator.previous_page %}
-        <li class="page-item">
-            <a class="page-link" href="{{ paginator.previous_page_path }}">Newer Posts <span aria-hidden="true">&raquo;</span></a>
-        </li>
-        {% endif %}
-    </ul>
+<nav class="pagination" aria-label="Blog pages">
+    {% if paginator.previous_page %}
+    <a role="button" class="outline" href="{{ paginator.previous_page_path | relative_url }}" rel="prev">&larr; Newer</a>
+    {% else %}
+    <span></span>
+    {% endif %}
+    <span class="page-count">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+    {% if paginator.next_page %}
+    <a role="button" class="outline" href="{{ paginator.next_page_path | relative_url }}" rel="next">Older &rarr;</a>
+    {% else %}
+    <span></span>
+    {% endif %}
 </nav>
 {% endif %}

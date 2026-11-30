@@ -1,0 +1,12 @@
+{%- comment -%}
+    Renders the date / reading time line for a post card.
+    Usage: {% include post-meta.html post=post %}
+{%- endcomment -%}
+{%- assign meta_post = include.post -%}
+{%- assign meta_words = meta_post.content | strip_html | number_of_words -%}
+{%- assign meta_minutes = meta_words | divided_by: 230 | at_least: 1 -%}
+<p class="post-meta">
+    <time datetime="{{ meta_post.date | date_to_xmlschema }}">{{ meta_post.date | date: "%b %-d, %Y" }}</time>
+    <span aria-hidden="true">&middot;</span>
+    <span>{{ meta_minutes }} min read</span>
+</p>

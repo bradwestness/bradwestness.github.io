@@ -11,7 +11,7 @@ image_alt: A .sql file named GetTop10ArtistsByPlaylistCount.sql open in Visual S
 
 I've been gnawing on this bone for a long time: data persistence is perhaps the most important part of essentially any non-trivial application, and yet it's the piece that seems to get the least tooling love in many programming ecosystems.
 
-<div class="alert alert-warning" role="alert">
+<div class="callout" role="note">
     <strong>Historical note:</strong> EFQueryScript and EFQueryScript.Core have been decommissioned and are no longer maintained. This post remains available for historical context. For new projects, use <a href="https://learn.microsoft.com/en-us/ef/core/querying/sql-queries">Entity Framework Core's built-in SQL-query APIs</a>; SQL files can still be stored as embedded resources when keeping queries in separate files is useful.
 </div>
 
