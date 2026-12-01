@@ -899,14 +899,44 @@ article.about > header {
 
 .post-content h2,
 .post-content h3,
-.post-content h4 {
+.post-content h4,
+.post-content h5,
+.post-content h6 {
     margin-top: 2.5rem;
     margin-bottom: 0.75rem;
+    scroll-margin-top: 4.5rem;
 }
 
 .post-content h2 { font-size: 1.75rem; }
 .post-content h3 { font-size: 1.35rem; }
 .post-content h4 { font-size: 1.15rem; }
+
+.post-content .zola-anchor {
+    margin-left: 0.4rem;
+    color: var(--pico-muted-color);
+    font-weight: 400;
+    text-decoration: none;
+    opacity: 0.45;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .post-content .zola-anchor {
+        opacity: 0;
+    }
+
+    .post-content :is(h2, h3, h4, h5, h6):hover .zola-anchor,
+    .post-content :is(h2, h3, h4, h5, h6):focus-within .zola-anchor {
+        opacity: 0.65;
+    }
+}
+
+.post-content .zola-anchor:hover,
+.post-content .zola-anchor:focus-visible {
+    opacity: 1;
+    color: var(--pico-primary);
+    text-decoration: none;
+}
 
 .post-content img {
     display: block;
