@@ -9,7 +9,7 @@ categories = ["Software", "Home Lab", "DIY", "Rust", "AI"]
 
 [extra]
 image = "content/images/introducing-open-webide.png"
-image_alt = "The Open WebIDE banner on a dark grid background: a blue house icon containing a terminal prompt, next to the words Open WebIDE, the tagline Your code. Your models. Your browser., and the address openwebide.westness.cc."
+image_alt = "Open WebIDE workspace showing a file tree on the left, an inline diff for a Rust forecast project in the center editor, and an AI coding agent chat pane on the right."
 +++
 Local models take a while to respond, and that gets old when you're sitting at your desk watching a spinner. I've been writing about [putting a coding agent on every desk](/2026/08/26/running-qwen3-coder-next-on-bazzite/), [adding a second GPU](/2026/09/07/two-gpus-and-a-bigger-context-window/), and [running a fast model in a sidecar](/2026/09/15/fast-model-in-a-sidecar/). The models keep getting better, but I was still tethered to my desk waiting on them.
 
