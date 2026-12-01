@@ -116,7 +116,7 @@ In standard C#, a `lock` object sits *next* to the state it's supposed to protec
 
 ### 5. Clippy-Style Pedantic Lints and Rust-Inspired Testing
 
-Flipping `<FerrousPedantic>true</FerrousPedantic>` enables Clippy-style rules (`FE0400`–`FE0428`), including exhaustive switches, bounds-aware indexing, and immutable DTO checks. On the test side, `Ferrous.Testing` adds `trybuild`-style negative compilation assertions (`CompileAssert`), `proptest`-style property testing with shrinking (`PropAssert.ForAll`), and `AllocAssert.Zero` for hot-path verification.
+Flipping `<FerrousPedantic>true</FerrousPedantic>` enables Clippy-style pedantic rules (including exhaustive switches, bounds-aware indexing, memory/pool safety, format/culture/time discipline, NativeAOT JSON checks, and immutable DTO checks). On the test side, `Ferrous.Testing` adds `trybuild`-style negative compilation assertions (`CompileAssert`), `proptest`-style property testing with shrinking (`PropAssert.ForAll`), and `AllocAssert.Zero` for hot-path verification.
 
 There are also opt-in integration packages for the rest of the .NET stack: `Ferrous.AspNetCore` (NativeAOT-friendly `Result`/`Option` to `ProblemDetails` and OpenAPI), `Ferrous.EntityFrameworkCore` (`ValueConverter`s for `[Newtype]`/`NonEmptyString`/`NonZero<T>`), and `Ferrous.Http` (exception-free `HttpClient` returning `Result<T, HttpError>`).
 
@@ -134,6 +134,6 @@ As the language and BCL absorb more of these guarantees, Ferrous gets thinner in
 
 To see how these pieces hold up together in a real web app (ASP.NET Core Minimal APIs, EF Core on SQLite, OpenAPI, validated newtypes, and typestate-enforced checkout workflows), I ported the classic .NET Music Store end to end.
 
-You can read the 7-chapter walkthrough at [ferrous.westness.cc/music-store/](https://ferrous.westness.cc/music-store/), browse the [companion repository](https://github.com/bradwestness/FerrousMusicStore), or check out the [live Music Store API docs](https://ferrous.westness.cc/music-store/api/).
+You can read the chapter-by-chapter walkthrough at [ferrous.westness.cc/music-store/](https://ferrous.westness.cc/music-store/), browse the [companion repository](https://github.com/bradwestness/FerrousMusicStore), or check out the [live Music Store API docs](https://ferrous.westness.cc/music-store/api/).
 
 The main documentation is at [ferrous.westness.cc](https://ferrous.westness.cc/) and the source is on GitHub at [github.com/bradwestness/Ferrous](https://github.com/bradwestness/Ferrous). If you're a .NET shop eyeing Rust's compile-time guarantees, or looking for deterministic guardrails for your coding agents, give it a spin and let me know what you think.
