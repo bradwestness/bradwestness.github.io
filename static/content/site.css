@@ -912,23 +912,27 @@ article.about > header {
 .post-content h4 { font-size: 1.15rem; }
 
 .post-content .zola-anchor {
-    margin-left: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.45rem;
+    padding: 0.2rem;
+    border-radius: var(--site-radius-sm);
     color: var(--pico-muted-color);
-    font-weight: 400;
     text-decoration: none;
-    opacity: 0.45;
+    vertical-align: middle;
+    opacity: 0;
     transition: opacity 0.15s ease, color 0.15s ease;
 }
 
-@media (hover: hover) {
-    .post-content .zola-anchor {
-        opacity: 0;
-    }
+.post-content .zola-anchor .zola-anchor-icon {
+    width: 0.72em;
+    height: 0.72em;
+    vertical-align: 0;
+}
 
-    .post-content :is(h2, h3, h4, h5, h6):hover .zola-anchor,
-    .post-content :is(h2, h3, h4, h5, h6):focus-within .zola-anchor {
-        opacity: 0.65;
-    }
+.post-content :is(h2, h3, h4, h5, h6):hover .zola-anchor,
+.post-content :is(h2, h3, h4, h5, h6):focus-within .zola-anchor {
+    opacity: 0.7;
 }
 
 .post-content .zola-anchor:hover,
