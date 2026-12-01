@@ -583,64 +583,8 @@ body > footer.site-footer {
 }
 
 /* =========================================================================
-   Home
+   Home — Post cards
    ========================================================================= */
-
-.hero {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: clamp(1.5rem, 5vw, 4rem);
-    padding-block: clamp(1rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem);
-}
-
-.hero h1 {
-    max-width: 18ch;
-    margin-bottom: 1rem;
-    font-size: clamp(2.25rem, 1.3rem + 3.6vw, 3.75rem);
-    line-height: 1.05;
-}
-
-.hero .lead {
-    max-width: 36rem;
-    margin-bottom: 1.25rem;
-}
-
-.hero-avatar img {
-    display: block;
-    width: clamp(9rem, 20vw, 14rem);
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow:
-        0 0 0 6px var(--pico-background-color),
-        0 0 0 9px var(--site-accent),
-        var(--pico-card-box-shadow);
-}
-
-@media (max-width: 639px) {
-    .hero {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-    }
-
-    .hero-avatar {
-        grid-row: 1;
-    }
-
-    .hero h1,
-    .hero .lead {
-        margin-inline: auto;
-    }
-
-    .hero .social-links {
-        justify-content: center;
-    }
-}
-
-/* ---------- Post cards ---------- */
 
 .post-list {
     display: grid;

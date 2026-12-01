@@ -3,23 +3,6 @@
 {% block main_class %} wide{% endblock %}
 
 {% block content %}
-{% if paginator.current_index == 1 %}
-<section class="hero" aria-labelledby="hero-title">
-    <div class="hero-text">
-        <p class="eyebrow">Brad Westness &middot; Wisconsin</p>
-        <h1 id="hero-title">Software, baseball, and whatever else sticks in my craw.</h1>
-        <p class="lead">
-            I&rsquo;m a software architect in south-central Wisconsin. I write about software
-            architecture, .NET, self-hosting, Brewers baseball, and pop culture.
-        </p>
-        {% include "partials/social-links.html" %}
-    </div>
-    <a href="/about/" class="hero-avatar">
-        <img src="{{ config.extra.logo }}" alt="{{ config.extra.default_image_alt }}" width="224" height="224" />
-    </a>
-</section>
-{% endif %}
-
 <section class="post-list" itemscope itemtype="http://schema.org/Blog" aria-label="{% if paginator.current_index == 1 %}Latest posts{% else %}Posts, page {{ paginator.current_index }}{% endif %}">
     {% for post in paginator.pages %}
     {% set featured = loop.first and paginator.current_index == 1 %}
