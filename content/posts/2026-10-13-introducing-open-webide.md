@@ -9,13 +9,11 @@ categories = ["Software", "Home Lab", "DIY", "Rust", "AI"]
 
 [extra]
 image = "content/images/introducing-open-webide.png"
-image_alt = "The Open WebIDE banner on a dark grid background: a blue house icon containing a terminal prompt, next to the words Open WebIDE, the tagline Your code. Your models. Your browser., and the address openwebide.com."
+image_alt = "The Open WebIDE banner on a dark grid background: a blue house icon containing a terminal prompt, next to the words Open WebIDE, the tagline Your code. Your models. Your browser., and the address openwebide.westness.cc."
 +++
 Local models take a while to respond, and that gets old when you're sitting at your desk watching a spinner. I've been writing about [putting a coding agent on every desk](/2026/08/26/running-qwen3-coder-next-on-bazzite/), [adding a second GPU](/2026/09/07/two-gpus-and-a-bigger-context-window/), and [running a fast model in a sidecar](/2026/09/15/fast-model-in-a-sidecar/). The models keep getting better, but I was still tethered to my desk waiting on them.
 
-What I wanted was to start a task, walk away, and get a notification on my phone when the turn was done. Then I'd pick up where the agent left off from whatever device I had handy, with everything still running on my own hardware. So I built it, and as of this week there are pre-1.0 nightly builds you can run yourself. I also nerd sniped myself into the classic developer trap of buying a domain name for a hobby project, so it has its own home at [openwebide.com](https://openwebide.com/).
-
-{{ <figure filename="xkcd-nerd-sniping.png" link="https://xkcd.com/356/" alt="A seven-panel xkcd comic. A stick figure says there's a certain type of brain that's easily disabled: show it an interesting problem and it involuntarily drops everything else to work on it. He has invented a new sport, nerd sniping, and points out a physicist crossing the road. He holds up a sign showing an infinite grid of one-ohm resistors and asking for the equivalent resistance between two marked nodes. The physicist stops to think about it, muttering 'Hmm, interesting', and is hit by a truck. The first stick figure says he will have no part in this, and his friend tells him to make a sign, it's fun." description="“Nerd Sniping” by Randall Munroe (xkcd.com/356), licensed under CC BY-NC 2.5." /> }}
+What I wanted was to start a task, walk away, and get a notification on my phone when the turn was done. Then I'd pick up where the agent left off from whatever device I had handy, with everything still running on my own hardware. So I built it, and as of this week there are pre-1.0 nightly builds you can run yourself. You can check it out at [openwebide.westness.cc](https://openwebide.westness.cc/).
 
 ## Why Build It
 
@@ -82,7 +80,7 @@ docker compose up -d
 
 Open `http://localhost:8080/`, register the first account, and use the **Servers** wizard to point it at your model server. Compose mounts `~/source` as the workspace, and the agent can see everything in it, so think about what you want in there.
 
-The biggest hurdle is that installing it as a PWA and getting push notifications both require HTTPS. I recommend [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) in a separate container, which gives your phone a trusted `https://<device>.<tailnet>.ts.net` address with no custom domain or port forwarding. It's all documented on [the project site](https://openwebide.com/), and there are Podman Quadlet units for the systemd crowd.
+The biggest hurdle is that installing it as a PWA and getting push notifications both require HTTPS. I recommend [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) in a separate container, which gives your phone a trusted `https://<device>.<tailnet>.ts.net` address with no custom domain or port forwarding. It's all documented on [the project site](https://openwebide.westness.cc/), and there are Podman Quadlet units for the systemd crowd.
 
 ## What's Next
 
