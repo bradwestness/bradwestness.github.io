@@ -1,59 +1,14 @@
-{% extends "base.html" %}
-
-{% block main_class %} wide{% endblock %}
-
-{% block content %}
-<header class="page-header">
-    <h1>Projects</h1>
-    <p class="lead">Open-source tools, libraries, and side projects I build and maintain.</p>
-</header>
-
-<section class="project-grid" aria-label="Personal projects">
-    {% for project in section.extra.projects %}
-    {%- set primary_url = project.url | default(value=project.repo) -%}
-    {%- set img_style = project.image_style | default(value="cover") -%}
-    <article class="project-card">
-        <a class="project-card-image{% if img_style == 'logo' %} is-logo{% elif img_style == 'banner' %} is-banner{% endif %}" href="{{ primary_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            {% if project.image is defined and project.image != "" %}
-            {%- set img_alt = project.image_alt | default(value=project.name) -%}
-            {{ <responsive_image src={project.image} alt={img_alt} sizes="(min-width: 1200px) 560px, (min-width: 768px) 48vw, calc(100vw - 2rem)" loading="lazy" /> }}
-            {% else %}
-            <span class="placeholder">{{ project.name }}</span>
-            {% endif %}
-        </a>
-        <div class="project-card-body">
-            {% if project.tags is defined and project.tags | length > 0 %}
-            <p class="project-card-tags">
-                {% for tag in project.tags %}
-                <span class="tag">{{ tag }}</span>
-                {% endfor %}
-            </p>
-            {% endif %}
-            <h2 class="project-card-title">
-                <a href="{{ primary_url }}" target="_blank" rel="noopener">{{ project.name }}</a>
-            </h2>
-            <p class="project-card-description">{{ project.description }}</p>
-        </div>
-        <footer class="project-card-links">
-            {% if project.url is defined and project.url != "" %}
-            <a href="{{ project.url }}" target="_blank" rel="noopener">
-                {{ <icon name="external" /> }}
-                <span>Website</span>
-            </a>
-            {% endif %}
-            {% if project.repo is defined and project.repo != "" %}
-            <a href="{{ project.repo }}" target="_blank" rel="noopener">
-                {{ <icon name="github" /> }}
-                <span>GitHub</span>
-            </a>
-            {% endif %}
-            {% if project.post is defined and project.post != "" %}
-            <a href="{{ project.post }}">
-                <span>Read post &rarr;</span>
-            </a>
-            {% endif %}
-        </footer>
-    </article>
-    {% endfor %}
-</section>
-{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects | {{ config.title }}</title>
+    <link rel="canonical" href="https://westness.cc/" />
+    <meta http-equiv="refresh" content="0; url=https://westness.cc/" />
+    <script>window.location.replace("https://westness.cc/");</script>
+</head>
+<body>
+    <p>Projects have moved to <a href="https://westness.cc/">westness.cc</a>.</p>
+</body>
+</html>
