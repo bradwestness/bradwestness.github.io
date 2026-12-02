@@ -19,7 +19,7 @@ In software testing, the term "[subject-under-test](https://en.wikipedia.org/wik
 
 ## Unit Tests: The Macro Lens
 
-{{ <figure filename="testing-focal-length-macro.jpg" description="Unit tests check the individual code paths within a class or method, everything else is abstracted away." /> }}
+{{ <figure filename="testing-focal-length-macro.jpg" alt="An extreme macro close-up photograph of a backlit green leaf showing its fine network of veins." description="Unit tests check the individual code paths within a class or method, everything else is abstracted away." /> }}
 
 A macro lens in photography is used for extreme close-ups, like zooming in on the veins of a leaf, or a single ant. This is a bit like a unit test. In this case, the subject-under-test is a single method or class. You use mocks, fakes, or stubs for literally everything not in that class. This is made easy if you're using [dependency injection](https://en.wikipedia.org/wiki/Dependency_injection) or [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control) patterns, as you can just inject the fake versions of the subject-under-test's dependencies when running the unit tests, while the actual running service would use real versions.
 
@@ -32,7 +32,7 @@ However, because you're so zoomed in on one particular subject, there are whole 
 
 ## Integration Tests: The Portrait Lens
 
-{{ <figure filename="testing-focal-length-portrait.jpg" description="Integration tests check multiple classes or methods working together in concert, even though they are all part of the same whole." /> }}
+{{ <figure filename="testing-focal-length-portrait.jpg" alt="Green tree leaves on slender branches in sharp focus against a softly blurred, sunlit bokeh canopy background." description="Integration tests check multiple classes or methods working together in concert, even though they are all part of the same whole." /> }}
 
 A portrait lens in photography is just what it sounds like; it's used for portraits, and it keeps one person sharp while blurring the background a bit to ensure the viewer focuses on the subject.
 
@@ -42,7 +42,7 @@ These kinds of tests work really well with containerized dependencies like those
 
 I think a lot of people get tripped up by the word "integration" here, thinking it means the tests must talk to real external dependencies, using real credentials and real over-the-wire networking. But integration in this context is just referring to the integration of the services within a single system; where a unit test checks if a single drawer in your kitchen can open and close, an integration test checks that *all* the drawers open and close without obstructing each other, but it's still not testing your neighbor's kitchen or the ones in a house three states away.
 
-{{ <figure filename="testing-focal-length-meme.png" description="Notice the integration test would still only test the drawers in this one kitchen, not whether the electrical grid and sewer system are hooked up and the garbage pickup comes on Tuesdays. Those are acceptance or end-to-end tests." /> }}
+{{ <figure filename="testing-focal-length-meme.png" alt="A meme showing an open wooden kitchen drawer hitting the handle of an adjacent perpendicular drawer, captioned 'UNIT TESTS PASSING' at the top and 'NO INTEGRATION TESTS' at the bottom." description="Notice the integration test would still only test the drawers in this one kitchen, not whether the electrical grid and sewer system are hooked up and the garbage pickup comes on Tuesdays. Those are acceptance or end-to-end tests." /> }}
 
 Integration tests work well with [service-oriented-architecture](https://en.wikipedia.org/wiki/Service-oriented_architecture), or [domain-driven design](https://en.wikipedia.org/wiki/Domain-driven_design). If you've got an event-driven service that creates a record when an event happens and then emits another event to a downstream topic, you can simply test the *edges* of the system by emitting events and reading from the source and target message queues, without needing to care about the exact code paths that are being executed. This means tests are much less brittle and are testing the actual integration points of the system; if these break it means you're likely to break other real downstream consumers of your data.
 
@@ -50,7 +50,7 @@ But using ephemeral, containerized resources instead of real dependencies is sti
 
 ## Acceptance Tests: The Telephoto Lens
 
-{{ <figure filename="testing-focal-length-telephoto.jpg" description="Acceptance tests check the whole workflow of a user-facing feature, including real dependencies." /> }}
+{{ <figure filename="testing-focal-length-telephoto.jpg" alt="A solitary green tree standing on a grassy rise in front of distant suburban rooftops and treetops under a partly cloudy blue sky." description="Acceptance tests check the whole workflow of a user-facing feature, including real dependencies." /> }}
 
 Telephoto lenses in photography are good for looking at things from a distance. At this focal length, the subject-under-test is the whole *system*, including several services working together. If you're making a web application using service-oriented-architecture or domain-driven design, chances are the user performing an action in the interface actually depends on a whole host of back-end services working in concert.
 
@@ -60,7 +60,7 @@ At this point, you're likely pointing the tests at a real running application (a
 
 ## End-to-End Tests: The Wide-Angle Lens
 
-{{ <figure filename="testing-focal-length-wide.jpg" description="End-to-end tests are the furthest level of zoom. If something's broken in here, good luck figuring out where the issue actually is." /> }}
+{{ <figure filename="testing-focal-length-wide.jpg" alt="An overhead aerial view looking straight down at a winding forest road cutting through dense green evergreens, with a lone car on the curve and a grassy clearing to the right." description="End-to-end tests are the furthest level of zoom. If something's broken in here, good luck figuring out where the issue actually is." /> }}
 
 End-to-end tests are like using a wide-angle lens in photography, the subject-under-test is the entire ecosystem at once. All real resources, real dependencies. This is a bit like testing that all the systems of a house work together: HVAC, plumbing, weatherproofing, gas, electric, garbage pick-up, etc. 
 

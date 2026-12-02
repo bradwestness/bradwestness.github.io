@@ -7,7 +7,7 @@ path = "2024/04/15/on-air-light-with-home-assistant-part-1"
 categories = ["Software", "Home Lab", "DIY"]
 
 [extra]
-image = "content/images/on_air_light_header.jpg"
+image = "content/images/on-air-light-header.jpg"
 image_alt = "An illuminated red and white 'ON AIR' studio sign glowing against a dark perforated wall."
 +++
 I've been working from home full time since March of 2020 (before that I was working from home two days a week for about a decade). Personally, I love not having to commute for half an hour just to sit at a computer somewhere else, along the flexibility being remote gives me to let the dog out, throw in a load of laundry over my lunch break, and pick up and drop off my kids from school.
@@ -20,7 +20,7 @@ It'd be nice if I had a way I could indicate whether or not I was on a call outs
 
 There are a lot of options available for these sorts of "on air" lights that recording studios use. However, there don't really seem to be any "smart" options.
 
-{{ <figure filename="on_air_light_screenshot_1.png" description="DuckDuckGo shopping results for 'on air light'" /> }}
+{{ <figure filename="on-air-light-duckduckgo-shopping-results.png" alt="DuckDuckGo Shopping search results for 'on air light' showing various illuminated 'ON AIR' signs from Amazon, eBay, and Walmart." description="DuckDuckGo shopping results for 'on air light'" /> }}
 
 Some come with switches or remotes, but I think going with a manual switch or remote based option would mean I would frequently forget to turn it on (or off). I also don't want to run a wired switch from my computer desk to the hallway outside the room. I would be nice if it just came on automatically whenever I'm on a call.
 
@@ -42,7 +42,7 @@ Luckily, there's a really great "agent" application for Windows called [HASS.Age
 
 In order for HASS.Agent to communicate with Home Assistant, you first need to add the [Mosquitto MQTT broker add-on](https://mosquitto.org/) to your Home Assistant instance, which you can do by going to Settings -> Add-ons -> Mosquitto Broker and clicking the Install button. [MQTT](https://en.wikipedia.org/wiki/MQTT) is a standard message queue protocol that enables services to publish events to Home Assistant in an asynchronous manner.
 
-{{ <figure filename="on_air_light_screenshot_2.png" description="Installing the Mosquitto MQTT broker add-on in Home Assistant" /> }}
+{{ <figure filename="on-air-light-mosquitto-broker-addon.png" alt="Home Assistant add-on page for the Mosquitto MQTT broker showing the 'Start on boot' toggle enabled, 'Watchdog' disabled, and a 'START' button." description="Installing the Mosquitto MQTT broker add-on in Home Assistant" /> }}
 
 Once the Mosquitto broker is installed, there are still a few more steps to configure so that HASS.Agent can connect to it. First, check the "Watchdog" option, so Home Assistant will automatically restart the add-on if it crashes. then click the Start button.
 
@@ -50,19 +50,19 @@ Once the Mosquitto broker is installed, there are still a few more steps to conf
 
 > I overlooked this step and it took me a while to figure out why HASS.Agent was not able to communicate with Home Assistant, so make sure you don't skip it.
 
-{{ <figure filename="on_air_light_screenshot_3.png" description="Enabling the MQTT service." /> }}
+{{ <figure filename="on-air-light-enable-mqtt-integration.png" alt="Home Assistant Integrations dashboard displaying a prompt to configure the MQTT integration via the Mosquitto broker add-on with a 'SUBMIT' button." description="Enabling the MQTT service." /> }}
 
 ### Setting up HASS.Agent
 
 Now that MQTT is running in the Home Assistant instance, we can actually set up HASS.Agent. First, you might want to create a user in Home Assistant for HASS.Agent to use when communicating with your instance. You can do this by going to Settings -> People -> Add Person and then creating a new user with a password of your choosing. I named mine `hass_agent`:
 
-{{ <figure filename="on_air_light_screenshot_4.png" description="Creating a user in Home Assistant for HASS.Agent to use." /> }}
+{{ <figure filename="on-air-light-hass-agent-user.png" alt="Home Assistant user settings modal for a new 'hass_agent' account with 'Allow person to login' and 'Administrator' enabled." description="Creating a user in Home Assistant for HASS.Agent to use." /> }}
 
 With that done, we can now run the HASS.Agent installer and step through the handy setup wizard. HASS.Agent has a bunch of capabilities for letting Home Assistant *control* your Windows machine and use it as a media player, etc. For my purposes, I don't really plan on using any of that. I just want to expose some "sensors" from my machine to Home Assistant so that I can create triggers based off of them.
 
 So, I left the Local API and Satellite Service options in HASS.Agent disabled. The main thing you want to ensure is that you configure the MQTT settings using the user account credentials we just created above.
 
-{{ <figure filename="on_air_light_screenshot_5.png" description="Configuring MQTT in HASS.Agent" /> }}
+{{ <figure filename="on-air-light-hass-agent-mqtt-config.png" alt="HASS.Agent MQTT configuration window showing 'Enable MQTT' checked, broker hostname 'homeassistant.local', port 1883, and username 'hass_agent'." description="Configuring MQTT in HASS.Agent" /> }}
 
 ### Creating Sensors
 
@@ -72,17 +72,17 @@ However, those still won't capture the situation where you're on a work call but
 
 In order to do that, we need to identify a process that only runs when actively on a call. Luckily, that's just the case with Zoom (which is what my work currently uses for remote video calls).
 
-{{ <figure filename="on_air_light_screenshot_6.png" description="Task Manager showing all processes with 'zoom' in the name when not on a call" /> }}
+{{ <figure filename="on-air-light-task-manager-zoom-idle.png" alt="Windows Task Manager filtered for 'zoom' showing three 'Zoom Meetings' processes and 'Zoom Sharing Service' running when not on a call." description="Task Manager showing all processes with 'zoom' in the name when not on a call" /> }}
 
 The above screenshot shows the Zoom processes that run all the time, even when you're not on a call. This is just the zoom idle process that gives you meeting reminders and such. Obviously we can't use that process for the sensor, because you'd appear to always be on a call whenever the computer is on.
 
 However, compare the above to the same screenshot when a call is active (my camera and microphone were both inactive when capturing this screenshot):
 
-{{ <figure filename="on_air_light_screenshot_7.png" description="The 'Zoom sharing host' process only launches when a call is active, under an executable called 'cpthost.exe'" /> }}
+{{ <figure filename="on-air-light-zoom-cpthost-process.png" alt="Windows Task Manager and 'CptHost.exe Properties' window with a red arrow connecting the active 'Zoom Sharing Host' process to 'CptHost.exe'." description="The 'Zoom sharing host' process only launches when a call is active, under an executable called 'cpthost.exe'" /> }}
 
 So, it appears we can base our ProcessActive sensor off of `cpthost.exe`, which only runs when actually on a call (as opposed to `zoom.exe`, which is just running all the time).
 
-{{ <figure filename="on_air_light_screenshot_8.png" description="Configuring the ProcessActive sensor in HASS.Agent for CptHost.exe" /> }}
+{{ <figure filename="on-air-light-hass-agent-processactive-sensor.png" alt="HASS.Agent 'Mod Sensor' dialog configuring a 'ProcessActiveSensor' named 'HQWINLT07994_zoomactive' to monitor the 'CptHost' process every 10 seconds." description="Configuring the ProcessActive sensor in HASS.Agent for CptHost.exe" /> }}
 
 > Note the description in the HASS.Agent configuration window says to omit the `.exe` extension from the process name, so here I'm just entering `CptHost` as the process to monitor.
 
@@ -90,7 +90,7 @@ Once configured, you can click "Store Sensor" and then "Store and Activate Senso
 
 Back in Home Assistant, you should now see your new sensor under Settings -> Devices & Services -> Entities. You may need to restart Home Assistant for it to notice the new sensor.
 
-{{ <figure filename="on_air_light_screenshot_9.png" description="The new 'ZoomActive' sensor within Home Assistant." /> }}
+{{ <figure filename="on-air-light-home-assistant-zoom-entity.png" alt="Home Assistant Entities list filtered for 'zoom' showing the new MQTT sensor entity in the Office area." description="The new 'ZoomActive' sensor within Home Assistant." /> }}
 
 Now that it's here, we can create automations based on it!
 
@@ -102,15 +102,15 @@ We'll create two automations: one to turn the "On Air" light on when a call star
 
  First, the call start trigger. Hit Create Automation and then Create New Automation, and then Add Trigger. Our "ZoomActive" sensor is an "Entity" in Home Assistant speak, so we want to use an Entity State trigger for our automation. When the HASS.Agent "ZoomActive" sensor sees the watched process start, the value goes from 0 to 1, so that's how we'll configure the trigger.
 
-{{ <figure filename="on_air_light_screenshot_10.png" description="Configuring the trigger for the 'Call Started' automation" /> }}
+{{ <figure filename="on-air-light-call-started-trigger.png" alt="Home Assistant 'On Air - Call Started' automation editor showing an entity trigger configured to fire when 'HQWINLT07994_zoomactive' changes from 0 to 1." description="Configuring the trigger for the 'Call Started' automation" /> }}
 
 I don't actually have an On Air light installed yet, so for now I'm just going to configure the action for the automation to send a notification to the Home Assistant app on my phone, to prove that it works. To do that, I created a Device action.
 
-{{ <figure filename="on_air_light_screenshot_11.png" description="Configuring the action for the 'Call Started' automation" /> }}
+{{ <figure filename="on-air-light-call-started-notification-action.png" alt="Home Assistant automation action panel configured to send an 'On Air - Call Started' notification to a Pixel 8 Pro device." description="Configuring the action for the 'Call Started' automation" /> }}
 
 Now if I start a Zoom call on my computer, I should get a notification on my phone that a call has started.
 
-{{ <figure filename="on_air_light_screenshot_12.gif" description="Success!" /> }}
+{{ <figure filename="on-air-light-phone-notification-test.gif" alt="Screen recording of an Android phone notification shade receiving a Home Assistant notification when a Zoom call starts." description="Success!" /> }}
 
 To create the "Call Ended" automation, I created another automation with the opposite Entity State trigger - when the ZoomActive sensor's value goes from 1 back to 0.
 

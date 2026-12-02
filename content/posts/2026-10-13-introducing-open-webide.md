@@ -35,7 +35,7 @@ The frontend and backend are both Rust compiled to WebAssembly, running on [Spin
 
 It felt native to me the first time I ran it on my phone as an installed PWA, with no browser chrome at all, and got a web push notification when the agent finished a turn. It's also my second Rust homelab project in a row, after [OBS HomeRun](/2026/10/07/introducing-obs-homerun/).
 
-{{ <figure filename="open-webide-narrow.png" description="The same app at a narrow width, where the layout collapses to one pane at a time with a tab bar for Sessions, Files, History, Editor, and Chat." /> }}
+{{ <figure filename="open-webide-narrow.png" alt="Open WebIDE in a narrow PWA window displaying a single-pane chat view above a bottom navigation bar with tabs for Sessions, Files, History, Editor, and Chat." description="The same app at a narrow width, where the layout collapses to one pane at a time with a tab bar for Sessions, Files, History, Editor, and Chat." /> }}
 
 ## Local and Remote
 
@@ -47,7 +47,7 @@ There's also project-less chat, which is the Open WebUI-style experience: a plai
 
 ## What's in the Box
 
-{{ <figure filename="open-webide-desktop.png" description="Open WebIDE installed as a PWA on the desktop, with this post open in the editor, the file tree and sessions on the left, and the agent chat on the right." /> }}
+{{ <figure filename="open-webide-desktop.png" alt="Open WebIDE running as a desktop PWA with the Sessions list and file tree on the left, the Markdown draft of this post in the center editor, and the agent chat pane on the right." description="Open WebIDE installed as a PWA on the desktop, with this post open in the editor, the file tree and sessions on the left, and the agent chat on the right." /> }}
 
 The agent reads, searches, edits, runs commands, and uses Git. Pending edits show up with Accept and Reject controls, and `Shift+Tab` cycles through approval modes from Manual up to YOLO. Around it there's an editor with syntax highlighting, search, diffs, and Markdown and image previews, plus a Git pane with commit history and a terminal, all in one workspace.
 

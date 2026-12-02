@@ -209,7 +209,7 @@ If you want an event at 6 AM during daylight time to still be at 6 AM after dayl
 
 It may seem counter-intuitive since [UTC does not observe Daylight Savings](https://en.wikipedia.org/wiki/Coordinated_Universal_Time), but if the locale that the event is actually happening *does*, you need to account for that when setting the corresponding UTC time. You can't "adjust" your way out of the UTC time not changing when the locale's offset does change.
 
-{{ <figure filename="rufus.gif" description="Animated GIF from BILL & TED'S EXCELLENT ADVENTURE (1989) showing Rufus (George Carlin) saying 'You have to dial one number higher.'" /> }}
+{{ <figure filename="rufus.gif" alt="Animated GIF from Bill & Ted's Excellent Adventure showing Rufus (George Carlin) standing beside a phone booth with Bill and Ted, captioned 'YOU HAVE TO DIAL ONE NUMBER HIGHER..'" description="Animated GIF from BILL & TED'S EXCELLENT ADVENTURE (1989) showing Rufus (George Carlin) saying 'You have to dial one number higher.'" /> }}
 
 > "Listen to this dude Rufus, he knows what he's doing."
 >

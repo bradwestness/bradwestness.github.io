@@ -7,7 +7,7 @@ path = "2019/07/22/things-i-wish-i-had-known-before-painting-my-house"
 categories = ["Personal", "DIY"]
 
 [extra]
-image = "content/images/painting.jpg"
+image = "content/images/bathroom-painting-prep.jpg"
 image_alt = "A small bathroom prepped for painting, with green painter's tape lining the tub surround and trim, a stepladder standing on a drop cloth, and rollers and tools piled in the bathtub."
 +++
 Over the course of the five years I lived in it, I painted every room

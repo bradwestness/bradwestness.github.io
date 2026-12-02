@@ -7,7 +7,7 @@ path = "2024/02/05/software-engineering-classes"
 categories = ["Software", "Engineering Culture"]
 
 [extra]
-image = "content/images/character_classes.jpg"
+image = "content/images/character-classes-dnd-dice.jpg"
 image_alt = "A set of orange polyhedral dice scattered across a Dungeons and Dragons character record sheet, with the equipment and skills columns visible underneath."
 +++
 Much like a role-playing game, software engineers come in a variety of types, or "builds." In gaming, these are referred to as "character classes." Which are you?
@@ -22,7 +22,7 @@ To gaze upon the result of their labors is to gaze into the abyss of madness. It
 
 Tests? What are you, some kind of cop?
 
-{{ <figure filename="character_classes_mage.gif" description="Don't bother asking a mage to explain code they wrote over a year ago." /> }}
+{{ <figure filename="character-classes-mage-gandalf.gif" alt="Gandalf the Grey holding his glowing wooden staff and looking around in puzzlement inside the dark mines of Moria in The Lord of the Rings." description="Don't bother asking a mage to explain code they wrote over a year ago." /> }}
 
 ## Thief / Ninja
 
@@ -32,7 +32,7 @@ Will shell into a broken production system and run a mysterious bash script that
 
 Just don't ask _why_ it worked.
 
-{{ <figure filename="character_classes_thief.gif" description="Zero residual presence." /> }}
+{{ <figure filename="character-classes-thief-mission-impossible.gif" alt="Ethan Hunt suspended horizontally by cables above a white server room floor while typing on a computer terminal in Mission: Impossible." description="Zero residual presence." /> }}
 
 ## Medic / Healer
 
@@ -40,7 +40,7 @@ A meticulous planner, the medic thrives as a "maintenance mode" developer. They 
 
 Sometimes you need to force them to put down their toys and go outside and play with the other developers. Implement a new feature. They get weird if you leave them alone for too long.
 
-{{ <figure filename="character_classes_medic.gif" description="Trying to keep something alive with a series of elaborate machines for long enough will drive anyone a little mad." /> }}
+{{ <figure filename="character-classes-medic-frankenstein.gif" alt="A black-and-white scene from Frankenstein showing Dr. Frankenstein and his assistant beside a strapped-down body surrounded by laboratory machinery with the caption 'It's Alive!'." description="Trying to keep something alive with a series of elaborate machines for long enough will drive anyone a little mad." /> }}
 
 ## Scout / Ranger
 
@@ -50,7 +50,7 @@ The scout writes a doc or creates a library to encourage others to use the new t
 
 Sometimes the scout needs to be "brought in," or they will wander indefinitely in the wilderness.
 
-{{ <figure filename="character_classes_scout.gif" description="The scout will forge ahead and discover where all the lightning sand, flame-spurts and R.O.U.S.'s are, so that others may avoid them." /> }}
+{{ <figure filename="character-classes-scout-fire-swamp.gif" alt="Westley and Buttercup walking arm in arm through the dark, gnarled trees of the Fire Swamp in The Princess Bride." description="The scout will forge ahead and discover where all the lightning sand, flame-spurts and R.O.U.S.'s are, so that others may avoid them." /> }}
 
 ## Tank / Fighter
 
@@ -60,7 +60,7 @@ They will bash their heads against it without stopping for rest or food until th
 
 Needs medic badly by the end of the sprint.
 
-{{ <figure filename="character_classes_tank.gif" description="It may not be the prettiest solution, but it works, darn it." /> }}
+{{ <figure filename="character-classes-tank-luke-skywalker.gif" alt="Bearded Luke Skywalker in dark robes glaring forward amid swirling red dust on the planet Crait in Star Wars: The Last Jedi." description="It may not be the prettiest solution, but it works, darn it." /> }}
 
 ## You Have My Axe
 

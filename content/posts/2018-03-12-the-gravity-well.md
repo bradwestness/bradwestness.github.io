@@ -23,7 +23,7 @@ If you're not familiar with the term (I didn't know they were called "gravity we
 they look like a giant funnel. You put a quarter in via a little chute thing, and then it rolls around the circumference
 of the "well," getting faster and faster until it ultimately drops into a hole in the bottom.
 
-![Gravity Well](https://raw.githubusercontent.com/bradwestness/bradwestness.github.io/master/content/images/gravity_well.gif)
+![A glossy black funnel-shaped coin gravity well with a clear plastic launch chute at the bottom edge and a coin spiraling toward the center hole.](/content/images/gravity-well-coin-funnel.gif)
 
 Having that first drink is like putting your quarter down the little chute. Once you're in the well, you don't
 really have control over what happens from there on out. For people who don't suffer from alcoholism, their
@@ -56,10 +56,10 @@ even though one, two, five, ten years might go by, I'm never suddenly going to b
 
 To that end, I got rid of the keychain that I've used basically since it became useful to me to carry a bottle opener:
 
-![Dr Pepper](https://raw.githubusercontent.com/bradwestness/bradwestness.github.io/master/content/images/drpepper.jpg)
+![A weathered metal Dr Pepper bottle opener keychain embossed with 'DR PEPPER' and 'THE FRIENDLY PEPPER-UPPER' resting on a plain surface.](/content/images/dr-pepper-bottle-opener-keychain.jpg)
 
 I traded it in for this one, which holds a quarter. It's ostensibly so that you always have a quarter for use in
 shopping carts at stores that require you to insert a quarter to unlock the cart, but to me it's a daily reminder not
 to put my quarter down that gravity well chute.
 
-![Coin Keychain](https://raw.githubusercontent.com/bradwestness/bradwestness.github.io/master/content/images/coin_keychain.jpg)
+![A hand holding keys attached to a stitched brown leather keychain pouch holding a U.S. quarter.](/content/images/leather-quarter-coin-keychain.jpg)

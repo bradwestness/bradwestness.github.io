@@ -11,7 +11,7 @@ To sum up: I [liked the 2011 *The Muppets* film](https://www.bradwestness.com/20
 and I [loved the 2014 *Muppets Most Wanted* follow-up](https://www.bradwestness.com/2014/03/22/muppets-most-wanted-now-we-re-here-and-there-s/).
 Yesterday saw the premiere episode of the new *The Muppets* TV series on ABC.
 
-![Promotional image courtesy of the American Broadcasting Company.](https://www.bradwestness.com/content/images/the_muppets.jpg)
+![Promotional still from ABC's 'The Muppets' television series showing Kermit the Frog and Miss Piggy standing backstage in front of a red curtain and dressing room lights.](/content/images/the-muppets-abc-kermit-miss-piggy.jpg)
 
 There were a few major selling points for this show in the advertising leading up to
 the premiere, designed to garner interest in the show and drum up curiosity:

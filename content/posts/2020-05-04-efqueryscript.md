@@ -27,7 +27,7 @@ For data persistence, there are a host of O/RMs in any given ecosystem. In the .
 
 However, for advanced scenarios where you need to drop into some raw SQL, you wind up having a big string that doesn't have any syntax highlighting, intellisense, or any of the quality-of-life things that developers have come to expect from modern tooling.
 
-{{ <figure filename="sql-string.png" description="Might as well be writing code in Notepad!" /> }}
+{{ <figure filename="sql-string.png" alt="C# code in Visual Studio calling dbContext.Query<ArtistDTO> with an inline verbatim SQL string rendered in plain orange text without SQL syntax highlighting." description="Might as well be writing code in Notepad!" /> }}
 
 ## Why Not a Stored Proc?
 
@@ -47,11 +47,11 @@ However, if you're not lucky enough to use Rider in your day job, you may still 
 
 A solution to this that I finally spun up at work was to include database scripts as .SQL files in the project as embedded resources, which can then be read at runtime and used to execute queries against EF database contexts. This has been well-enough received by my team that I figured I'd make it available as an open-source NuGet package for anybody else who might be interested. I called it [EFQueryScript](https://github.com/bradwestness/EFQueryScript).
 
-{{ <figure filename="sql-build-action.png" description="Don't forget to set the 'Build Action' to 'Embedded Resource.'" /> }}
+{{ <figure filename="sql-build-action.png" alt="Visual Studio File Properties pane for GetTop10ArtistsByPlaylistCount.sql with a red arrow pointing to the Build Action property set to Embedded resource." description="Don't forget to set the 'Build Action' to 'Embedded Resource.'" /> }}
 
 The upshot is that you get nice intellisense and syntax highlighting in Visual Studio when editing the .SQL files this way, but you can still easily execute them just as you would an ad-hoc SQL query with Entity Framework using an inline string.
 
-{{ <figure filename="sql-resource.png" description="Now this is pod racing!" /> }}
+{{ <figure filename="sql-resource.png" alt="A .sql file named GetTop10ArtistsByPlaylistCount.sql open in Visual Studio, containing a T-SQL query that joins the Artists, Albums, Tracks and Playlist_Track tables to count playlist appearances." description="Now this is pod racing!" /> }}
 
 In order to use the embedded resource in a query, you do the following:
 

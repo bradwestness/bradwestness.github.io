@@ -7,7 +7,7 @@ path = "2024/04/16/on-air-light-with-home-assistant-part-2"
 categories = ["Software", "Home Lab", "DIY"]
 
 [extra]
-image = "content/images/on_air_light_on_call.jpg"
+image = "content/images/on-air-light-on-call.jpg"
 image_alt = "A ceiling dome light fixture in a hallway lit half warm white and half red, casting a red glow across the wall beside it."
 +++
 In [part 1](/2024/04/15/on-air-light-with-home-assistant-part-1), I covered setting up [Home Assistant](https://www.home-assistant.io/) and [HASS.Agent](https://hassagent.readthedocs.io/en/latest/), so that I could trigger automations based on Zoom calls starting and ending on my PC. But for now, I just have the automation sending a notification to the Home Assistant app on my phone. In this part, I'll cover actually connecting it to an IoT-connected smart bulb.
@@ -16,7 +16,7 @@ In [part 1](/2024/04/15/on-air-light-with-home-assistant-part-1), I covered sett
 
 After doing some research about which smart LED bulbs work well with Home Assistant, I settled on an [Athom WLED 15W Color LED](https://www.athom.tech/blank-1/wled-15w-color-bulb). This will fit in my existing light fixture, and Home Assistant has a built-in connector for communicating with WLED bulbs.
 
-{{ <figure filename="on_air_light_athom.jpg" description="An Athom WLED 15W Color Bulb I plan to use for the On Call automation light" /> }}
+{{ <figure filename="on-air-light-athom-wled-bulb.jpg" alt="White Athom WLED 15W smart LED bulb resting in front of its orange and white 'Smart Bulb' retail box." description="An Athom WLED 15W Color Bulb I plan to use for the On Call automation light" /> }}
 
 There were some snags with getting the bulb to pair well with Home Assistant, so another manufacturer might be better. I was able to get it working after a little trial and error, however.
 
@@ -30,17 +30,17 @@ Home Assistant's WLED plugin [doesn't support White Balance correction (CCT) mod
 
 If you've got the same device as me, you want to set the GPIO options to: `4`, `12`, `14`, and `5` (the correct values for these took some sleuthing to discover).
 
-{{ <figure filename="on_air_light_wled_preferences.png" description="Setting LED Preferences for the WLED bulb." /> }}
+{{ <figure filename="on-air-light-wled-led-preferences.png" alt="WLED app Hardware setup screen showing LED output configured to 'PWM RGBW' with GPIO pins set to 4, 12, 14, and 5." description="Setting LED Preferences for the WLED bulb." /> }}
 
 ### Creating Presets
 
 Once you've got the bulb connected to your WiFi and using the right output mode, you can create some presets. First, use the color wheel on the main screen for the device to get the color how you want it. Then, toggle over to the "Presets" tab and hit the create button, and you can save the device's current state as a preset.
 
-{{ <figure filename="on_air_light_color_wheel.png" description="Use the color wheel to get the bulb looking how you like, then save it as a preset." /> }}
+{{ <figure filename="on-air-light-wled-color-wheel.png" alt="WLED app Colors screen displaying the color wheel, color swatches, brightness sliders, and hex input set to 'ffa0008f' for a warm white light." description="Use the color wheel to get the bulb looking how you like, then save it as a preset." /> }}
 
 For my purposes, I created two presets: a "normal" one for the default state when not on a call. I tried to match the "soft white" color of my existing non-smart LED bulbs in the area for this. Then, I created a second preset for when I'm on a call, which is bright red.
 
-{{ <figure filename="on_air_light_presets.png" description="I creatively named my presets `1` (normal) and `2` (on a call)." /> }}
+{{ <figure filename="on-air-light-wled-presets.png" alt="WLED app Presets tab displaying saved presets '1' and '2' above the form for creating a new preset." description="I creatively named my presets `1` (normal) and `2` (on a call)." /> }}
 
 ### Home Assistant Setup
 
@@ -50,7 +50,7 @@ One thing I've noticed with Home Assistant is you often have to restart it in or
 
 Once Home Assistant has restarted and come back online, go to Settings -> Devices & Services -> Devices and click Add Device. Type in "WLED" in the search box and then click add.
 
-{{ <figure filename="on_air_light_adding_device.png" description="Adding the WLED device to Home Assistant" /> }}
+{{ <figure filename="on-air-light-home-assistant-add-wled.png" alt="Home Assistant WLED integration dialog with 'wled-4D6F8C.local' entered in the Host field and a 'SUBMIT' button." description="Adding the WLED device to Home Assistant" /> }}
 
 Here, you'll either need to enter the bulb's IP address (I'd suggest giving it a static IP on your network if you go this route), or the hostname of the device. You can actually configure the bulb's hostname in the "Wifi Preferences" screen of the WLED app, but mine defaulted to `wled-4D6F8C.local`, so I just used that. This way if the bulb gets assigned a different IP address in the future, it won't break the Home Assistant integration.
 
@@ -62,7 +62,7 @@ Now that we've got the bulb added to Home Assistant, we can use it as a target f
 
 Just go back to Settings -> Automations & Scenes in Home Assistant and edit the call started notification, but add an new "Device" action and choose WLED as the device. Then for the 'Action', choose "Change WLED Preset option" and pick the preset you want to use for your "on call" status. 
 
-{{ <figure filename="on_air_light_trigger_preset_change.png" description="Configuring the Action for the Zoom Call Started automation" /> }}
+{{ <figure filename="on-air-light-wled-preset-automation-action.png" alt="Home Assistant automation action panel configured to set the WLED device to preset option '2' via 'Change WLED Preset option'." description="Configuring the Action for the Zoom Call Started automation" /> }}
 
 > Note: This is where I ran into a bit of trouble on my initial attempt to set up the trigger. If you haven't already saved the presets on the bulb, and then reset Home Assistant, it won't pick up the preset options, and you won't have any options available to choose as the preset to change to. So create the presets on the bulb first, then restart Home Assistant, then configure the automation.
 
@@ -108,7 +108,7 @@ action:
 mode: single
 ```
 
-{{ <figure filename="on_air_light_in_action.gif" description="It's alive!" /> }}
+{{ <figure filename="on-air-light-in-action.gif" alt="Animated clip of the hallway ceiling dome light fixture shifting between warm white and red when a Zoom call starts." description="It's alive!" /> }}
 
 ### Other Considerations
 

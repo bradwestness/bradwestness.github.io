@@ -7,12 +7,12 @@ path = "2023/09/13/load-bearing-spreadsheet"
 categories = ["Software", "Engineering Culture", "Data"]
 
 [extra]
-image = "content/images/load_bearing_brace.png"
+image = "content/images/load-bearing-brace.png"
 image_alt = "The structural steel skeleton of a building under construction, with painted beams and diagonal braces bolted together at the joints."
 +++
 Daniel Holmes, a developer at [Bluesky](https://bsky.app) (my favorite of the emerging Twitter alternatives in the wake of the Musk-pocalypse) recently made [a post](https://bsky.app/profile/dholms.xyz/post/3k67i2ehemv2n) referencing the idea of a "load-bearing bug":
 
-{{ <figure filename="load_bearing_bug.png" description="Post from @dholms.xyz on Bluesky" /> }}
+{{ <figure filename="load-bearing-bug-bluesky-post.png" alt="Dark-mode screenshot of a Bluesky post by @dholms.xyz reading 'OH / yeah known issue / haven't fixed it because that's a load-bearing bug / it stops a worse outcome'." description="Post from @dholms.xyz on Bluesky" /> }}
 
 This made me think of a phenomenon I've witnessed many times over the course of my career, something I'd like to call a "load-bearing spreadsheet."
 

@@ -7,7 +7,7 @@ path = "2020/05/26/paper-mario-party"
 categories = ["Games", "Nintendo", "DIY"]
 
 [extra]
-image = "content/images/paper_mario_party_cover.png"
+image = "content/images/paper-mario-party-cover.png"
 image_alt = "A hand-drawn board game on butcher paper titled 'Paper Mario Party', with a grid of Item and Chance spaces, hand-cut decks of cards, paper coins and stars, and cutout Mario and Luigi heads as player tokens."
 +++
 I bought [Super Mario Party](https://www.nintendo.com/games/detail/super-mario-party-switch/) for the Nintendo Switch for my kids as an Easter present (although, honestly, it was more of a "something to do during the Covid-19 safer-at-home order" present), and it's been a big hit.
@@ -42,16 +42,16 @@ The board doesn't need to follow any specific design. I originally intended to h
 
 Just make sure to have have several interconnected paths, since players can move in any direction they choose.
 
-{{ <figure filename="paper_mario_party_board.png" description="The Board" /> }}
+{{ <figure filename="paper-mario-party-board.png" alt="Hand-drawn Paper Mario Party game board on white paper showing interconnected Item, Chance, and numbered Star spaces alongside paper coins, stars, card decks, player tokens, and a Mario die." description="The Board" /> }}
 
 Sprinkle the following types of spaces throughout the board:
 
  | Type | Description |   |
  | --- | --- | --- |
- | Start Space | A space for everyone to start on. There should only be one of these. | ![Start Space](https://www.bradwestness.com/content/images/paper_mario_party_start_space.png)
- Star Space | There should be exactly six of these, each numbered according to one side of a six sided dice. At the start of a game, you roll the dice to pick which Star Space to place a Star on, and everyone tries to get to the Star to buy it. When somebody does, you roll again and put a new Star on the new Space. | ![Star Space](https://www.bradwestness.com/content/images/paper_mario_party_star_space.png) |
-| Item Space | There doesn't need to be a specific number of Item Spaces, just sprinkle some throughout the board. When a player lands on an Item Space, they draw a card from the Item Card pile and it goes into their hand for use on subsequent turn(s). | ![Item Space](https://www.bradwestness.com/content/images/paper_mario_party_item_space.png) |
-| Chance Space | There doesn't need to be a specific number of Chance Spaces, just sprinkle some throughout the board. When a player lands on a Chance Space, they draw a card from the Chance Card pile, and it takes immediate effect. | ![Chance Space](https://www.bradwestness.com/content/images/paper_mario_party_chance_space.png) |
+ | Start Space | A space for everyone to start on. There should only be one of these. | ![Close-up of a hand-drawn Start space on the paper board featuring the word 'Start' above a green-colored circle.](/content/images/paper-mario-party-start-space.png)
+ Star Space | There should be exactly six of these, each numbered according to one side of a six sided dice. At the start of a game, you roll the dice to pick which Star Space to place a Star on, and everyone tries to get to the Star to buy it. When somebody does, you roll again and put a new Star on the new Space. | ![Close-up of a hand-drawn Star space on the paper board showing a yellow star with eyes and a die icon displaying five dots in the bottom-right corner.](/content/images/paper-mario-party-star-space.png) |
+| Item Space | There doesn't need to be a specific number of Item Spaces, just sprinkle some throughout the board. When a player lands on an Item Space, they draw a card from the Item Card pile and it goes into their hand for use on subsequent turn(s). | ![Close-up of a hand-drawn Item space on the paper board showing a red spotted mushroom above the label 'Item'.](/content/images/paper-mario-party-item-space.png) |
+| Chance Space | There doesn't need to be a specific number of Chance Spaces, just sprinkle some throughout the board. When a player lands on a Chance Space, they draw a card from the Chance Card pile, and it takes immediate effect. | ![Close-up of a hand-drawn Chance space on the paper board showing a brown question-mark block above the label 'Chance'.](/content/images/paper-mario-party-chance-space.png) |
 | Warp Pipe | We added these after the above picture was taken when we realized that you can't have a Mario game without warp pipes. I just put two corresponding green pipes on opposite corners of the board, and two corresponding red pipes on the other corners. When you land on one, you instantly travel to the corresponding pipe of the same color. | |
 
 
@@ -61,12 +61,12 @@ You'll need:
 
 | Type | Description |   |
 | --- | --- | --- |
-| Stars | We made these by folding a piece of yellow card stock into thirds both ways and cutting a star shape out, which yielded nine Stars. | ![Stars](https://www.bradwestness.com/content/images/paper_mario_party_stars.png) |
-| Coins | In the same fashion as the stars, we folded a piece of paper into thirds both ways and then cut out four circles, which yielded 36 Coins. | ![Coins](https://www.bradwestness.com/content/images/paper_mario_party_coins.png) |
+| Stars | We made these by folding a piece of yellow card stock into thirds both ways and cutting a star shape out, which yielded nine Stars. | ![Stack of hand-cut yellow paper five-pointed stars with two vertical black lines drawn as eyes.](/content/images/paper-mario-party-stars.png) |
+| Coins | In the same fashion as the stars, we folded a piece of paper into thirds both ways and then cut out four circles, which yielded 36 Coins. | ![Pile of hand-cut yellow paper circles with black marker cent symbols representing game coins.](/content/images/paper-mario-party-coins.png) |
 
 #### Chance Cards 
 
-{{ <figure filename="paper_mario_party_chance_cards.png" description="Some are lucky, some are bad luck." /> }}
+{{ <figure filename="paper-mario-party-chance-cards.png" alt="Hand-cut brown paper Chance cards fanned out on a table reading 'Move 1 space from the Star!', 'Get 1 coin', 'Get 1 Star', and 'Lose 1 Star' with small marker drawings." description="Some are lucky, some are bad luck." /> }}
 
 Indicated by a Mario-style [?] block, we made ten of these. They have the following varieties:
 
@@ -79,7 +79,7 @@ Indicated by a Mario-style [?] block, we made ten of these. They have the follow
 
 #### Item Cards
     
-{{ <figure filename="paper_mario_party_item_cards.png" description="If you hoard items and don't use them, you might get a Bonus Star at the end!" /> }}
+{{ <figure filename="paper-mario-party-item-cards.png" alt="Hand-cut green paper Item cards spread out on a table including 'Dash Mushroom +3 spaces', 'Poison Mushroom -2 spaces', and 'Double Card Buy 2 stars from Star Space'." description="If you hoard items and don't use them, you might get a Bonus Star at the end!" /> }}
 
 Indicated by a 🍄, we made ten of these as well. They have the following varieties:
 
@@ -93,7 +93,7 @@ Indicated by a 🍄, we made ten of these as well. They have the following varie
 
 #### Minigame Cards
 
-{{ <figure filename="paper_mario_party_minigame_cards.png" description="An assortment of minigames" /> }}
+{{ <figure filename="paper-mario-party-minigame-cards.png" alt="Hand-cut blue paper Minigame cards fanned out next to the Minigame deck, showing 'Musical Chairs', 'Hop on one foot', 'Make a Basket', and 'Pictionary'." description="An assortment of minigames" /> }}
 
 This is where the real fun is. At the end of each round, all players compete in a minigame for a coin. They should be fun games that kids can play which don't require a ton of equipment. 
 
@@ -112,7 +112,7 @@ Here are some of the ones we tried:
 
 #### Player Pieces
 
-{{ <figure filename="paper_mario_party_player_pieces.png" description="Left to right: Mario, Pom Pom, Luigi" /> }}
+{{ <figure filename="paper-mario-party-player-pieces.png" alt="Three hand-drawn paper cutout player tokens on a table showing Mario in a red cap on the left, Pom Pom in the top center, and Luigi in a green cap on the right." description="Left to right: Mario, Pom Pom, Luigi" /> }}
 
 We each drew and cut out our own character to use as our piece during the game. We made Mario, Luigi, Yoshi, and [Pom Pom](https://www.mariowiki.com/Pom_Pom).
 
@@ -122,7 +122,7 @@ Now you're ready to play the game! It's pretty simple.
 
 ### 4.1 Starting a Game
 
-{{ <figure filename="paper_mario_party_starting_a_game.png" description="The Bonus Stars" /> }}
+{{ <figure filename="paper-mario-party-starting-a-game.png" alt="Close-up of the hand-written 'Starting a Game' box drawn on the paper board listing three setup steps for placing the first star, rolling for turn order, and giving everyone one coin." description="The Bonus Stars" /> }}
 
 Setting up is simple:
 
@@ -157,7 +157,7 @@ When any player acquires their third Star, the current round becomes the Final R
 
 #### Bonus Stars
 
-{{ <figure filename="paper_mario_party_bonus_stars.png" description="The Bonus Stars" /> }}
+{{ <figure filename="paper-mario-party-bonus-stars.png" alt="Close-up of the hand-written 'Bonus Stars' chart on the paper board mapping die rolls 1 through 6 to Rich, Buddy, Item, Minigame, Blue Shell, and Baby Bowser bonuses." description="The Bonus Stars" /> }}
 
 Roll the dice and award the corresponding Bonus Stars. Do this twice.
 
@@ -174,7 +174,7 @@ We used the following Bonus Stars. You could make up your own as well:
 
 ## Remix It!
 
-{{ <figure filename="paper_mario_party_gameplay.png" description="Intense Paper Mario Party gameplay in progress." /> }}
+{{ <figure filename="paper-mario-party-gameplay.png" alt="Child in a Super Mario t-shirt playing Paper Mario Party at a table with the paper board, cards, coins, stars, tokens, a die, and a handwritten score sheet in the foreground." description="Intense Paper Mario Party gameplay in progress." /> }}
 
 I'd like this thing to be "open source," so if you have changes that make it more fun, or new Minigame ideas, I'd love to hear how it worked so we can incorporate them back into our game as well! 
 

@@ -7,7 +7,7 @@ path = "2020/08/08/switching-to-unifi"
 categories = ["Software", "Home Lab", "Infrastructure", "DIY"]
 
 [extra]
-image = "content/images/unifi_header.jpg"
+image = "content/images/unifi-rackmount-switches.jpg"
 image_alt = "A product photo of three white UniFi rackmount network switches stacked together, patch cables fanning out of their ports and a small throughput display lit on each front panel."
 +++
 I recently switched over my home network to all [UniFi](https://store.ui.com/) based gear, and I've had several co-workers and friends ask about it, there's a bit of a learning curve to figure out what exactly you actually need to get a network put together with UniFi, so I figured I'd write up my thoughts in the form of a blog post so I can refer folks to it in the future.
@@ -49,7 +49,7 @@ If you want to go with a hardware controller, there are a few different options.
 
 ##### Cloud Key
 
-{{ <figure filename="unifi_cloud_key.png" description="Ubiquiti UniFi Cloud Key, Gen 2" /> }}
+{{ <figure filename="unifi-cloud-key-gen2.png" alt="A silver Ubiquiti UniFi Cloud Key Gen 2 hardware controller on a white background with a front screen showing UniFi SDN throughput and connected device counts." description="Ubiquiti UniFi Cloud Key, Gen 2" /> }}
 
 In UniFi terminology, the "Cloud Key" is basically just a Raspberry Pi that runs the controller software. This gives you a little more of a "plug and play" approach to running a controller, while still requiring separate routing, switching and access point hardware.
 
@@ -57,13 +57,13 @@ The Cloud Key "Plus" units are the same, but contain integrated hard drives whic
 
 ##### Dream Machine
 
-{{ <figure filename="unifi_dream_machine.png" description="Ubiquiti UniFi Dream Machine" /> }}
+{{ <figure filename="unifi-dream-machine.png" alt="A white cylindrical Ubiquiti UniFi Dream Machine router on a white background with a glowing blue LED ring near the top." description="Ubiquiti UniFi Dream Machine" /> }}
 
 The "Dream Machine" is the closest thing in the UniFi ecosystem to a traditional all-in-one consumer router. It's essentially an integrated controller, router, switch and access point. If you just want to replace your old router with a single piece of hardware, this is probably the way to go.
 
 ##### Dream Machine Pro
 
-{{ <figure filename="unifi_dream_machine_pro.png" description="Ubiquiti UniFi Dream Machine Pro" /> }}
+{{ <figure filename="unifi-dream-machine-pro.png" alt="A silver rackmount Ubiquiti UniFi Dream Machine Pro on a white background featuring a small front display, drive bay, eight Ethernet ports, and SFP+ ports." description="Ubiquiti UniFi Dream Machine Pro" /> }}
 
 The Dream Machine Pro is a rackmount version of the Dream Machine. Like the Cloud Key Plus, it contains hard drives which can be used for storing security camera footage. However, unlike the non-Pro Dream Machine, it does *not* have an integrated Wifi access point, so you'll still need a separate access point device if you plan to run one of these. 
 
@@ -75,7 +75,7 @@ UniFi likes to refer to their routing devices as "Security Gateways," which can 
 
 #### Security Gateway
 
-{{ <figure filename="unifi_security_gateway.png" description="Ubiquiti UniFi Security Gateway" /> }}
+{{ <figure filename="unifi-security-gateway.png" alt="A compact white and silver Ubiquiti UniFi Security Gateway router on a white background with console, WAN, and LAN ports on the front and a blue status LED on top." description="Ubiquiti UniFi Security Gateway" /> }}
 
 If you go with software or a Cloud Key for the controller, you'll need a Security Gateway to perform routing functions on your network. If you go with one of the Dream Machine options, you don't need this as it's built into the Dream Machines (either normal or Pro).
 
@@ -85,7 +85,7 @@ The Security Gateway is the thing that sits between the internet and your local 
 
 There are an embarrassment of switch options in the UniFi ecosystem. A whole bunch of various rackmount switches and a few more consumer-oriented options. Unless you have a truly stupid amount of hardware you plan to connect, I'd recommend either the newer 8-port UniFi Switch Lite 8 PoE, the UniFi Switch Lite 16 PoE.
 
-{{ <figure filename="unifi_switch_lite.png" description="Ubiquiti UniFi Switch Lite 16 PoE" /> }}
+{{ <figure filename="unifi-switch-lite-16-poe.png" alt="A compact white Ubiquiti UniFi Switch Lite 16 PoE network switch on a white background showing 16 front Ethernet ports and a blue status LED." description="Ubiquiti UniFi Switch Lite 16 PoE" /> }}
 
 The main thing to keep in mind when selecting a switch is how many "power over ethernet" (PoE) ports it has. If you plan to run multiple PoE-powered access points or security cameras, you need to make sure that you've got enough ports that can run them available. 
 
@@ -101,7 +101,7 @@ All 802.11ac access points are not created equal. If you want to ensure the best
 
 #### NanoHD
 
-{{ <figure filename="unifi_nanohd_access_point.png" description="Ubiquiti UniFi NanoHD Access Point" /> }}
+{{ <figure filename="unifi-nanohd-access-point.png" alt="A round white Ubiquiti UniFi NanoHD wireless access point on a white background with a glowing blue LED ring around the central logo." description="Ubiquiti UniFi NanoHD Access Point" /> }}
 
 I would definitely recommend the NanoHD as sort of the default option when setting up a UniFi network. A single centrally located NanoHD has proven to have better coverage and throughput than any other WiFi router I've ever used.
 
@@ -111,7 +111,7 @@ Most of the other access points that UniFi offers (the HD Access Point, the Beac
 
 #### In-Wall HD
 
-{{ <figure filename="unifi_inwallhd_access_point.png" description="Ubiquiti UniFi In-Wall HD Access Point" /> }}
+{{ <figure filename="unifi-in-wall-hd-access-point.png" alt="A rectangular white Ubiquiti UniFi In-Wall HD wireless access point on a white background with a horizontal blue status LED above the Ubiquiti logo." description="Ubiquiti UniFi In-Wall HD Access Point" /> }}
 
 The In-Wall HD access point is a nice option if you're running wired ethernet to your primary home-office or home theater - it's a WiFi access point and a 4-port switch in one, all powered by PoE. It's the same size as an electrical outlet and can be mounted in the same size wall opening. I wound up running wired ethernet to my "home office" and have my main PC plugged into one of these. The wifi radio is kind of a bonus.
 

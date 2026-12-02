@@ -22,13 +22,13 @@ My first thought was that I might be able to run a little app (as a Windows Serv
 
 I wrote up a little tool that used the [Windows 'ARP'](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/arp) command-line utility and parsed the results.
 
-{{ <figure filename="wifi-thermostat-arp.jpg" description="Output of the ARP command on Windows." /> }}
+{{ <figure filename="wifi-thermostat-arp.jpg" alt="Windows PowerShell window displaying the table of IP and MAC addresses returned by the arp -a command." description="Output of the ARP command on Windows." /> }}
 
 However, it turns out that you can only see MAC addresses of devices that have previously been connected to from the machine executing the command. So that was a no-go.
 
 I resorted to detecting the devices via IP address, which meant I first had to assign static IP addresses on my local network to my and my wife's phones.
 
-{{ <figure filename="wifi-thermostat-static-ip.jpg" description="Setting a static IP for my phone via the Unifi Controller software." /> }}
+{{ <figure filename="wifi-thermostat-static-ip.jpg" alt="UniFi Controller client configuration panel for Brad's Phone with Use fixed IP address enabled and set to 192.168.1.110 on the LAN network." description="Setting a static IP for my phone via the Unifi Controller software." /> }}
 
 Now, in my little Windows Service app, I just had to ping a pre-set list of the static IP addresses to check if any are present on the network.
 
@@ -61,11 +61,11 @@ Then I thought I might be able to use one of the "smart assistants" that work wi
 
 So smart assistant integrations were out. Then I realized that [IFTTT](https://ifttt.com/) supports Honeywell Home as one of its service integrations, and you can trigger an IFTTT applet by sending an e-mail to a special trigger address. We had a winner!
 
-{{ <figure filename="wifi-thermostat-ifttt-create.jpg" description="Creating an applet with an e-mail trigger in IFTTT." /> }}
+{{ <figure filename="wifi-thermostat-ifttt-create.jpg" alt="IFTTT applet creation screen on Step 2 of 6 showing the Send IFTTT any email and Send IFTTT an email tagged trigger options." description="Creating an applet with an e-mail trigger in IFTTT." /> }}
 
 So, I decided to create two IFTTT applets, one would be triggered by my service sending it an e-mail with #home in the subject line, and the other would be triggered by sending it an e-mail with #away in the subject line.
 
-{{ <figure filename="wifi-thermostat-ifttt-honeywell.jpg" description="The Honeywell Home actions that IFTTT supports." /> }}
+{{ <figure filename="wifi-thermostat-ifttt-honeywell.jpg" alt="IFTTT applet creation screen on Step 4 of 6 listing red Honeywell Home action cards such as permanent hold and setpoint temperature." description="The Honeywell Home actions that IFTTT supports." /> }}
 
 So, the #away applet sets a "permanent hold" at 55 degrees fahrenheit (which is the same thing the Honeywell Home app's geofencing did for "away"), and then the #home app sets a reasonable "setpoint temperature," which effectively resumes the thermostat's normal schedule.
 
@@ -134,15 +134,15 @@ The `SetServiceState()` stuff is just stolen from the tutorial I linked above.
 
 Installing the Windows Service is pretty painless, you just build the app and then install it using the `installutil` tool that comes pre-installed with the .NET Framework. The only caveat is that you have to install it from an administrative command prompt.
 
-{{ <figure filename="wifi-thermostat-powershell.png" description="Installing the Windows Service." /> }}
+{{ <figure filename="wifi-thermostat-powershell.png" alt="Administrator Windows PowerShell console showing installutil.exe successfully installing and committing the ThermostatWifiSensor Windows service." description="Installing the Windows Service." /> }}
 
 Installing the service makes it available on the system, but you still have to start it. Start -> Run -> services.msc opens the Services control panel, and from there you can find the new service in the list and start it (I also set it to autostart in the event the server reboots).
 
-{{ <figure filename="wifi-thermostat-windows-service.png" description="A wild service appears!" /> }}
+{{ <figure filename="wifi-thermostat-windows-service.png" alt="Windows Services management console highlighting the Thermostat Wifi Sensor service with its status set to Running and startup type Automatic." description="A wild service appears!" /> }}
 
 Once the service was started, I performed a highly scientific test wherein I disabled Wifi on both my and my wife's phones for a few minutes, and watched the IFTTT activity screen.
 
-{{ <figure filename="wifi-thermostat-ifttt-activity.jpg" description="IFTTT showing activity for my applets." /> }}
+{{ <figure filename="wifi-thermostat-ifttt-activity.jpg" alt="IFTTT Activity log showing successful runs of the Set Thermostat to Permanent Hold When Away and Resume Thermostat Schedule When Home applets triggered by email." description="IFTTT showing activity for my applets." /> }}
 
 Success! My home HVAC system is now aware of when we're home or away without needing to give always-on location access to anyone.
 

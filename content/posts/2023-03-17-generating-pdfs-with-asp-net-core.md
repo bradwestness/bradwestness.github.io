@@ -30,7 +30,7 @@ And for my money, the best way to do this is by using a web browser's built-in "
 
 ## Chromium
 
-{{ <figure filename="print_to_pdf.png" description="If the web page includes a dedicated print CSS, this works extremely well." /> }}
+{{ <figure filename="edge-print-to-pdf-dialog.png" alt="Screenshot of Microsoft Edge's print dialog with 'Save as PDF' selected as the printer and a clean print-formatted preview of a New York Times article on the right." description="If the web page includes a dedicated print CSS, this works extremely well." /> }}
 
 Just as you can create a PDF from a web page in the browser's UI by printing and then choosing "Print to PDF" as your target printer, [you can generate PDFs via a "headless" browser](https://stackoverflow.com/questions/46074235/headless-chrome-to-print-pdf), by feeding the browser executable some command-line arguments:
 
@@ -73,7 +73,7 @@ Sweet! Now we've got dynamically generated PDFs from HTML content, right from wi
 
 Surely there must be some smarter way to build up the HTML we're going to generate our PDF from, rather than just a big, dumb string?
 
-{{ <figure filename="better_way.gif" description="There's got to be a better way!" /> }}
+{{ <figure filename="theres-got-to-be-a-better-way.gif" alt="Infomercial-style animated GIF of a man in a burgundy shirt struggling to hold a yellow tape measure across a window." description="There's got to be a better way!" /> }}
 
 ## ASP.NET Core Razor Templating
 

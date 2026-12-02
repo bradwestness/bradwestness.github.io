@@ -12,7 +12,7 @@ skip *Episode I* entirely, but my modified version retains the order but keeps a
 because I'm a completist. I also think *Episode I* gets an unfairly bad reputation and has
 a lot of good to offer.
 
-![Promotional image courtesy of Lucasfilm.](https://www.bradwestness.com/content/images/ep1duel.jpg)
+![Scene from 'Star Wars: Episode I - The Phantom Menace' showing Darth Maul with his double-bladed red lightsaber separated from Obi-Wan Kenobi by glowing red laser gates.](/content/images/phantom-menace-darth-maul-obi-wan-duel.jpg)
 
 ### The Trade Dispute
 

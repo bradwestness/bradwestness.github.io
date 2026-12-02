@@ -221,7 +221,7 @@ The actual Qwen Code settings file also contains its user interface (UI) and API
 
 On a remote client, replace `localhost` with the Bazzite Tailscale hostname, for example `http://bazzite:8080/v1`.
 
-![Qwen Code running on a MacBook](/content/images/qwen-code-macbook.jpg)
+![A MacBook Pro on a desk displaying the Qwen Code terminal interface connected to qwen-coder as it writes a C# switch pattern matching example.](/content/images/qwen-code-macbook.jpg)
 
 The first-start workflow is:
 
@@ -301,7 +301,7 @@ journalctl --user -fu open-webui
 
 Then browse to `http://bazzite:8081` or the machine's Tailscale address. The first local Open WebUI account created becomes the administrator, so I created that account before treating the interface as ready.
 
-![Open WebUI running on an Android phone](/content/images/open-webui-android.jpg)
+![A hand holding an Android smartphone displaying a dark-mode Open WebUI chat session with qwen-coder answering a question about upcoming Qwen model releases.](/content/images/open-webui-android.jpg)
 
 The environment variables in the Quadlet point Open WebUI at the local `llama.cpp` server. Open WebUI also provides a useful place to enable web search. The model has no built-in connection to current events, so the interface has to execute a search and put the results into the prompt.
 
