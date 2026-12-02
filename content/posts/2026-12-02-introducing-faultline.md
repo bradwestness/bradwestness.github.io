@@ -19,7 +19,7 @@ In Rust, libraries like [MadSim](https://github.com/madsim-rs/madsim) (following
 
 I wanted that in .NET too, so I built [Faultline](https://faultline.westness.cc/) for .NET 10 and .NET 11.
 
-{{ <figure filename="faultline-logo.png" link="https://faultline.westness.cc/" alt="The Faultline logo: a flat circular replay clock ring split by a magma-orange seismograph faultline on dark slate." description="Faultline: deterministic simulation testing for .NET 10 and .NET 11." /> }}
+{{ <figure filename="faultline-logo.png" class="figure-logo" link="https://faultline.westness.cc/" alt="The Faultline logo: a flat circular replay clock ring split by a magma-orange seismograph faultline on dark slate." description="Faultline: deterministic simulation testing for .NET 10 and .NET 11." /> }}
 
 ## Reproducible Confidence
 

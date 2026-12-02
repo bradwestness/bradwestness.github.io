@@ -21,7 +21,7 @@ The underlying problem hasn't changed, though: how do you give a front-end a fle
 
 So I built **[Celly.Json](https://github.com/bradwestness/Celly.Json)**, a three-package suite on NuGet (`Celly.Json`, `Celly.Json.AspNetCore`, and `Celly.Json.Query`). Between lazy JSON evaluation, EF Core LINQ translation, and direct SQL/document query generation, it's the closest I've gotten to what I was actually aiming for with Collate.NET and EFQueryScript.
 
-{{ <figure filename="celly-json-logo.png" link="https://github.com/bradwestness/Celly.Json" alt="The Celly.Json logo: cream JSON curly braces framing three interlocking rings in periwinkle, plum, and gold." description="Celly.Json: safe CEL evaluation and query translation for .NET." /> }}
+{{ <figure filename="celly-json-logo.png" class="figure-logo" link="https://github.com/bradwestness/Celly.Json" alt="The Celly.Json logo: cream JSON curly braces framing three interlocking rings in periwinkle, plum, and gold." description="Celly.Json: safe CEL evaluation and query translation for .NET." /> }}
 
 ## Why CEL?
 

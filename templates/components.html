@@ -51,13 +51,15 @@
 </picture>
 {% endcomponent %}
 
-{% component figure(filename, alt="", description="", link="") %}
-<figure class="figure">
+{% component figure(filename, alt="", description="", link="", class="") %}
+<figure class="figure{% if class != "" %} {{ class }}{% endif %}">
     {%- set figure_path = "/content/images/" ~ filename -%}
     {%- set figure_alt = alt -%}
     {%- if figure_alt == "" -%}{%- set figure_alt = description -%}{%- endif -%}
+    {%- set figure_sizes = "(min-width: 860px) 800px, calc(100vw - 2rem)" -%}
+    {%- if class == "figure-logo" -%}{%- set figure_sizes = "128px" -%}{%- endif -%}
     {%- if link != "" %}<a href="{{ link }}">{% endif -%}
-    {{ <responsive_image src={figure_path} alt={figure_alt} sizes="(min-width: 860px) 800px, calc(100vw - 2rem)" loading="lazy" /> }}
+    {{ <responsive_image src={figure_path} alt={figure_alt} sizes={figure_sizes} loading="lazy" /> }}
     {%- if link != "" %}</a>{% endif -%}
     {%- if description != "" %}
     <figcaption>

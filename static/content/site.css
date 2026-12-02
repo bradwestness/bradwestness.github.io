@@ -952,6 +952,13 @@ article.about > header {
     border-radius: var(--site-radius-sm);
 }
 
+.figure-logo img {
+    max-width: 128px;
+    max-height: 128px;
+    width: auto;
+    height: auto;
+}
+
 .figure figcaption {
     margin-top: 0.6rem;
     color: var(--pico-muted-color);
