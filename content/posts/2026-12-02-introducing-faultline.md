@@ -19,6 +19,8 @@ In Rust, libraries like [MadSim](https://github.com/madsim-rs/madsim) (following
 
 I wanted that in .NET too, so I built [Faultline](https://faultline.westness.cc/) for .NET 10 and .NET 11.
 
+{{ <figure filename="faultline-logo.png" link="https://faultline.westness.cc/" alt="The Faultline logo: a flat circular replay clock ring split by a magma-orange seismograph faultline on dark slate." description="Faultline: deterministic simulation testing for .NET 10 and .NET 11." /> }}
+
 ## Reproducible Confidence
 
 In [Impossible Mission: Reviewing PRs in the Agentic Coding Era](/2026/11/27/impossible-mission-reviewing-prs-in-the-agentic-coding-era/) and the [Ferrous post](/2026/11/30/introducing-ferrous/), I split confidence in code you didn't read line by line into the compiler and the test suite. Ferrous covers the compiler side. Faultline covers the flaky distributed-systems tests that normally make people hit "re-run" in CI and move on.
