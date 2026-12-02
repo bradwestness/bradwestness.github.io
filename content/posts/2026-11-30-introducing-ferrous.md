@@ -19,6 +19,8 @@ The catch is that we're primarily a .NET shop. You don't wake up on a Monday and
 
 That rabbit hole became [Ferrous](https://ferrous.westness.cc/): a modular suite of zero-allocation primitives, source generators, Roslyn analyzers, IDE quick-fixes, and a `dotnet fe` CLI for .NET 10 and .NET 11.
 
+{{ <figure filename="ferrous-logo.png" link="https://ferrous.westness.cc/" alt="The Ferrous logo: a dark navy rounded square with a rust-orange to purple gradient border, '.NET' in the upper left, and a bold copper 'Fe' element symbol in the center." description="Ferrous: Rust-grade compile-time safety for .NET 10 and .NET 11." /> }}
+
 ## Deterministic Safety for the Agentic Coding Loop
 
 A big part of the goal with Ferrous is giving the agentic coding loop deterministic, compile-time guardrails.
