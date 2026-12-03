@@ -31,7 +31,7 @@ It's the same shift I wrote about in [Rethinking Build vs. Rent](/2026/08/28/ret
 
 The tools we review code in weren't built for this either. GitHub and Azure DevOps both show a pull request as an alphabetical list of changed files with a diff for each one. That works at 200 lines, when somebody really is going to read it top to bottom. At 3,000 lines across a hundred files it's a very long scroll, and nothing tells you which files carry the decision and which are generated code or a rename that touched forty call sites.
 
-{{ <figure filename="openwebide-pr-2-header.png" link="/2026/10/13/introducing-open-webide/" alt="The header of a draft pull request on GitHub titled 'Improve editor startup and input reliability', merging the editor-performance branch into main. It shows 9 commits, 96 files changed, and +38,859 and -269 lines." description="A single Open WebIDE pull request: 96 files changed, +38,859 −269." /> }}
+{{ <figure filename="openwebide-pr-2-header.png" alt="The header of a draft pull request on GitHub titled 'Improve editor startup and input reliability', merging the editor-performance branch into main. It shows 9 commits, 96 files changed, and +38,859 and -269 lines." description="A single Open WebIDE pull request: 96 files changed, +38,859 −269." /> }}
 
 The notifications have the same problem. Every PR generates an email from the host, a Slack post in the team's review channel, a Copilot pass and a CI status. Multiply that by however many PRs the team's agents are opening and the channel turns into a firehose, where you can't tell the PR that needs your judgment from the one that's a version bump. The announcement tells you a PR exists, and nothing about what changed in the system.
 
