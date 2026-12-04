@@ -52,7 +52,7 @@
         <nav class="post-nav" aria-label="Post navigation">
             {% if page.higher %}
             <a class="post-nav-link prev" href="{{ page.higher.path }}" rel="prev">
-                <small>&larr; Previous</small>
+                <small>{{ <icon name="arrow-left" /> }} <span>Previous</span></small>
                 <span>{{ page.higher.title }}</span>
             </a>
             {% else %}
@@ -60,7 +60,7 @@
             {% endif %}
             {% if page.lower %}
             <a class="post-nav-link next" href="{{ page.lower.path }}" rel="next">
-                <small>Next &rarr;</small>
+                <small><span>Next</span> {{ <icon name="arrow-right" /> }}</small>
                 <span>{{ page.lower.title }}</span>
             </a>
             {% endif %}

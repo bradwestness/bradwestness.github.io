@@ -35,7 +35,7 @@
             </h2>
             {% if featured %}
             <p itemprop="description" class="post-card-excerpt">{{ post.content | striptags | trim | truncate(length=360) }}</p>
-            <a class="read-more" href="{{ post.path }}" aria-hidden="true" tabindex="-1">Keep reading &rarr;</a>
+            <a class="read-more" href="{{ post.path }}" aria-hidden="true" tabindex="-1"><span>Keep reading</span> {{ <icon name="arrow-right" /> }}</a>
             {% else %}
             <p itemprop="description" class="post-card-excerpt">{{ post.content | striptags | trim | truncate(length=165) }}</p>
             {% endif %}
@@ -47,13 +47,13 @@
 {% if paginator.number_pagers > 1 %}
 <nav class="pagination" aria-label="Blog pages">
     {% if paginator.previous %}
-    <a role="button" class="outline" href="{{ paginator.previous | replace(from=config.base_url, to='') }}" rel="prev">&larr; Newer</a>
+    <a role="button" class="outline" href="{{ paginator.previous | replace(from=config.base_url, to='') }}" rel="prev">{{ <icon name="arrow-left" /> }} <span>Newer</span></a>
     {% else %}
     <span></span>
     {% endif %}
     <span class="page-count">Page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span>
     {% if paginator.next %}
-    <a role="button" class="outline" href="{{ paginator.next | replace(from=config.base_url, to='') }}" rel="next">Older &rarr;</a>
+    <a role="button" class="outline" href="{{ paginator.next | replace(from=config.base_url, to='') }}" rel="next"><span>Older</span> {{ <icon name="arrow-right" /> }}</a>
     {% else %}
     <span></span>
     {% endif %}

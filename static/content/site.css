@@ -691,6 +691,10 @@ article.post-card:has(.post-card-title a:focus-visible) {
 }
 
 .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    align-self: flex-start;
     margin-top: auto;
     padding-top: 1rem;
     font-weight: 600;
@@ -736,6 +740,9 @@ article.post-card:has(.post-card-title a:focus-visible) {
 }
 
 .pagination [role="button"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     padding: 0.5rem 1.1rem;
     font-size: 0.9rem;
 }
@@ -1161,6 +1168,9 @@ article.about > header {
 }
 
 .post-nav-link small {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     color: var(--pico-muted-color);
     font-family: var(--site-mono);
     font-size: 0.7rem;
@@ -1177,6 +1187,10 @@ article.about > header {
 .post-nav-link.next {
     grid-column: 2;
     text-align: right;
+}
+
+.post-nav-link.next small {
+    justify-content: flex-end;
 }
 
 @media (max-width: 575px) {
