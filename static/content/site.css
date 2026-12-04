@@ -966,6 +966,15 @@ article.about > header {
     height: auto;
 }
 
+.figure-phone img {
+    max-width: 340px;
+    width: 100%;
+    height: auto;
+    border-radius: 1.25rem;
+    border: 1px solid var(--pico-muted-border-color);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.22);
+}
+
 .figure figcaption {
     margin-top: 0.6rem;
     color: var(--pico-muted-color);
