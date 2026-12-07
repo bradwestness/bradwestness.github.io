@@ -24,52 +24,27 @@
 {%- endif -%}
 {% endcomponent %}
 
-{% component responsive_image(src, alt="", sizes="", class="", loading="", fetchpriority="") %}
+{% component responsive_image(src, alt="", sizes="", class="", loading="", fetchpriority="") -%}
 {%- set asset_path = src | trim_start(pat="/") -%}
 {%- set lower_path = asset_path | lower -%}
 {%- set is_resizable = lower_path is ending_with(pat=".jpg") or lower_path is ending_with(pat=".jpeg") or lower_path is ending_with(pat=".png") or lower_path is ending_with(pat=".webp") -%}
 {%- set meta = get_image_metadata(path=asset_path, allow_missing=true) -%}
-<picture>
-    {%- if is_resizable and meta and meta.width %}
-    {%- set target_widths = [320, 640, 960, 1280, 1920] -%}
-    {%- set max_width = meta.width -%}
-    {%- if max_width > 1920 %}{%- set max_width = 1920 -%}{%- endif -%}
-    {%- set_global srcset = "" -%}
-    {%- for w in target_widths -%}
-        {%- if w < max_width -%}
-            {%- set resized = resize_image(path=asset_path, width=w, op="fit_width", format="webp", quality=82) -%}
-            {%- set_global srcset = srcset ~ resized.url ~ " " ~ w ~ "w, " -%}
-        {%- endif -%}
-    {%- endfor -%}
-    {%- set max_resized = resize_image(path=asset_path, width=max_width, op="fit_width", format="webp", quality=82) -%}
-    {%- set_global srcset = srcset ~ max_resized.url ~ " " ~ max_width ~ "w" -%}
-    <source type="image/webp" srcset="{{ srcset }}"{% if sizes != "" %} sizes="{{ sizes }}"{% endif %} />
-    {%- endif %}
-    <img src="/{{ asset_path }}"
-        alt="{{ alt }}"
-        {%- if class != "" %} class="{{ class }}"{% endif %}
-        {%- if meta and meta.width and meta.height %} width="{{ meta.width }}" height="{{ meta.height }}"{% endif %}
-        {%- if loading != "" %} loading="{{ loading }}"{% endif %}
-        {%- if fetchpriority != "" %} fetchpriority="{{ fetchpriority }}"{% endif %}
-        decoding="async" />
-</picture>
-{% endcomponent %}
+<picture>{%- if is_resizable and meta and meta.width -%}{%- set target_widths = [320, 640, 960, 1280, 1920] -%}{%- set max_width = meta.width -%}{%- if max_width > 1920 %}{%- set max_width = 1920 -%}{%- endif -%}{%- set_global srcset = "" -%}{%- for w in target_widths -%}{%- if w < max_width -%}{%- set resized = resize_image(path=asset_path, width=w, op="fit_width", format="webp", quality=82) -%}{%- set_global srcset = srcset ~ resized.url ~ " " ~ w ~ "w, " -%}{%- endif -%}{%- endfor -%}{%- set max_resized = resize_image(path=asset_path, width=max_width, op="fit_width", format="webp", quality=82) -%}{%- set_global srcset = srcset ~ max_resized.url ~ " " ~ max_width ~ "w" -%}<source type="image/webp" srcset="{{ srcset }}"{% if sizes != "" %} sizes="{{ sizes }}"{% endif %} />{%- endif -%}<img src="/{{ asset_path }}" alt="{{ alt }}"{% if class != "" %} class="{{ class }}"{% endif %}{% if meta and meta.width and meta.height %} width="{{ meta.width }}" height="{{ meta.height }}"{% endif %}{% if loading != "" %} loading="{{ loading }}"{% endif %}{% if fetchpriority != "" %} fetchpriority="{{ fetchpriority }}"{% endif %} decoding="async" /></picture>
+{%- endcomponent %}
 
 {% component figure(filename, alt="", description="", link="", class="") %}
 <figure class="figure{% if class != "" %} {{ class }}{% endif %}">
-    {%- set figure_path = "/content/images/" ~ filename -%}
-    {%- set figure_alt = alt -%}
-    {%- if figure_alt == "" -%}{%- set figure_alt = description -%}{%- endif -%}
-    {%- set figure_sizes = "(min-width: 860px) 800px, calc(100vw - 2rem)" -%}
-    {%- if class == "figure-logo" -%}{%- set figure_sizes = "128px" -%}{%- endif -%}
-    {%- if link != "" %}<a href="{{ link }}">{% endif -%}
-    {{ <responsive_image src={figure_path} alt={figure_alt} sizes={figure_sizes} loading="lazy" /> }}
-    {%- if link != "" %}</a>{% endif -%}
-    {%- if description != "" %}
-    <figcaption>
-        {%- if link != "" %}<a href="{{ link }}">{{ description }}</a>{% else %}{{ description }}{% endif -%}
-    </figcaption>
-    {%- endif %}
+{%- set figure_path = "/content/images/" ~ filename -%}
+{%- set figure_alt = alt -%}
+{%- if figure_alt == "" -%}{%- set figure_alt = description -%}{%- endif -%}
+{%- set figure_sizes = "(min-width: 860px) 800px, calc(100vw - 2rem)" -%}
+{%- if class == "figure-logo" -%}{%- set figure_sizes = "128px" -%}{%- endif -%}
+{%- if link != "" %}<a href="{{ link }}">{% endif -%}
+{{ <responsive_image src={figure_path} alt={figure_alt} sizes={figure_sizes} loading="lazy" /> }}
+{%- if link != "" %}</a>{% endif -%}
+{%- if description != "" -%}
+<figcaption>{%- if link != "" %}<a href="{{ link }}">{{ description }}</a>{% else %}{{ description }}{% endif -%}</figcaption>
+{%- endif -%}
 </figure>
 {% endcomponent %}
 

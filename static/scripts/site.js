@@ -81,6 +81,44 @@
 
     syncThemeUI();
 
+    // Reading progress bar on post pages -----------------------------------
+
+    var header = document.querySelector("body > header.site-header");
+    var postContent = document.querySelector("article.post .post-content");
+
+    if (header && postContent) {
+        var progressTrack = document.createElement("div");
+        progressTrack.className = "reading-progress";
+        progressTrack.setAttribute("aria-hidden", "true");
+
+        var progressBar = document.createElement("div");
+        progressBar.className = "reading-progress-bar";
+        progressTrack.appendChild(progressBar);
+
+        header.classList.add("has-reading-progress");
+        header.appendChild(progressTrack);
+
+        var progressTicking = false;
+        var updateReadingProgress = function () {
+            progressTicking = false;
+            var endY = postContent.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+            var ratio = endY <= 0 ? 1 : Math.min(1, Math.max(0, window.scrollY / endY));
+            progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+        };
+
+        var scheduleReadingProgress = function () {
+            if (!progressTicking) {
+                progressTicking = true;
+                window.requestAnimationFrame(updateReadingProgress);
+            }
+        };
+
+        window.addEventListener("scroll", scheduleReadingProgress, { passive: true });
+        window.addEventListener("resize", scheduleReadingProgress, { passive: true });
+        window.addEventListener("load", scheduleReadingProgress);
+        updateReadingProgress();
+    }
+
     // Post content enhancements --------------------------------------------
 
     // Wrap tables so wide ones scroll horizontally instead of breaking layout.
