@@ -59,7 +59,7 @@ Five findings cleared that bar:
 | --- | --- | --- | --- | --- |
 | **FusionCache** | `FE0506` | `ChaosSerializer` ignored `CancellationToken` during delays | [#682](https://github.com/ZiggyCreatures/FusionCache/issues/682) / [#683](https://github.com/ZiggyCreatures/FusionCache/pull/683) | **Merged** |
 | **FusionCache** | `FE0434` | `MemoryDistributedLocker` missed `: IDisposable` | [#680](https://github.com/ZiggyCreatures/FusionCache/issues/680) / [#681](https://github.com/ZiggyCreatures/FusionCache/pull/681) | **Merged** |
-| **Garnet** | `FE0502` | `SemaphoreSlim` leak & deadlock on `TryRead` `continue` | [#2455](https://github.com/microsoft/garnet/issues/2455) / [#2456](https://github.com/microsoft/garnet/pull/2456) | **Approved** |
+| **Garnet** | `FE0502` | `SemaphoreSlim` leak & deadlock on `TryRead` `continue` | [#2455](https://github.com/microsoft/garnet/issues/2455) / [#2456](https://github.com/microsoft/garnet/pull/2456) | **Merged** |
 | **FusionCache** | `FE0434` | `StripedAsyncKeyedMemoryLocker` empty `Dispose()` | [#678](https://github.com/ZiggyCreatures/FusionCache/issues/678) / [#679](https://github.com/ZiggyCreatures/FusionCache/pull/679) | Open |
 | **Npgsql** | `FE0443` | 8 log calls dropped `ConnectorId` (0 placeholders) | [#6784](https://github.com/npgsql/npgsql/pull/6784) | Open |
 
@@ -86,7 +86,7 @@ while (await cleanupTaskChannel.WaitToReadAsync().ConfigureAwait(false))
 }
 ```
 
-In a quick diff review, that looks fine. `WaitAsync()` is right above `try`/`finally`, and the `TryRead` check looks like normal defensive code. If the channel drains or closes while waiting on `cleanupGate`, though, that `continue` skips `finally`, leaks the permit, and deadlocks subsequent `PauseCleanupAsync()` calls. Moving `TryRead` inside `try` is a six-line change; maintainer Kevin Montrose already approved [PR #2456](https://github.com/microsoft/garnet/pull/2456) and it's waiting on merge.
+In a quick diff review, that looks fine. `WaitAsync()` is right above `try`/`finally`, and the `TryRead` check looks like normal defensive code. If the channel drains or closes while waiting on `cleanupGate`, though, that `continue` skips `finally`, leaks the permit, and deadlocks subsequent `PauseCleanupAsync()` calls. Moving `TryRead` inside `try` is a six-line change; maintainer Kevin Montrose approved and merged [PR #2456](https://github.com/microsoft/garnet/pull/2456).
 
 The other four are the same kind of quiet, locally plausible omission:
 
