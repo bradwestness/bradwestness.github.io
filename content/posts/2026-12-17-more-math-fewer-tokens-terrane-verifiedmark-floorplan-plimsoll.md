@@ -155,6 +155,8 @@ Since [my last update](/2026/12/07/i-drink-your-milkshake-deterministic-tools-an
 
 More are still open across Npgsql, Azure Cosmos DB, Azure Service Bus, and SqlClient, tracked in the [Ferrous](https://github.com/bradwestness/Ferrous/blob/main/docs/OSS-Analyzer-Sweep.md) and [Faultline](https://github.com/bradwestness/Faultline/blob/main/docs/OSS-Determinism-Sweep.md) sweep docs.
 
+(As an aside, I've also been building all of this through [Redstart](https://redstart.westness.cc/), feeding fixes and improvements back into it as [my daily driver software engineering harness](/2026/12/04/introducing-redstart/). If you're interested, I'm still looking for testers to join the [Android closed beta](https://redstart.westness.cc/#android-beta).)
+
 This reminds me of [Jessica Joy Kerr's 2018 keynote at THAT Conference](https://www.youtube.com/watch?v=Lp-Xqj8wSMg) in Wisconsin Dells, where she introduced me to Nora Bateson's word *symmathesy*: a learning system made of learning parts. Her point was that software and the people and tools around it don't improve in isolation; they evolve together by feeding context back into each other. When separate projects and real-world codebases start reinforcing each other like this, it's a strong sign you're onto something worth chasing.
 
 ## Not Everything Needs More Tokens
