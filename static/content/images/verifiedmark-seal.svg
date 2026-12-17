@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" role="img" aria-label="VerifiedMark — Crimson Wax Seal of Verification">
+  <defs>
+    <!-- Soft drop shadow beneath wax seal -->
+    <filter id="vm-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#2b090a" flood-opacity="0.34" />
+    </filter>
+    <!-- Wax body radial sheen -->
+    <radialGradient id="vm-wax-outer" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#b63b33" />
+      <stop offset="42%" stop-color="#8f2421" />
+      <stop offset="82%" stop-color="#6b1615" />
+      <stop offset="100%" stop-color="#4e0e0e" />
+    </radialGradient>
+    <!-- Recessed stamped dish gradient (lit from top-left, shadowed inside top-left rim) -->
+    <radialGradient id="vm-wax-dish" cx="62%" cy="66%" r="65%">
+      <stop offset="0%" stop-color="#9e2d28" />
+      <stop offset="65%" stop-color="#7c1d1b" />
+      <stop offset="100%" stop-color="#581111" />
+    </radialGradient>
+    <!-- Raised wax rim bevel -->
+    <linearGradient id="vm-rim-bevel" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#d46257" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#8b2220" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#3c0909" stop-opacity="0.78" />
+    </linearGradient>
+    <!-- Embossed crest bevel -->
+    <linearGradient id="vm-emboss-fill" x1="20%" y1="15%" x2="80%" y2="85%">
+      <stop offset="0%" stop-color="#c34940" />
+      <stop offset="55%" stop-color="#952724" />
+      <stop offset="100%" stop-color="#6f1716" />
+    </linearGradient>
+    <!-- Circular text paths inside stamped wax band -->
+    <path id="vm-wax-top" d="M 60,140 A 80,80 0 0,1 220,140" />
+    <path id="vm-wax-bot" d="M 52,140 A 88,88 0 0,0 228,140" />
+  </defs>
+
+  <!-- Organic hand-poured outer wax blob -->
+  <g filter="url(#vm-shadow)">
+    <path d="M 267.02 133.83 Q 268.79 140.00 269.00 146.36 Q 269.21 152.73 267.94 158.96 Q 266.66 165.19 264.24 171.07 Q 261.82 176.95 258.71 182.42 Q 255.59 187.88 252.12 192.98 Q 248.66 198.08 244.98 202.88 Q 241.30 207.68 237.37 212.18 Q 233.43 216.68 229.14 220.77 Q 224.85 224.85 220.15 228.39 Q 215.44 231.92 210.39 234.85 Q 205.33 237.77 200.07 240.16 Q 194.81 242.54 189.48 244.57 Q 184.15 246.60 178.81 248.45 Q 173.46 250.30 168.05 252.05 Q 162.63 253.79 157.07 255.29 Q 151.50 256.79 145.75 257.75 Q 140.00 258.71 134.14 258.84 Q 128.28 258.96 122.48 258.10 Q 116.68 257.25 111.08 255.51 Q 105.49 253.78 100.13 251.49 Q 94.77 249.20 89.52 246.73 Q 84.27 244.27 78.91 241.86 Q 73.54 239.46 67.91 237.08 Q 62.28 234.70 56.45 232.04 Q 50.61 229.39 44.94 226.03 Q 39.27 222.67 34.34 218.28 Q 29.40 213.90 25.79 208.44 Q 22.18 202.98 20.25 196.69 Q 18.31 190.41 18.01 183.75 Q 17.71 177.10 18.61 170.53 Q 19.52 163.97 20.99 157.77 Q 22.46 151.58 23.90 145.79 Q 25.33 140.00 26.42 134.46 Q 27.51 128.92 28.29 123.43 Q 29.06 117.93 29.83 112.37 Q 30.60 106.81 31.77 101.23 Q 32.93 95.65 34.77 90.19 Q 36.61 84.74 39.21 79.56 Q 41.81 74.39 45.06 69.57 Q 48.31 64.75 52.03 60.25 Q 55.75 55.75 59.81 51.49 Q 63.87 47.24 68.26 43.22 Q 72.66 39.21 77.44 35.57 Q 82.23 31.92 87.47 28.87 Q 92.71 25.83 98.37 23.61 Q 104.02 21.40 109.96 20.11 Q 115.90 18.83 121.94 18.38 Q 127.98 17.92 133.99 18.04 Q 140.00 18.16 145.96 18.58 Q 151.92 18.99 157.88 19.57 Q 163.84 20.14 169.84 20.99 Q 175.84 21.84 181.80 23.27 Q 187.76 24.71 193.42 27.09 Q 199.08 29.46 204.11 32.99 Q 209.15 36.52 213.27 41.10 Q 217.40 45.69 220.57 50.97 Q 223.75 56.25 226.24 61.72 Q 228.72 67.19 230.99 72.43 Q 233.27 77.68 235.84 82.54 Q 238.41 87.40 241.55 92.02 Q 244.70 96.63 248.33 101.33 Q 251.96 106.04 255.61 111.16 Q 259.25 116.28 262.26 121.97 Q 265.26 127.66 267.02 133.83 Z" fill="url(#vm-wax-outer)" stroke="#4c0d0d" stroke-width="1.5" />
+    <!-- Subtle glossy upper-left wax pool highlight -->
+    <path d="M 256.63 134.33 Q 258.09 140.00 258.26 145.83 Q 258.44 151.67 257.36 157.40 Q 256.29 163.13 254.22 168.58 Q 252.16 174.02 249.44 179.12 Q 246.73 184.21 243.63 188.97 Q 240.54 193.74 237.18 198.22 Q 233.83 202.70 230.21 206.88 Q 226.58 211.06 222.62 214.86 Q 218.66 218.66 214.33 221.98 Q 210.00 225.29 205.36 228.08 Q 200.71 230.87 195.87 233.17 Q 191.03 235.48 186.10 237.43 Q 181.17 239.38 176.18 241.12 Q 171.20 242.86 166.14 244.41 Q 161.08 245.97 155.88 247.24 Q 150.69 248.51 145.34 249.28 Q 140.00 250.04 134.58 250.09 Q 129.15 250.13 123.78 249.34 Q 118.41 248.55 113.21 247.01 Q 108.00 245.48 103.00 243.44 Q 98.00 241.41 93.10 239.16 Q 88.20 236.91 83.25 234.62 Q 78.30 232.33 73.20 229.98 Q 68.09 227.62 62.89 224.97 Q 57.69 222.31 52.69 219.04 Q 47.68 215.76 43.33 211.63 Q 38.97 207.50 35.72 202.49 Q 32.47 197.47 30.60 191.78 Q 28.73 186.09 28.21 180.08 Q 27.69 174.07 28.19 168.10 Q 28.70 162.14 29.74 156.45 Q 30.77 150.76 31.89 145.38 Q 33.00 140.00 33.94 134.82 Q 34.87 129.65 35.64 124.52 Q 36.41 119.39 37.24 114.24 Q 38.07 109.08 39.27 103.93 Q 40.46 98.77 42.24 93.73 Q 44.02 88.70 46.45 83.91 Q 48.88 79.12 51.88 74.63 Q 54.89 70.15 58.33 65.96 Q 61.78 61.78 65.57 57.85 Q 69.36 53.92 73.48 50.27 Q 77.60 46.61 82.08 43.32 Q 86.56 40.03 91.44 37.28 Q 96.32 34.54 101.55 32.52 Q 106.78 30.50 112.26 29.28 Q 117.73 28.06 123.31 27.56 Q 128.88 27.07 134.44 27.10 Q 140.00 27.13 145.52 27.49 Q 151.05 27.85 156.56 28.45 Q 162.07 29.04 167.59 29.95 Q 173.11 30.85 178.55 32.31 Q 184.00 33.77 189.17 36.05 Q 194.35 38.32 198.98 41.56 Q 203.62 44.79 207.50 48.90 Q 211.39 53.01 214.49 57.71 Q 217.60 62.40 220.11 67.30 Q 222.62 72.19 224.92 76.96 Q 227.21 81.73 229.67 86.24 Q 232.12 90.76 234.96 95.13 Q 237.79 99.50 240.92 103.97 Q 244.05 108.44 247.11 113.26 Q 250.18 118.08 252.68 123.37 Q 255.17 128.66 256.63 134.33 Z" fill="none" stroke="url(#vm-rim-bevel)" stroke-width="5" opacity="0.75" />
+  </g>
+
+  <!-- Raised stamped collar ring -->
+  <circle cx="140" cy="140" r="99" fill="url(#vm-wax-outer)" stroke="url(#vm-rim-bevel)" stroke-width="4.5" />
+
+  <!-- Recessed circular wax impression dish -->
+  <circle cx="140" cy="140" r="93" fill="url(#vm-wax-dish)" stroke="#4d0d0d" stroke-width="1.5" />
+  <!-- Inner fine pressed ring -->
+  <circle cx="140" cy="140" r="65" fill="none" stroke="#4b0c0c" stroke-width="2" opacity="0.65" />
+  <circle cx="140" cy="140" r="63.5" fill="none" stroke="#cf5b50" stroke-width="1" opacity="0.55" />
+
+  <!-- Embossed ring typography: shadow pass + highlight pass + main wax ridge -->
+  <g font-family="Georgia, Newsreader, Iowan Old Style, serif" font-weight="700">
+    <!-- Top text: VERIFIEDMARK -->
+    <text font-size="13.5" letter-spacing="3.2" fill="#430a0a" opacity="0.85" transform="translate(1.2, 1.4)">
+      <textPath href="#vm-wax-top" startOffset="50%" text-anchor="middle">VERIFIEDMARK</textPath>
+    </text>
+    <text font-size="13.5" letter-spacing="3.2" fill="#dc776b" opacity="0.85" transform="translate(-0.7, -0.7)">
+      <textPath href="#vm-wax-top" startOffset="50%" text-anchor="middle">VERIFIEDMARK</textPath>
+    </text>
+    <text font-size="13.5" letter-spacing="3.2" fill="#b73f37">
+      <textPath href="#vm-wax-top" startOffset="50%" text-anchor="middle">VERIFIEDMARK</textPath>
+    </text>
+
+    <!-- Bottom text: VERIFIED SPEC -->
+    <text font-size="11.2" letter-spacing="2.8" fill="#430a0a" opacity="0.85" transform="translate(1.2, 1.4)">
+      <textPath href="#vm-wax-bot" startOffset="50%" text-anchor="middle">VERIFIED SPEC</textPath>
+    </text>
+    <text font-size="11.2" letter-spacing="2.8" fill="#dc776b" opacity="0.85" transform="translate(-0.7, -0.7)">
+      <textPath href="#vm-wax-bot" startOffset="50%" text-anchor="middle">VERIFIED SPEC</textPath>
+    </text>
+    <text font-size="11.2" letter-spacing="2.8" fill="#b73f37">
+      <textPath href="#vm-wax-bot" startOffset="50%" text-anchor="middle">VERIFIED SPEC</textPath>
+    </text>
+  </g>
+
+  <!-- Embossed wax dots on left and right of ring -->
+  <circle cx="62" cy="141" r="3" fill="#430a0a" opacity="0.8" />
+  <circle cx="61" cy="140" r="3" fill="#c74e44" />
+  <circle cx="220" cy="141" r="3" fill="#430a0a" opacity="0.8" />
+  <circle cx="219" cy="140" r="3" fill="#c74e44" />
+
+  <!-- Embossed Central Shield + Checkmark Crest -->
+  <!-- Cast shadow inside dish -->
+  <path d="M 140 96 L 171 107 L 171 138 C 171 160 158 176 140 185 C 122 176 109 160 109 138 L 109 107 Z" fill="#420a0a" opacity="0.72" transform="translate(2.5, 3)" />
+  <!-- Raised wax shield highlight edge -->
+  <path d="M 140 96 L 171 107 L 171 138 C 171 160 158 176 140 185 C 122 176 109 160 109 138 L 109 107 Z" fill="url(#vm-emboss-fill)" stroke="#d96b60" stroke-width="1.6" stroke-linejoin="round" />
+  <!-- Recessed inner shield cavity -->
+  <path d="M 140 103 L 164 112 L 164 137 C 164 155 154 168 140 176 C 126 168 116 155 116 137 L 116 112 Z" fill="#6b1615" stroke="#4a0c0c" stroke-width="1.2" stroke-linejoin="round" />
+
+  <!-- Embossed Checkmark inside shield -->
+  <path d="M 126 140 L 136 150 L 156 126" fill="none" stroke="#3e0909" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5, 2)" opacity="0.75" />
+  <path d="M 126 140 L 136 150 L 156 126" fill="none" stroke="#e28376" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(-0.7, -0.7)" opacity="0.85" />
+  <path d="M 126 140 L 136 150 L 156 126" fill="none" stroke="#c3483f" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
