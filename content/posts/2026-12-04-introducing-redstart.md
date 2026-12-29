@@ -21,7 +21,7 @@ Both tools speak the Agent Client Protocol (ACP) over stdio (`agy acp` and Qwen 
 
 So I built [Redstart](https://redstart.westness.cc/). A redstart is a songbird whose name comes from Old English *rēadsteort* ("red tail"), which felt right for something built around Tailscale.
 
-{{ <figure filename="redstart-logo.png" class="figure-logo" link="https://redstart.westness.cc/" alt="The Redstart logo: a minimalist white soaring bird with a flame-orange forked tail on a deep midnight-navy circle." description="Redstart: Tailscale-native ACP host server, Web UI, and Android client." /> }}
+@figure(filename="redstart-logo.png", class="figure-logo", link="https://redstart.westness.cc/", alt="The Redstart logo: a minimalist white soaring bird with a flame-orange forked tail on a deep midnight-navy circle.", description="Redstart: Tailscale-native ACP host server, Web UI, and Android client.")
 
 ## Filling the Gap in Rust
 
@@ -54,7 +54,7 @@ Any ACP Agent (agy acp, qwen, claude, codex, gemini, opencode, goose)
 
 The server supervises ACP child processes across disconnects, so closing your phone or browser doesn't kill an active run. Sessions and searchable transcripts live in SQLite (FTS5), installed agents are discovered automatically, and the same binary serves a built-in Web UI (Maud, Axum, SQLx, HTMX, and Pico CSS) with a 3-pane workspace, live Git diffs, an SVG commit graph, scheduled tasks, and host telemetry.
 
-{{ <figure filename="redstart-web-workspace.png" alt="Redstart Web UI showing a 3-pane dark workspace with Antigravity, Claude Code, and Qwen Code sessions, grouped tool runs, syntax-highlighted Rust code, Mermaid diagram, and live Git changes." description="The built-in Web UI: switch between Antigravity and Qwen Code sessions, inspect live diffs and commit graphs, and watch host stats." /> }}
+@figure(filename="redstart-web-workspace.png", alt="Redstart Web UI showing a 3-pane dark workspace with Antigravity, Claude Code, and Qwen Code sessions, grouped tool runs, syntax-highlighted Rust code, Mermaid diagram, and live Git changes.", description="The built-in Web UI: switch between Antigravity and Qwen Code sessions, inspect live diffs and commit graphs, and watch host stats.")
 
 `redstart-server` also exposes a local Streamable HTTP MCP server back to your agents. An agent running on my Bazzite box can ping my phone when a long build finishes, spin up a temporary Tailscale preview URL for a local dev server (`expose_preview`), check `systemd` services and Podman containers, save cross-agent notes in SQLite, or hand work off between Antigravity and local `qwen`.
 
@@ -64,7 +64,7 @@ All of the WebSocket reconnect logic, ACP JSON-RPC framing, and replay buffering
 
 That keeps the Android app (`cc.westness.redstart`) a thin Jetpack Compose UI with the same workspace tools as the Web UI: switching agents from the drawer, grouped tool runs, syntax-highlighted diffs, Mermaid diagrams, the Git commit graph, tappable model/mode chips, and one-tap permission approvals. For phone use, you can hold the orange Push-to-Talk button to dictate prompts with live partial transcripts, optionally turn on streaming TTS that skips code blocks, and pair in one scan with a QR code.
 
-{{ <figure filename="redstart-android-chat.png" class="figure-phone" alt="Redstart Android Jetpack Compose client showing a dark mobile agent chat with rendered Mermaid flowchart, plan and model chips, and an orange Push-to-Talk microphone button." description="The Android Jetpack Compose client with Push-to-Talk, rendered Mermaid diagrams, and live plan/model controls." /> }}
+@figure(filename="redstart-android-chat.png", class="figure-phone", alt="Redstart Android Jetpack Compose client showing a dark mobile agent chat with rendered Mermaid flowchart, plan and model chips, and an orange Push-to-Talk microphone button.", description="The Android Jetpack Compose client with Push-to-Talk, rendered Mermaid diagrams, and live plan/model controls.")
 
 ## Try It Out and Join the Closed Beta
 

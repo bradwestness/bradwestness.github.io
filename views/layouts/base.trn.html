@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    @theme('theme', '#f4eedc', '#12284b')
+    @yield('seo')
+    <meta name="copyright" content="Brad Westness" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <link rel="stylesheet" href="/content/pico.min.css" />
+    <link rel="stylesheet" href="/content/site.css" />
+
+    <link rel="alternate" type="application/atom+xml" title="Brad Westness" href="/atom.xml" />
+    <link rel="me" type="text/html" href="https://brad.westness.cc/" />
+    <link rel="me" type="text/html" href="https://github.com/bradwestness" />
+    <link rel="me" type="text/html" href="https://bsky.app/profile/brad.westness.cc" />
+    <link rel="me" type="text/html" href="https://infosec.exchange/@bradwestness" />
+</head>
+
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="container wide" aria-label="Primary">
+            <ul>
+                <li>
+                    <a class="brand" href="/"@yield('nav_home')>
+                        <img src="/content/images/caricature.jpg" alt="" width="40" height="40" />
+                        <span>Brad Westness</span>
+                    </a>
+                </li>
+            </ul>
+            <ul>
+                <li><a href="/about/"@yield('nav_about')>About</a></li>
+                <li><a href="https://westness.cc">Projects</a></li>
+                <li><a href="https://westness.cc/discord" target="_blank" rel="noopener">Discord</a></li>
+                <li><a href="/archive/"@yield('nav_archive')>Archive</a></li>
+                <li><a href="/categories/"@yield('nav_categories')>Categories</a></li>
+                <li><a href="/atom.xml" aria-label="Atom feed" title="Atom feed"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a></li>
+                <li>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" title="Switch color theme">
+                        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="content" class="container@yield('main_class')">
+        @yield('content')
+    </main>
+
+    <footer class="site-footer">
+        <div class="container wide">
+            @include('partials/social_links.trn.html')
+            <p class="footer-meta">
+                <span>&copy; @yield('year', '2026') Brad Westness</span>
+                <span aria-hidden="true">&middot;</span>
+                <span class="footer-credit">Built with <a href="https://terrane.westness.cc/docs/Slipform.html">Slipform</a></span>
+            </p>
+        </div>
+    </footer>
+
+    <script type="module" src="/terrane.boot.mjs" data-wasm="/wasm/site.wasm"></script>
+</body>
+
+</html>

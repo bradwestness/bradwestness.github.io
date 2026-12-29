@@ -1,0 +1,44 @@
+<!-- @params seo_html: raw, year: bytes, tags_html: raw, title: bytes, date_rfc3339: bytes, date_human: bytes, read_mins: int, hero_html: raw, body_html: raw, nav_html: raw -->
+@extends('layouts/base.trn.html')
+@slot('seo')@raw(seo_html)@endslot
+@slot('year'){{ year }}@endslot
+@slot('content')
+<article class="post">
+    <header class="post-header">
+        @raw(tags_html)
+        <h1 class="post-title">{{ title }}</h1>
+        <div class="byline">
+            <img src="/content/images/caricature.jpg" alt="" width="44" height="44" />
+            <p>
+                <a href="/about/" rel="author">Brad Westness</a>
+                <span>
+                    <time datetime="{{ date_rfc3339 }}">{{ date_human }}</time>
+                    <span aria-hidden="true">&middot;</span>
+                    {{ read_mins }} min read
+                </span>
+            </p>
+        </div>
+    </header>
+
+    @raw(hero_html)
+
+    <section class="post-content">
+        @raw(body_html)
+    </section>
+
+    <footer class="post-footer">
+        <aside class="author-card" aria-label="About the author">
+            <a href="/about/">
+                <img src="/content/images/caricature.jpg" alt="" width="72" height="72" loading="lazy" />
+            </a>
+            <div>
+                <p class="author-name"><a href="/about/">Brad Westness</a></p>
+                <p class="author-bio">Wisconsinite, Software architect, Brewers baseball fan, he/him</p>
+                @include('partials/social_links.trn.html')
+            </div>
+        </aside>
+
+        @raw(nav_html)
+    </footer>
+</article>
+@endslot

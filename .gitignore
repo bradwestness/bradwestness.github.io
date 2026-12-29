@@ -7,3 +7,5 @@
 .vs/**
 public/
 static/processed_images/
+.terrane/
+.trn/build/

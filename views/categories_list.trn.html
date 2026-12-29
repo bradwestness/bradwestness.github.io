@@ -1,0 +1,17 @@
+<!-- @params seo_html: raw, year: bytes, jump_html: raw, groups_html: raw -->
+@extends('layouts/base.trn.html')
+@slot('seo')@raw(seo_html)@endslot
+@slot('nav_categories') aria-current="page"@endslot
+@slot('year'){{ year }}@endslot
+@slot('content')
+<header class="page-header">
+    <h1>Categories</h1>
+    <p class="lead">Posts grouped by topic, most popular first.</p>
+</header>
+
+<nav class="jump-list" aria-label="Jump to category">
+@raw(jump_html)
+</nav>
+
+@raw(groups_html)
+@endslot

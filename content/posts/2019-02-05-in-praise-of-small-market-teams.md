@@ -25,7 +25,7 @@ a huge accomplishment when someone would humor us and join in for a few rounds, 
 never really made it more than a section or two over since there were generally so few people
 in attendance that you couldn't really track the wave's motion around the stadium.
 
-{{ <figure filename="small-market-sparse-attendance.png" alt="A view across a mostly empty ballpark toward an outfield scoreboard with a cartoon mascot and the words YER OUT, with a fan's raised arm and a few spectators in the foreground and thin crowds scattered through the outfield stands." /> }}
+@figure(filename="small-market-sparse-attendance.png", alt="A view across a mostly empty ballpark toward an outfield scoreboard with a cartoon mascot and the words YER OUT, with a fan's raised arm and a few spectators in the foreground and thin crowds scattered through the outfield stands.")
 
 People like to complain that baseball is boring because the action comes in fits and starts.
 While I don't think this is actually true if you're paying attention (strikeouts count
@@ -41,4 +41,4 @@ out, or you'd stretch out your arm to try and catch a foul that wound up landing
 
 And if you were really lucky, you might even see Bernie take the plunge down his slide once or twice, releasing a bouquet of blue and yellow balloons into the summer sky.
 
-{{ <figure filename="small-market-bernie-chalet.jpg" alt="A figure of Bernie Brewer standing on the balcony of a small Bavarian-style chalet, next to a giant wooden beer barrel with BREWERS in gold letters." /> }}
+@figure(filename="small-market-bernie-chalet.jpg", alt="A figure of Bernie Brewer standing on the balcony of a small Bavarian-style chalet, next to a giant wooden beer barrel with BREWERS in gold letters.")

@@ -1,27 +1,34 @@
 # Brad Westness — Personal Website
 
-Source for [brad.westness.cc](https://brad.westness.cc), built with [Zola](https://www.getzola.org/) and [Pico CSS](https://picocss.com/) and deployed to GitHub Pages via GitHub Actions.
+Source for [brad.westness.cc](https://brad.westness.cc), built 100% in pure [Terrane](https://terrane.westness.cc/) with **[Slipform](https://terrane.westness.cc/docs/Slipform.html)** (`ext/slipform`), **[Tarmac](https://terrane.westness.cc/docs/Pave-Views-and-Templates.html)** (`views/*.trn.html` & `views/atom.trn.xml`), pure-Terrane responsive WebP encoding (`ext/image`), a `9 KB` browser WebAssembly client (`client/`, `Only: alloc, dom`), and [Pico CSS](https://picocss.com/) — deployed to GitHub Pages via GitHub Actions with zero Zola, zero Node.js, zero Python, and zero external image tools.
 
 ## Local Development
 
 ### Prerequisites
 
-- [Zola](https://www.getzola.org/documentation/getting-started/installation/) `0.23.6` or newer (e.g., `brew install zola`)
+- [Terrane](https://terrane.westness.cc/docs/Getting-Started.html) (`curl -fsSL https://terrane.westness.cc/install.sh | sh`)
+- [Z3](https://github.com/Z3Prover/z3) (for `terrane verify`)
 
 ### Commands
 
 ```bash
-# Start a local dev server with live reload
-zola serve
+# Verify all Z3 proofs & contracts and run native unit tests
+terrane verify .
+terrane test .
 
-# Include draft posts (draft = true) while previewing
-zola serve --drafts
+# Build the browser Wasm UI controller (~9 KB) and native Slipform site generator (~360 KB)
+mkdir -p public/wasm .terrane
+terrane build client -o public/wasm/site.wasm
+terrane build . --native -o .terrane/brad-blog
 
-# Build the production site into public/
-zola build
+# Build the production site into public/ (respecting today's Central Time date)
+./.terrane/brad-blog --out public --today "$(TZ=America/Chicago date +%Y-%m-%d)"
 
-# Validate internal links and templates
-zola check --skip-external-links
+# Preview drafts and future-dated posts locally
+./.terrane/brad-blog --out public --include-future --drafts
+
+# Serve public/ locally (any static file server works)
+python3 -m http.server 1111 -d public
 ```
 
 ## Writing Posts
@@ -44,61 +51,45 @@ image_alt = "Descriptive alt text for the header image."
 +++
 ```
 
-### Components
+### Components (Tarmac-Style Directives)
 
-Posts can use the Tera 2 components defined in `templates/components.html`:
+Posts support Tarmac-style `@directive(...)` components expanded natively at build time by `media.trn.v.md`:
 
-- **Figure with responsive WebP variants and optional caption/link:**
+- **Figure with responsive WebP variants (`320w`–`1920w` via `ext/image`, BLAKE3-cached in `static/processed_images/`) and optional caption/link:**
   ```markdown
-  {{ <figure filename="example.png" alt="Alt text" description="Optional caption" link="https://example.com" /> }}
+  @figure(filename="example.png", alt="Alt text", description="Optional caption", link="https://example.com")
   ```
 - **Standalone responsive image:**
   ```markdown
-  {{ <responsive_image src="/content/images/example.png" alt="Alt text" sizes="800px" loading="lazy" /> }}
+  @image(src="/content/images/example.png", alt="Alt text", sizes="800px", loading="lazy")
   ```
-- **Inline SVG diagram** (loaded from `templates/diagrams/`):
+- **Inline SVG diagram** (loaded from `diagrams/`):
   ```markdown
-  {{ <diagram name="blast-radius-1.svg" /> }}
+  @diagram(name="blast-radius-1.svg")
   ```
 
 ### Drafts & Scheduled Posts
 
-- Add `draft = true` to front matter to keep a post out of production builds (`zola serve --drafts` previews it locally).
-- Future-dated posts (where `date` is after today in `America/Chicago`) are previewable locally with `zola serve`, automatically excluded by CI during production builds, and published automatically by the daily scheduled workflow once their date arrives.
+- Add `draft = true` to front matter to keep a post out of production builds (`--drafts` previews it locally).
+- Future-dated posts (where `date` is after `--today YYYY-MM-DD`, computed in `America/Chicago` by CI) are excluded from production builds and published automatically by the daily scheduled workflow once their date arrives. Pass `--include-future` to preview them locally.
 
 ## Repository Structure
 
 ```text
-├── config.toml                  # Zola configuration, feeds, taxonomies, syntax highlighting
+├── _plate.trn.v.md              # Terrane Plate manifest & capability ceilings
+├── main.trn.v.md                # Slipform SSG CLI entrypoint (routes, pagination, Atom, sitemap)
+├── media.trn.v.md               # Pure-Terrane ext/image WebP pipeline & shortcode expander
+├── render.trn.v.md              # Pure SEO, JSON-LD, post card, pagination & Atom renderers
+├── client/                      # Pure-Terrane browser Wasm UI controller (Only: alloc, dom)
+├── views/                       # Compile-time verified Tarmac templates (*.trn.html, atom.trn.xml)
+├── diagrams/                    # Pre-rendered inline SVG diagrams
+├── tests/                       # Native Terrane unit test suite
 ├── content/
-│   ├── _index.md                # Homepage pagination config
+│   ├── _index.md                # Homepage metadata
 │   ├── about/_index.md          # About page
-│   ├── archive/_index.md        # Yearly archive page
-│   ├── projects/_index.md       # Projects portfolio page
 │   └── posts/                   # Blog posts (YYYY-MM-DD-slug.md)
 ├── static/
 │   ├── CNAME                    # Custom domain (brad.westness.cc)
-│   ├── content/                 # CSS (Pico + site.css), images, audio
-│   └── scripts/site.js          # Theme toggle, table wrappers, code copy buttons
-├── syntaxes/
-│   └── cel.tmLanguage.json      # Custom TextMate grammar for CEL syntax highlighting
-├── templates/
-│   ├── base.html                # Base layout
-│   ├── components.html          # Tera 2 components (icons, responsive images, figures, diagrams)
-│   ├── diagrams/                # Pre-rendered inline SVG diagrams
-│   ├── partials/                # SEO, post metadata, social links
-│   └── ...                      # Index, post, archive, categories, about, 404 templates
-└── .github/workflows/pages.yml  # GitHub Pages build, future-post filter, and deploy
+│   └── content/                 # CSS (Pico + Brewers light/dark site.css), images, audio
+└── .github/workflows/pages.yml  # GitHub Pages build & deploy workflow
 ```
-
-## Deployment
-
-Pushes to `main`, manual dispatches, and a daily scheduled run (`13:00 UTC`) trigger `.github/workflows/pages.yml`, which filters out future-dated posts, builds the site with Zola, and deploys `public/` to GitHub Pages.
-
-## License
-
-The following directories and their contents are Copyright Brad Westness. You may not reuse anything therein without my permission:
-
-- `content/posts/`
-
-All other directories and files are licensed under the MIT License — see [LICENSE.md](LICENSE.md).

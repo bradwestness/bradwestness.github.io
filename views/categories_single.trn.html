@@ -1,0 +1,17 @@
+<!-- @params seo_html: raw, year: bytes, term_name: bytes, count_label: bytes, items_html: raw -->
+@extends('layouts/base.trn.html')
+@slot('seo')@raw(seo_html)@endslot
+@slot('nav_categories') aria-current="page"@endslot
+@slot('year'){{ year }}@endslot
+@slot('content')
+<header class="page-header">
+    <h1>{{ term_name }}</h1>
+    <p class="lead">{{ count_label }} in {{ term_name }} &middot; <a href="/categories/">All categories</a></p>
+</header>
+
+<section class="index-group">
+    <ul class="index-list">
+@raw(items_html)
+    </ul>
+</section>
+@endslot

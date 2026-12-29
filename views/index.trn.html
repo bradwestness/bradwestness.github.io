@@ -1,0 +1,12 @@
+<!-- @params seo_html: raw, year: bytes, aria_label: bytes, cards_html: raw, pagination_html: raw -->
+@extends('layouts/base.trn.html')
+@slot('seo')@raw(seo_html)@endslot
+@slot('nav_home') aria-current="page"@endslot
+@slot('main_class') wide@endslot
+@slot('year'){{ year }}@endslot
+@slot('content')
+<section class="post-list" itemscope itemtype="http://schema.org/Blog" aria-label="{{ aria_label }}">
+@raw(cards_html)
+</section>
+@raw(pagination_html)
+@endslot
