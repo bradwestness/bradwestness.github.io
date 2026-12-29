@@ -22,7 +22,7 @@ The GameCube controller is, for my money, the most perfect video game controller
 
 Previously I would've said the Super Nintendo controller was the best, and I think it still is for 2D games. But for 3D, you simply need to have at least one analog stick, and the industry seems to have settled on two analog sticks being the right number of analog sticks.
 
-{{ <figure filename="nintendo-gamecube-controller.png" alt="A purple wired Nintendo GameCube controller on a white background, showing its gray analog stick and D-pad on the left and its teal A, red B, gray X and Y buttons, and yellow C-stick on the right." description="Image source: Wikipedia" /> }}
+@figure(filename="nintendo-gamecube-controller.png", alt="A purple wired Nintendo GameCube controller on a white background, showing its gray analog stick and D-pad on the left and its teal A, red B, gray X and Y buttons, and yellow C-stick on the right.", description="Image source: Wikipedia")
 
 With that in mind, the GameCube controller is the perfect incarnation of the modern control scheme:
 
@@ -54,7 +54,7 @@ It even had something extra that I hadn't counted on: the two sides can separate
 
 The only problem: it was backordered. Well, I dutifully back-ordered one, and it finally arrived this week.
 
-{{ <figure filename="nyxi-wizard-controller-in-hand.jpg" alt="The assembled purple NYXI Wizard Switch controller held in one hand, with glowing blue LED indicators and backlit A, B, X, and Y button labels." description="A wizard is never late, he arrives preciesly when he means to." /> }}
+@figure(filename="nyxi-wizard-controller-in-hand.jpg", alt="The assembled purple NYXI Wizard Switch controller held in one hand, with glowing blue LED indicators and backlit A, B, X, and Y button labels.", description="A wizard is never late, he arrives preciesly when he means to.")
 
 ## The Holy Grail
 
@@ -68,7 +68,7 @@ The only drawbacks are:
 2. The "turbo mode" buttons are similarly just an extra box-checking gizmo that I don't care about, but easy enough to ignore.
 3. While the controller has rumble, it's not "HD rumble," so everything is the same intensity, and it's just a hair too intense for my liking. Not a deal breaker, but it'd be nice if you could configure the rumble to be slightly less intense, which would probably also extend the amount of play time you get between charging.
 
-{{ <figure filename="nyxi-wizard-attached-to-switch.jpg" alt="The two halves of the purple NYXI Wizard controller snapped onto the sides of a Nintendo Switch in handheld mode, displaying the Switch home screen with Animal Crossing selected." description="Now I can finally shake trees in Animal Crossing like a pro gamer." /> }}
+@figure(filename="nyxi-wizard-attached-to-switch.jpg", alt="The two halves of the purple NYXI Wizard controller snapped onto the sides of a Nintendo Switch in handheld mode, displaying the Switch home screen with Animal Crossing selected.", description="Now I can finally shake trees in Animal Crossing like a pro gamer.")
 
 It was also, shockingly, slightly cheaper than an actual Nintendo "Pro Controller," but doesn't feel cheap or brittle at all. 
 

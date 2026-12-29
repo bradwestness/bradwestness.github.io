@@ -21,7 +21,7 @@ That thought experiment turned into four open-source projects. It is easily the 
 
 ## Starting From Scratch With Terrane
 
-{{ <figure filename="terrane-logo.png" class="figure-logo" link="https://terrane.westness.cc/" alt="The Terrane logo: a sphere split into emerald green above and royal blue below along a jagged orange-gold tectonic fault line on a dark background." description="Terrane: an experimental, agent-first, self-hosted systems language compiling to WebAssembly." /> }}
+@figure(filename="terrane-logo.png", class="figure-logo", link="https://terrane.westness.cc/", alt="The Terrane logo: a sphere split into emerald green above and royal blue below along a jagged orange-gold tectonic fault line on a dark background.", description="Terrane: an experimental, agent-first, self-hosted systems language compiling to WebAssembly.")
 
 When you design a language for agents instead of human typists, the priorities flip. Humans want terse syntax and ambient access to standard libraries because boilerplate is tedious. Agents don't mind verbosity or S-expressions. What makes humans nervous about agent-written PRs are hidden side effects, silent overflows, infinite loops, and specs that drift away from the code.
 
@@ -29,7 +29,7 @@ Before building anything, I looked at existing AI-first languages and agent-orie
 
 In Terrane, humans write and review concise `.trn.v.md` Markdown specs declaring allowed capabilities (`pure`, `console`, `fs`, `http`, `db`), resource budgets, `Given`/`When`/`Returns` contracts, invariants, and example tables. Agents write the `.trn` S-expression implementation inside a local `.trn/` folder, marked `linguist-generated=true` in `.gitattributes` so GitHub collapses those diffs by default and keeps pull requests focused on the specs.
 
-{{ <figure filename="terrane-pr-collapsed-diff.png" link="https://github.com/bradwestness/terrane/pull/135/files" alt="A merged GitHub pull request diff in bradwestness/terrane showing plates/std/core/.trn/ascii.trn collapsed by default with a Load diff button and the message 'Some generated files are not rendered by default', directly above the expanded diffs for plates/std/core/_plate.trn.v.md and plates/std/core/ascii.trn.v.md." description="In a real Terrane PR, the agent-written .trn implementation stays collapsed via linguist-generated=true while the plate permissions and module spec render front and center." /> }}
+@figure(filename="terrane-pr-collapsed-diff.png", link="https://github.com/bradwestness/terrane/pull/135/files", alt="A merged GitHub pull request diff in bradwestness/terrane showing plates/std/core/.trn/ascii.trn collapsed by default with a Load diff button and the message 'Some generated files are not rendered by default', directly above the expanded diffs for plates/std/core/_plate.trn.v.md and plates/std/core/ascii.trn.v.md.", description="In a real Terrane PR, the agent-written .trn implementation stays collapsed via linguist-generated=true while the plate permissions and module spec render front and center.")
 
 When you verify a module, the compiler encodes its contracts, overflow checks, and loop termination clauses and hands them to [Z3](https://github.com/Z3Prover/z3) to prove across all inputs. Exported functions get runtime precondition guards for untrusted callers, and Wasmtime strips forbidden host imports so a pure module cannot even link a filesystem or network call.
 
@@ -39,7 +39,7 @@ I expected Terrane to stay a small prototype. Instead, all 12 compiler, optimize
 
 ## Extracting VerifiedMark
 
-{{ <figure filename="verifiedmark-seal.svg" class="figure-logo" link="https://verifiedmark.westness.cc/" alt="The VerifiedMark logo: an embossed crimson wax seal stamped with VERIFIEDMARK, VERIFIED SPEC, and a central shield and checkmark crest." description="VerifiedMark: mechanically verifiable Markdown specifications." /> }}
+@figure(filename="verifiedmark-seal.svg", class="figure-logo", link="https://verifiedmark.westness.cc/", alt="The VerifiedMark logo: an embossed crimson wax seal stamped with VERIFIEDMARK, VERIFIED SPEC, and a central shield and checkmark crest.", description="VerifiedMark: mechanically verifiable Markdown specifications.")
 
 Using Terrane's specs on its own compiler quickly started paying off. Every time a rule was awkward to express, or Z3 caught an underspecified corner case, or an agent worked around a check, we tightened the spec format. That gave us anti-cheat contract overlays (so an implementation can't weaken postconditions to pass Z3), monotonic permission ceilings that child specs can narrow but never widen, and executable Mermaid diagrams checked directly against the code.
 
@@ -99,7 +99,7 @@ With VerifiedMark on its own, I wanted to see if the same workflow held up on th
 
 ### Floorplan (.NET)
 
-{{ <figure filename="floorplan-logo.png" class="figure-logo" link="https://floorplan.westness.cc/" alt="The Floorplan logo: an architectural blueprint on classic blue grid paper showing white room layouts, doorways, and dimension arrows." description="Floorplan: review the floorplan, not the wiring." /> }}
+@figure(filename="floorplan-logo.png", class="figure-logo", link="https://floorplan.westness.cc/", alt="The Floorplan logo: an architectural blueprint on classic blue grid paper showing white room layouts, doorways, and dimension arrows.", description="Floorplan: review the floorplan, not the wiring.")
 
 [Floorplan](https://floorplan.westness.cc/) ([source](https://github.com/bradwestness/Floorplan)) implements VerifiedMark (`*.cs.v.md`) for .NET 10 and .NET 11 through `dotnet fp`, Roslyn analyzers, source generators, and `dotnet new` templates.
 
@@ -107,13 +107,13 @@ The pattern [splits an app into separate projects](/2024/04/09/projects-are-inte
 
 Agent-authored implementations use `.g.cs`, which gives you the same `linguist-generated=true` PR diff collapsing as Terrane plus native IDE file nesting: MSBuild and VS Code tuck each `*.g.cs` file directly underneath its sibling `*.cs.v.md` spec so your explorer stays focused on specs too.
 
-{{ <figure filename="floorplan-ide-nesting.png" alt="VS Code showing the Floorplan MusicStore project Explorer on the left with InventoryRules.cs.v.md, PricingRules.cs.v.md, and ReceiptChecksum.cs.v.md collapsed and OrderLifecycle.g.cs and RefundRules.g.cs nested under their sibling .cs.v.md specs; OrderLifecycle.cs.v.md open in the center editor; and the rendered Mermaid stateDiagram-v2 order lifecycle state machine in the Markdown preview on the right." description="In Floorplan, agent-authored *.g.cs files nest under their *.cs.v.md specs, while the spec itself renders live Mermaid diagrams that Z3 verifies exhaustively against the C# code." /> }}
+@figure(filename="floorplan-ide-nesting.png", alt="VS Code showing the Floorplan MusicStore project Explorer on the left with InventoryRules.cs.v.md, PricingRules.cs.v.md, and ReceiptChecksum.cs.v.md collapsed and OrderLifecycle.g.cs and RefundRules.g.cs nested under their sibling .cs.v.md specs; OrderLifecycle.cs.v.md open in the center editor; and the rendered Mermaid stateDiagram-v2 order lifecycle state machine in the Markdown preview on the right.", description="In Floorplan, agent-authored *.g.cs files nest under their *.cs.v.md specs, while the spec itself renders live Mermaid diagrams that Z3 verifies exhaustively against the C# code.")
 
 Floorplan's Roslyn analyzers (`FP0001` through `FP0006`) explicitly run on generated code, so hiding a `.g.cs` file in the IDE or in PR review never lets an agent sneak ambient I/O or clocks into a pure core. A source generator turns Markdown example tables into xUnit `[Fact]` tests and emits runtime precondition guards at shell boundaries.
 
 ### Plimsoll (Rust)
 
-{{ <figure filename="plimsoll-logo.png" class="figure-logo" link="https://plimsoll.westness.cc/" alt="The Plimsoll logo: a brass-riveted navy nautical badge featuring a white P shaped like a Plimsoll load-line circle crossed by an orange waterline bar beside draft marks." description="Plimsoll: keep your Cargo above the Plimsoll line." /> }}
+@figure(filename="plimsoll-logo.png", class="figure-logo", link="https://plimsoll.westness.cc/", alt="The Plimsoll logo: a brass-riveted navy nautical badge featuring a white P shaped like a Plimsoll load-line circle crossed by an orange waterline bar beside draft marks.", description="Plimsoll: keep your Cargo above the Plimsoll line.")
 
 [Plimsoll](https://plimsoll.westness.cc/) ([source](https://github.com/bradwestness/plimsoll)) brings the same workflow (`*.rs.v.md`) to stable Rust via `cargo plimsoll`. A Plimsoll line is the load-line mark on a ship's hull showing how deeply it can safely sit in the water.
 

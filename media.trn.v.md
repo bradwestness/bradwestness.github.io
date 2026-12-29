@@ -1,8 +1,8 @@
 # brad_blog/media
 
 Pure-Terrane responsive `<picture>` WebP variant builder (`ext/image` + BLAKE3 cache under
-`static/processed_images/`) and build-time shortcode expander (`{{ <figure ... /> }}`,
-`{{ <diagram ... /> }}`, `{{ <responsive_image ... /> }}`).
+`static/processed_images/`) and build-time Tarmac-style Markdown directive expander
+(`@figure(...)`, `@diagram(...)`, `@image(...)`).
 
 ## Permissions
 - Only: `alloc, fs`
@@ -39,9 +39,9 @@ by `ext/image` and written to both `static/processed_images/` and `<out_dir>/pro
 
 ### `expand_shortcodes(md: bytes, out_dir: bytes, skip_images: bool) -> bytes`
 
-Expands `{{ <figure ... /> }}`, `{{ <diagram ... /> }}`, and `{{ <responsive_image ... /> }}`
-shortcodes outside fenced code blocks into semantic HTML `<figure>`, inline SVG, and `<picture>`
-markup before Markdown compilation.
+Expands Tarmac-style `@figure(...)`, `@diagram(...)`, and `@image(...)` directives outside fenced
+code blocks into semantic HTML `<figure>`, inline SVG, and `<picture>` markup before Markdown
+compilation.
 
 - Returns `len(result) >= 0`
 

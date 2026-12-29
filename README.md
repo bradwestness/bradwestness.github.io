@@ -51,21 +51,21 @@ image_alt = "Descriptive alt text for the header image."
 +++
 ```
 
-### Components
+### Components (Tarmac-Style Directives)
 
-Posts support build-time components expanded natively by `media.trn.v.md`:
+Posts support Tarmac-style `@directive(...)` components expanded natively at build time by `media.trn.v.md`:
 
 - **Figure with responsive WebP variants (`320w`–`1920w` via `ext/image`, BLAKE3-cached in `static/processed_images/`) and optional caption/link:**
   ```markdown
-  {{ <figure filename="example.png" alt="Alt text" description="Optional caption" link="https://example.com" /> }}
+  @figure(filename="example.png", alt="Alt text", description="Optional caption", link="https://example.com")
   ```
 - **Standalone responsive image:**
   ```markdown
-  {{ <responsive_image src="/content/images/example.png" alt="Alt text" sizes="800px" loading="lazy" /> }}
+  @image(src="/content/images/example.png", alt="Alt text", sizes="800px", loading="lazy")
   ```
 - **Inline SVG diagram** (loaded from `diagrams/`):
   ```markdown
-  {{ <diagram name="blast-radius-1.svg" /> }}
+  @diagram(name="blast-radius-1.svg")
   ```
 
 ### Drafts & Scheduled Posts

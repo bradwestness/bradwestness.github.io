@@ -21,7 +21,7 @@ For this post, we'll assume a basic eCommerce system with Users, Products, and O
 The naive, happy path might look something like this:
 
 <figure class="diagram">
-{{ <diagram name="blast-radius-1.svg" /> }}
+@diagram(name="blast-radius-1.svg")
 </figure>
 
 Now, in this very straightforward example, testing changes is pretty easy. If you change a component, you simply have to test everything above it. For example, if you make a change to the User service, you need to test both the user service and the API endpoint, but you shouldn't need to re-test the User repository or databsae table if they haven't changed at all.
@@ -35,7 +35,7 @@ I think of this as more of a "picoservice," and if you're not Amazon or Netflix,
 What you might end up with is an architecture that looks a little something more like this:
 
 <figure class="diagram">
-{{ <diagram name="blast-radius-2.svg" /> }}
+@diagram(name="blast-radius-2.svg")
 </figure>
 
 Even though you've now got multiple "types of things" within one domain, you've still got a pretty clear demarcation of the blast radius of any given change. If you change the Product repository, you shouldn't have to re-test the User service, for example.
@@ -49,7 +49,7 @@ Now, this is still an overly-rosy view of a system architecture. In practice, wh
 If you were to pull an accurate diagram of a system like this, it would probably look more like this:
 
 <figure class="diagram">
-{{ <diagram name="blast-radius-3.svg" /> }}
+@diagram(name="blast-radius-3.svg")
 </figure>
 
 Now things have gotten a little knottier. If you add a feature to the order repository, it may not be obvious that it affects the User service, for example. The blast radius of each service has gotten large as more lines of communication were opened between them.
@@ -77,7 +77,7 @@ public class UserService(
 One of these things is not like the others! By injecting an `IProductService` instance into the `UserService` class, a dependency arrow has been introduced which does not go down to the layer below. Now there are services at the same layer of the app that depend on each other. Which can wind up looking like this:
 
 <figure class="diagram">
-{{ <diagram name="blast-radius-4.svg" /> }}
+@diagram(name="blast-radius-4.svg")
 </figure>
 
 Now what we've got is a ball of mud. The dependency chain no longer flows "downhill" from one layer to the next (note how [Mermaid](https://mermaid.js.org/intro/getting-started.html) can no longer lay the layers out in neat rows). There's even a circular dependency between the User service and the Order service!

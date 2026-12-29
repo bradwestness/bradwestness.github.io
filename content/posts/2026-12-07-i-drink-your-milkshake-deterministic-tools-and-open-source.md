@@ -99,7 +99,7 @@ Static analysis won't catch everything, of course. Running Faultline against unm
 
 One of the more fun parts of the last week has been watching Ferrous and Faultline start feeding into each other.
 
-{{ <figure filename="ferrous-faultline-spiderman-meme.jpg" alt="The classic 1967 Spider-Man pointing at Spider-Man meme, with the left Spider-Man labeled FERROUS and the right Spider-Man labeled FAULTLINE." description="Ferrous analyzing Faultline's simulator while Faultline analyzes and simulates Ferrous's concurrency primitives." /> }}
+@figure(filename="ferrous-faultline-spiderman-meme.jpg", alt="The classic 1967 Spider-Man pointing at Spider-Man meme, with the left Spider-Man labeled FERROUS and the right Spider-Man labeled FAULTLINE.", description="Ferrous analyzing Faultline's simulator while Faultline analyzes and simulates Ferrous's concurrency primitives.")
 
 At build time, the two repos cross-dogfood each other with `PrivateAssets="all"` so no runtime dependency leaks to consumers. Faultline builds its `src/` libraries with `Ferrous.Analyzers` (and generates its API docs with `dotnet fe doc`), while Ferrous builds its `src/` libraries with `Faultline.Analyzers` to keep its primitives free of determinism escapes.
 
