@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TERRANE_VERSION: "latest"
+  TERRANE_VERSION: ""
 
 jobs:
   build:
@@ -35,12 +35,9 @@ jobs:
 
       - name: Install Terrane
         run: |
-          if [ "${TERRANE_VERSION}" = "latest" ]; then
-            curl -fsSL https://terrane.westness.cc/install.sh | sh
-          else
-            curl -fsSL https://terrane.westness.cc/install.sh | sh -s -- --version "${TERRANE_VERSION}"
-          fi
+          curl -fsSL https://raw.githubusercontent.com/bradwestness/terrane/main/install.sh | sh
           echo "$HOME/.terrane/bin" >> "$GITHUB_PATH"
+          "$HOME/.terrane/bin/terrane" --version
 
       - name: Cache Slipform build & WebP image variants
         uses: actions/cache@v4
