@@ -510,6 +510,26 @@ body > footer.site-footer {
     margin: 0;
 }
 
+.site-footer .footer-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.site-footer .footer-credit a {
+    color: var(--pico-muted-color);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--pico-muted-color) 45%, transparent);
+    text-underline-offset: 2px;
+}
+
+.site-footer .footer-credit a:hover {
+    color: var(--pico-primary);
+    text-decoration-color: var(--pico-primary);
+}
+
 @media (max-width: 639px) {
     .site-footer .container {
         flex-direction: column;
@@ -888,6 +908,7 @@ article.about > header {
 .post-content h3 { font-size: 1.35rem; }
 .post-content h4 { font-size: 1.15rem; }
 
+.post-content .heading-anchor,
 .post-content .zola-anchor {
     display: inline-flex;
     align-items: center;
@@ -901,17 +922,22 @@ article.about > header {
     transition: opacity 0.15s ease, color 0.15s ease;
 }
 
+.post-content .heading-anchor svg,
 .post-content .zola-anchor .zola-anchor-icon {
     width: 0.72em;
     height: 0.72em;
     vertical-align: 0;
 }
 
+.post-content :is(h2, h3, h4, h5, h6):hover .heading-anchor,
+.post-content :is(h2, h3, h4, h5, h6):focus-within .heading-anchor,
 .post-content :is(h2, h3, h4, h5, h6):hover .zola-anchor,
 .post-content :is(h2, h3, h4, h5, h6):focus-within .zola-anchor {
     opacity: 0.7;
 }
 
+.post-content .heading-anchor:hover,
+.post-content .heading-anchor:focus-visible,
 .post-content .zola-anchor:hover,
 .post-content .zola-anchor:focus-visible {
     opacity: 1;
@@ -1044,10 +1070,21 @@ article.about > header {
     font-size: 0.95em;
 }
 
-/* Code: Zola (giallo) emits light-dark() inline tokens; the site owns frame & background. */
+/* Code: Slipform build-time syntax highlighting (.tok-*) mapped to Brewers light/dark tokens. */
 .post-content .code-block {
     position: relative;
 }
+
+.tok-kw { color: var(--syn-keyword); font-weight: 600; }
+.tok-ct { color: var(--syn-attr); }
+.tok-ty { color: var(--syn-type); }
+.tok-fn { color: var(--syn-func); }
+.tok-str { color: var(--syn-string); }
+.tok-num { color: var(--syn-number); }
+.tok-op { color: var(--syn-op); }
+.tok-cm { color: var(--syn-comment); font-style: italic; }
+.tok-err { color: var(--syn-del); }
+.tok-pun { color: var(--syn-op); }
 
 .post-content pre {
     margin: 0 0 var(--pico-typography-spacing-vertical);

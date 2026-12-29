@@ -1,0 +1,21 @@
+<!-- @params seo_html: raw, year: bytes, body_html: raw -->
+@extends('layouts/base.trn.html')
+@slot('seo')@raw(seo_html)@endslot
+@slot('nav_about') aria-current="page"@endslot
+@slot('year'){{ year }}@endslot
+@slot('content')
+<article class="about">
+    <header class="page-header about-header">
+        <img src="/content/images/caricature.jpg" alt="A caricature of Brad Westness wearing glasses and smiling." width="160" height="160" />
+        <div>
+            <h1>About</h1>
+            <p class="lead">Wisconsinite, Software architect, Brewers baseball fan, he/him</p>
+            @include('partials/social_links.trn.html')
+        </div>
+    </header>
+
+    <div class="page-content">
+        @raw(body_html)
+    </div>
+</article>
+@endslot

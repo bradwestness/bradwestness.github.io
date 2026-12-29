@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ZOLA_VERSION: "0.23.6"
+  TERRANE_VERSION: "latest"
 
 jobs:
   build:
@@ -30,46 +30,37 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Install Zola
+      - name: Install Z3 solver
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq z3
+
+      - name: Install Terrane
         run: |
-          curl -fsSL "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
-            | tar -xz -C /usr/local/bin
+          if [ "${TERRANE_VERSION}" = "latest" ]; then
+            curl -fsSL https://terrane.westness.cc/install.sh | sh
+          else
+            curl -fsSL https://terrane.westness.cc/install.sh | sh -s -- --version "${TERRANE_VERSION}"
+          fi
+          echo "$HOME/.terrane/bin" >> "$GITHUB_PATH"
 
-      - name: Exclude future-dated posts
+      - name: Cache Slipform build & WebP image variants
+        uses: actions/cache@v4
+        with:
+          path: |
+            .terrane/cache
+            static/processed_images
+          key: slipform-${{ runner.os }}-${{ hashFiles('static/content/images/**') }}
+          restore-keys: |
+            slipform-${{ runner.os }}-
+
+      - name: Verify, test & build with Slipform
         run: |
-          python3 - <<'EOF'
-          import datetime, glob, os, re, tomllib
-          from zoneinfo import ZoneInfo
-
-          tz = ZoneInfo("America/Chicago")
-          now = datetime.datetime.now(tz)
-          today = now.date()
-
-          for path in sorted(glob.glob("content/posts/*.md")):
-              if os.path.basename(path) == "_index.md":
-                  continue
-              text = open(path, encoding="utf-8").read()
-              m = re.match(r"^\+\+\+\s*\n(.*?)\n\+\+\+", text, re.S)
-              if not m:
-                  continue
-              fm = tomllib.loads(m.group(1))
-              d = fm.get("date")
-              if isinstance(d, datetime.datetime):
-                  if d.tzinfo is None:
-                      d = d.replace(tzinfo=tz)
-                  is_future = d > now
-              elif isinstance(d, datetime.date):
-                  is_future = d > today
-              else:
-                  is_future = False
-
-              if is_future:
-                  print(f"Skipping future-dated post ({d}): {path}")
-                  os.remove(path)
-          EOF
-
-      - name: Build with Zola
-        run: zola build
+          terrane verify .
+          terrane test .
+          mkdir -p public/wasm .terrane
+          terrane build client -o public/wasm/site.wasm
+          terrane build . --native -o .terrane/brad-blog
+          TODAY="$(TZ=America/Chicago date +%Y-%m-%d)"
+          ./.terrane/brad-blog --out public --today "$TODAY"
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5

@@ -1,0 +1,12 @@
+<!-- @params updated_iso: bytes, entries_xml: raw -->
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Brad Westness</title>
+    <subtitle>Wisconsinite, Software architect, Brewers baseball fan, he/him</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://brad.westness.cc/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://brad.westness.cc"/>
+    <generator uri="https://terrane.westness.cc/docs/Slipform.html">Slipform</generator>
+    <updated>{{ updated_iso }}</updated>
+    <id>https://brad.westness.cc/atom.xml</id>
+@raw(entries_xml)
+</feed>
