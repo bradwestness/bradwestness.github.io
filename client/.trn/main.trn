@@ -4,7 +4,7 @@
   (use std/alloc/str_buf as sb)
   (use ext/browser/js as js)
   (use ext/browser/dom as dom)
-  (use ext/browser/storage as st)
+  (use ext/browser/ux as ux)
   (use ext/browser/device as dev)
 
   (fn bytes_eq
@@ -48,98 +48,6 @@
       (let out (call sb::str_buf_finish b))
       (if (lt (len out) 14) (then (ret "scaleX(0.0000)")))
       (ret out)))
-
-  (fn system_theme
-    (params)
-    (eff alloc dom)
-    (ret bytes)
-    (body
-      (let mq (call js::call1_str js::JS_WIN "matchMedia" "(prefers-color-scheme: dark)"))
-      (let is_dark (select (gt mq 0) (call js::get_bool mq "matches") false))
-      (do (call js::drop mq))
-      (ret (select is_dark "dark" "light"))))
-
-  (fn root_theme_attr
-    (params)
-    (eff alloc dom)
-    (ret bytes)
-    (body
-      (let root (call js::get js::JS_DOC "documentElement"))
-      (let attr (call js::to_str_drop (call js::call1_str root "getAttribute" "data-theme")))
-      (do (call js::drop root))
-      (if (or (call bytes_eq attr "dark") (call bytes_eq attr "light")) (then (ret attr)))
-      (ret "")))
-
-  (fn sync_theme_ui
-    (params)
-    (eff alloc dom)
-    (ret unit)
-    (body
-      (let btn (call js::query_el "#theme-toggle"))
-      (if (le btn 0) (then (ret unit)))
-      (let ovr (call root_theme_attr))
-      (let sys (call system_theme))
-      (let eff_t (select (gt (len ovr) 0) ovr sys))
-      (let next (select (call bytes_eq eff_t "dark") "light" "dark"))
-      (let b (call sb::str_buf_new 64))
-      (do (call sb::str_buf_push_bytes b "Switch to "))
-      (do (call sb::str_buf_push_bytes b next))
-      (do (call sb::str_buf_push_bytes b " mode"))
-      (if (and (gt (len ovr) 0) (call bytes_eq next sys))
-        (then (do (call sb::str_buf_push_bytes b " (follow system)"))))
-      (let lbl (call sb::str_buf_finish b))
-      (do (call js::drop (call js::call2_str btn "setAttribute" "aria-label" lbl)))
-      (do (call js::drop (call js::call2_str btn "setAttribute" "title" lbl)))
-      (do (call js::drop (call js::call2_str btn "setAttribute" "aria-pressed" (select (gt (len ovr) 0) "true" "false"))))
-      (do (call js::drop btn))
-      (ret unit)))
-
-  (fn mount_theme_toggle
-    (params)
-    (eff alloc dom)
-    (ret unit)
-    (body
-      (let btn (call js::query_el "#theme-toggle"))
-      (if (gt btn 0)
-        (then
-          (let on_click (lambda js::JsHandler
-                          (cap)
-                          (params (val _e i64) (val _u i64))
-                          (let ovr (call root_theme_attr))
-                          (let sys (call system_theme))
-                          (let eff_t (select (gt (len ovr) 0) ovr sys))
-                          (let target (select (call bytes_eq eff_t "dark") "light" "dark"))
-                          (let root (call js::get js::JS_DOC "documentElement"))
-                          (if (call bytes_eq target sys)
-                            (then
-                              (do (call js::drop (call js::call1_str root "removeAttribute" "data-theme")))
-                              (do (call st::local_remove "theme")))
-                            (else
-                              (do (call js::drop (call js::call2_str root "setAttribute" "data-theme" target)))
-                              (let _ok (call st::local_set "theme" target))))
-                          (do (call js::drop root))
-                          (do (call sync_theme_ui))
-                          (ret 0)))
-          (do (call js::on_event btn "click" on_click))
-          (do (call js::drop btn))))
-      (let mq (call js::call1_str js::JS_WIN "matchMedia" "(prefers-color-scheme: dark)"))
-      (if (gt mq 0)
-        (then
-          (let on_sys (lambda js::JsHandler
-                        (cap)
-                        (params (val _e i64) (val _u i64))
-                        (let saved (call st::local_get "theme"))
-                        (if (and (not (call bytes_eq saved "dark")) (not (call bytes_eq saved "light")))
-                          (then
-                            (let root (call js::get js::JS_DOC "documentElement"))
-                            (do (call js::drop (call js::call1_str root "removeAttribute" "data-theme")))
-                            (do (call js::drop root))))
-                        (do (call sync_theme_ui))
-                        (ret 0)))
-          (do (call js::on_event mq "change" on_sys))
-          (do (call js::drop mq))))
-      (do (call sync_theme_ui))
-      (ret unit)))
 
   (fn update_reading_progress
     (params)
@@ -279,7 +187,7 @@
     (eff alloc dom)
     (ret unit)
     (body
-      (do (call mount_theme_toggle))
+      (do (call ux::mount_theme_toggle "#theme-toggle" "theme" true))
       (do (call mount_reading_progress))
       (do (call mount_copy_buttons))
       (ret unit)))
