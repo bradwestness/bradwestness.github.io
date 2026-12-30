@@ -1059,15 +1059,122 @@ article.about > header {
     border: 0;
 }
 
-/* Callouts (e.g. "Historical note" boxes) */
+/* Callouts (legacy "Historical note" boxes + Slipform 1.1 GFM callouts) */
 .callout {
+    --callout-accent: var(--site-accent);
     margin-bottom: var(--pico-typography-spacing-vertical);
     padding: 1rem 1.25rem;
-    border: 1px solid color-mix(in srgb, var(--site-accent) 40%, transparent);
+    border: 1px solid color-mix(in srgb, var(--callout-accent) 40%, transparent);
     border-left-width: 4px;
     border-radius: var(--site-radius-sm);
-    background: color-mix(in srgb, var(--site-accent) 10%, transparent);
+    background: color-mix(in srgb, var(--callout-accent) 10%, transparent);
     font-size: 0.95em;
+}
+
+aside.callout {
+    margin-inline: 0;
+}
+
+aside.callout > :last-child {
+    margin-bottom: 0;
+}
+
+.callout-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.45rem;
+    color: var(--callout-accent);
+    font-family: var(--site-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.callout-title svg {
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+}
+
+.callout-note { --callout-accent: var(--pico-primary); }
+.callout-tip { --callout-accent: var(--syn-string); }
+.callout-important { --callout-accent: var(--syn-attr); }
+.callout-warning { --callout-accent: var(--site-accent-text); }
+.callout-caution { --callout-accent: var(--syn-del); }
+
+/* Slipform 1.1 GFM task lists, strikethrough & footnotes */
+.post-content del {
+    color: var(--pico-muted-color);
+    text-decoration-thickness: 1.5px;
+}
+
+.post-content ul:has(> li.task-item) {
+    padding-left: 0.25rem;
+}
+
+.post-content li.task-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    list-style: none;
+}
+
+.post-content li.task-item input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    transform: translateY(0.12rem);
+    accent-color: var(--pico-primary);
+    pointer-events: none;
+}
+
+.post-content sup.footnote-ref {
+    font-family: var(--site-mono);
+    font-size: 0.72em;
+    line-height: 0;
+}
+
+.post-content sup.footnote-ref a {
+    padding: 0 0.15em;
+    text-decoration: none;
+    scroll-margin-top: 5rem;
+}
+
+.post-content sup.footnote-ref a:hover {
+    text-decoration: underline;
+}
+
+.post-content section.footnotes {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--pico-muted-border-color);
+    color: var(--pico-muted-color);
+    font-size: 0.9rem;
+}
+
+.post-content section.footnotes ol {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.post-content section.footnotes li {
+    scroll-margin-top: 5rem;
+}
+
+.post-content a.footnote-backref {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.3rem;
+    color: var(--pico-primary);
+    vertical-align: -0.1em;
+    text-decoration: none;
+}
+
+.post-content a.footnote-backref:hover {
+    color: var(--pico-primary-hover);
 }
 
 /* Code: Slipform build-time syntax highlighting (.tok-*) mapped to Brewers light/dark tokens. */

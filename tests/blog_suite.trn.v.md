@@ -22,11 +22,20 @@ blog/markdown rendering with blog chrome and XSS safety.
 
 ### `test_render_helpers() -> bool`
 
-Verifies SEO metadata + JSON-LD rendering, featured/grid post cards, multi-page pagination,
-category tags, previous/next post navigation, Atom 1.0 XML entry escaping, and `sitemap.xml`.
+Verifies SEO metadata (`ext/slipform/feed::blog_og_meta` without duplicated canonical/OG/Twitter
+tags) + JSON-LD rendering, featured/grid post cards, multi-page pagination
+(`ext/slipform/feed::paginate`), category tags, previous/next post navigation, Atom 1.0 XML entry
+escaping, and `sitemap.xml`.
+
+### `test_feeds_and_link_audit() -> bool`
+
+Verifies RSS 2.0 feed serialization (`ext/slipform/feed::{feed_item_row, rss_feed_xml}`),
+`ext/slipform/feed::paginate` bounds, HTML `id="..."` extraction (`extract_html_ids`), and
+`ext/slipform/site_index::ssg_check_links` (clean vs broken internal links and `#anchor`s).
 
 ### `test_blog_markdown_and_dates() -> bool`
 
-Verifies Slipform blog Markdown rendering (`flags = 7`: trusted `<figure>` HTML, `<script>` and
-`<ArtistDto>` escaping, C# `.tok-kw` syntax highlighting, `.code-block` + `.table-wrapper`,
-Lucide `.heading-anchor`) and ISO date formatting/gating.
+Verifies Slipform 1.1 blog Markdown rendering (`flags = 7`: trusted `<figure>` HTML, `<script>`
+and `<ArtistDto>` escaping, C# `.tok-kw` syntax highlighting, `.code-block` + `.table-wrapper`,
+Lucide `.heading-anchor`, GFM callouts, footnotes, task lists, and `<del>`) and ISO date
+formatting/gating.

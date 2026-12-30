@@ -16,19 +16,17 @@ Source for [brad.westness.cc](https://brad.westness.cc), built 100% in pure [Ter
 terrane verify .
 terrane test .
 
-# Build the browser Wasm UI controller (~9 KB) and native Slipform site generator (~360 KB)
+# Build the browser Wasm UI controller (~9 KB) and native Slipform site generator
 mkdir -p public/wasm .terrane
 terrane build client -o public/wasm/site.wasm
 terrane build . --native -o .terrane/brad-blog
 
 # Build the production site into public/ (respecting today's Central Time date)
+# Emits atom.xml, rss.xml, sitemap.xml, and audits all internal links & #anchors
 ./.terrane/brad-blog --out public --today "$(TZ=America/Chicago date +%Y-%m-%d)"
 
-# Preview drafts and future-dated posts locally
-./.terrane/brad-blog --out public --include-future --drafts
-
-# Serve public/ locally (any static file server works)
-python3 -m http.server 1111 -d public
+# Preview drafts and future-dated posts locally with Slipform's zero-Node live-reload server
+./.terrane/brad-blog --out public --include-future --drafts --skip-images --serve --port 8080
 ```
 
 ## Writing Posts
@@ -68,6 +66,13 @@ Posts support Tarmac-style `@directive(...)` components expanded natively at bui
   @diagram(name="blast-radius-1.svg")
   ```
 
+### Slipform 1.1 Features
+
+- **GFM Callouts, Footnotes, Task Lists & Strikethrough:** Posts support GitHub-style callouts (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`), footnotes (`[^1]` / `[^1]: ...`), task lists (`- [x]` / `- [ ]`), and `~~strikethrough~~`, styled in `static/content/site.css` for both Brewers light and dark themes.
+- **Syndication Feeds (`atom.xml` & `rss.xml`):** Builds emit both RFC 4287 `atom.xml` and RSS 2.0 `rss.xml` (via `ext/slipform/feed`), linked in `<head>` for feed readers.
+- **Internal Link & Anchor Auditing:** Every build runs `ext/slipform/site_index::ssg_check_links` across all generated pages and `#anchor` IDs, failing the build if any internal link or fragment is broken.
+- **Zero-Node Live-Reload Preview (`--serve`):** Pass `--serve` (and optional `--port <N>`, default `8080`) to build and immediately preview the site on `http://127.0.0.1:<port>/` with clean URLs and live reload via `ext/slipform/serve`.
+
 ### Drafts & Scheduled Posts
 
 - Add `draft = true` to front matter to keep a post out of production builds (`--drafts` previews it locally).
@@ -77,7 +82,7 @@ Posts support Tarmac-style `@directive(...)` components expanded natively at bui
 
 ```text
 ├── _plate.trn.v.md              # Terrane Plate manifest & capability ceilings
-├── main.trn.v.md                # Slipform SSG CLI entrypoint (routes, pagination, Atom, sitemap)
+├── main.trn.v.md                # Slipform SSG CLI entrypoint (routes, pagination, Atom/RSS, link audit, --serve)
 ├── media.trn.v.md               # Pure-Terrane ext/image WebP pipeline & shortcode expander
 ├── render.trn.v.md              # Pure SEO, JSON-LD, post card, pagination & Atom renderers
 ├── client/                      # Pure-Terrane browser Wasm UI controller (Only: alloc, dom)
