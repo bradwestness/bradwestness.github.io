@@ -11,7 +11,7 @@ categories = ["Software", "AI", "Home Lab", "DIY"]
 image = "content/images/sidecar-fast-model.jpg"
 image_alt = "A street-racing motorcycle with an integrated sidecar, in the manner of the Sidehackers from Mystery Science Theater 3000."
 +++
-Last time in this series, I talked about [configuring my home lab to run on two GPUs](/2026/09/07/two-gpus-and-a-bigger-context-window/), which itself followed [part one](2026/08/26/running-qwen3-coder-next-on-bazzite/) of configuring the home lab. This time I didn't add a second GPU,b ut a second local model: a small, fast "classifier" model next to the main server, doing the small, fast tasks the large model is the wrong fit for.
+Last time in this series, I talked about [configuring my home lab to run on two GPUs](/2026/09/07/two-gpus-and-a-bigger-context-window/), which itself followed [part one](/2026/08/26/running-qwen3-coder-next-on-bazzite/) of configuring the home lab. This time I didn't add a second GPU,b ut a second local model: a small, fast "classifier" model next to the main server, doing the small, fast tasks the large model is the wrong fit for.
 
 ## What the Fast Model Does
 

@@ -1,7 +1,8 @@
 # brad_blog/render
 
-Pure, Z3-verified (`Only: alloc`) HTML, SEO, Schema.org JSON-LD, pagination, post-navigation,
-Atom 1.0 entry, and `sitemap.xml` renderers for `brad.westness.cc`.
+Pure, Z3-verified (`Only: alloc`) HTML, SEO (`ext/slipform/feed::blog_og_meta`), Schema.org
+JSON-LD, pagination (`ext/slipform/feed::paginate`), post-navigation, Atom 1.0 entry,
+`sitemap.xml`, and HTML anchor extractor helpers for `brad.westness.cc`.
 
 ## Permissions
 - Only: `alloc`
@@ -78,3 +79,15 @@ Renders one XML-escaped Atom 1.0 `<entry>` element.
 Renders a complete `sitemap.xml` document from newline-delimited canonical URLs.
 
 - Returns `len(result) >= 32`
+
+### `extract_html_ids(page_slug: bytes, html: bytes) -> bytes`
+
+Scans rendered HTML for `id="..."` attributes and emits tab-delimited `<page_slug>\t<id>\n` rows
+suitable for `ext/slipform/site_index::ssg_check_links`.
+
+- Returns `len(result) >= 0`
+
+| page_slug | html | returns |
+| --- | --- | --- |
+| "about" | "<main id=\"content\"><h2 id=\"bio\">Bio</h2></main>" | "about\tcontent\nabout\tbio\n" |
+| "about" | "<p data-id=\"skip\">No ids</p>" | "" |

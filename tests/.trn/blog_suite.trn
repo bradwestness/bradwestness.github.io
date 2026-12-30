@@ -1,8 +1,10 @@
-; Native unit test suite for `brad_blog/render` and `ext/slipform/{markdown,blog}`.
+; Native unit test suite for `brad_blog/render` and `ext/slipform/{markdown,blog,feed,site_index}`.
 (module brad_blog/tests/blog_suite
   (use std/text/str as tstr)
   (use ext/slipform/markdown as md)
   (use ext/slipform/blog as bg)
+  (use ext/slipform/feed as fd)
+  (use ext/slipform/site_index as si)
   (use brad_blog/render as ren)
 
   (fn test_render_helpers
@@ -13,7 +15,16 @@
       (let seo (call ren::render_seo_html "Hello | Brad" "A & B" "https://brad.westness.cc/hi/" true "https://brad.westness.cc/og.png" "Alt" false "2025-07-04" "{\"@type\":\"BlogPosting\"}"))
       (if (not (call tstr::contains seo "<title>Hello | Brad</title>")) (then (ret false)))
       (if (not (call tstr::contains seo "A &amp; B")) (then (ret false)))
+      (if (not (call tstr::contains seo "<link rel=\"canonical\" href=\"https://brad.westness.cc/hi/\">")) (then (ret false)))
+      (if (not (call tstr::contains seo "og:locale\" content=\"en_US\"")) (then (ret false)))
+      (if (not (call tstr::contains seo "og:image:alt\" content=\"Alt\"")) (then (ret false)))
+      (if (not (call tstr::contains seo "twitter:image:alt\" content=\"Alt\"")) (then (ret false)))
       (if (not (call tstr::contains seo "article:published_time\" content=\"2025-07-04T00:00:00Z\"")) (then (ret false)))
+      ; Confirm blog_og_meta tags are not duplicated.
+      (let p1 (call tstr::index_of seo "rel=\"canonical\""))
+      (if (lt p1 0) (then (ret false)))
+      (let tail_seo (subslice_bytes seo (add p1 15) (sub (len seo) (add p1 15))))
+      (if (call tstr::contains tail_seo "rel=\"canonical\"") (then (ret false)))
       (let card (call ren::render_post_card "/hi/" "Hello" "2025-07-04" 3 "Summary" "" "Rust" true))
       (if (not (call tstr::contains card "article class=\"post-card featured\"")) (then (ret false)))
       (if (not (call tstr::contains card "Keep reading")) (then (ret false)))
@@ -35,17 +46,45 @@
       (if (not (call tstr::contains sm "<loc>https://brad.westness.cc/about/</loc>")) (then (ret false)))
       (ret true)))
 
+  (fn test_feeds_and_link_audit
+    (params)
+    (eff alloc)
+    (ret bool)
+    (body
+      (let pinfo (call fd::paginate 15 2 7))
+      (if (or (ne (get pinfo total_pages) 3) (ne (get pinfo start_idx) 7) (ne (get pinfo end_idx) 14)) (then (ret false)))
+      (let row (call fd::feed_item_row "A & B" "https://brad.westness.cc/hi/" "2025-07-04" "Summary" "Brad Westness"))
+      (let rss (call fd::rss_feed_xml "Brad Westness" "https://brad.westness.cc/" "Desc" row))
+      (if (not (call tstr::contains rss "<rss version=\"2.0\">")) (then (ret false)))
+      (if (not (call tstr::contains rss "<title>A &amp; B</title>")) (then (ret false)))
+      (if (not (call tstr::contains rss "<pubDate>04 Jul 2025 00:00:00 GMT</pubDate>")) (then (ret false)))
+      (let html_ok "<main id=\"content\"><h2 id=\"bio\">Bio</h2><a href=\"#bio\">Self</a><a href=\"/\">Home</a></main>")
+      (let ids (call ren::extract_html_ids "about" html_ok))
+      (if (not (call tstr::contains ids "about\tcontent\n")) (then (ret false)))
+      (if (not (call tstr::contains ids "about\tbio\n")) (then (ret false)))
+      (let ok_chk (call si::ssg_check_links "about" html_ok "Home\nabout\n" ids))
+      (if (ne (len ok_chk) 0) (then (ret false)))
+      (let bad_chk (call si::ssg_check_links "about" "<a href=\"/nope/\">Bad</a><a href=\"#missing\">Bad2</a>" "Home\nabout\n" ids))
+      (if (not (call tstr::contains bad_chk "broken link '/nope/'")) (then (ret false)))
+      (if (not (call tstr::contains bad_chk "broken link '#missing'")) (then (ret false)))
+      (ret true)))
+
   (fn test_blog_markdown_and_dates
     (params)
     (eff alloc)
     (ret bool)
     (body
-      (let doc "+++\ntitle = \"Demo\"\ndate = 2026-04-02\n+++\n## Section\n\nGeneric <ArtistDto> and <script>x</script>.\n\n<figure class=\"figure\"><img src=\"/a.webp\" alt=\"ok\" /></figure>\n\n```csharp\npublic class Demo {}\n```\n")
+      (let doc "+++\ntitle = \"Demo\"\ndate = 2026-04-02\n+++\n## Section\n\nGeneric <ArtistDto>, ~~old~~, and <script>x</script>[^1].\n\n> [!TIP]\n> Use Slipform 1.1.\n\n- [x] Shipped\n- [ ] Next\n\n<figure class=\"figure\"><img src=\"/a.webp\" alt=\"ok\" /></figure>\n\n```csharp\npublic class Demo {}\n```\n\n[^1]: Footnote body.\n")
       (let rec (call md::md_render_doc_ex doc "" "" 7))
       (let html (call md::md_record_field rec 3))
       (if (not (call tstr::contains html "class=\"heading-anchor\"")) (then (ret false)))
       (if (not (call tstr::contains html "&lt;ArtistDto&gt;")) (then (ret false)))
       (if (not (call tstr::contains html "&lt;script&gt;")) (then (ret false)))
+      (if (not (call tstr::contains html "<del>old</del>")) (then (ret false)))
+      (if (not (call tstr::contains html "aside class=\"callout callout-tip\"")) (then (ret false)))
+      (if (not (call tstr::contains html "class=\"task-item\"")) (then (ret false)))
+      (if (not (call tstr::contains html "class=\"footnote-ref\"")) (then (ret false)))
+      (if (not (call tstr::contains html "section class=\"footnotes\"")) (then (ret false)))
       (if (not (call tstr::contains html "<figure class=\"figure\">")) (then (ret false)))
       (if (not (call tstr::contains html "<span class=\"tok-kw\">public</span>")) (then (ret false)))
       (if (not (call bg::blog_date_is_after "2026-06-01" "2026-04-17")) (then (ret false)))
