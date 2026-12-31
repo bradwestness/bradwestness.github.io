@@ -1,0 +1,10 @@
+<!-- @params entry: AtomEntry -->
+    <entry xml:lang="en">
+        <title>{{ entry.title }}</title>
+        <published>{{ entry.date_rfc3339 }}</published>
+        <updated>{{ entry.date_rfc3339 }}</updated>
+        <author><name>Brad Westness</name></author>
+        <link rel="alternate" type="text/html" href="{{ entry.url }}"/>
+        <id>{{ entry.url }}</id>
+        <content type="html">{{ entry.body_html }}</content>
+    </entry>

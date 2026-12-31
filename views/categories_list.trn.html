@@ -1,8 +1,8 @@
-<!-- @params seo_html: raw, year: bytes, jump_html: raw, groups_html: raw -->
+<!-- @params seo_html: raw, year: bytes, categories: CategorySummary[], groups_html: raw -->
 @extends('layouts/base.trn.html')
 @slot('seo')@raw(seo_html)@endslot
 @slot('nav_categories') aria-current="page"@endslot
-@slot('year'){{ year }}@endslot
+@slot('year'){{ default(year, '2026') }}@endslot
 @slot('content')
 <header class="page-header">
     <h1>Categories</h1>
@@ -10,7 +10,11 @@
 </header>
 
 <nav class="jump-list" aria-label="Jump to category">
-@raw(jump_html)
+@each (cat in categories)
+    <a class="tag" href="#{{ cat.slug }}">{{ cat.name }} <small>{{ cat.count }}</small></a>
+@empty
+    <span>No categories yet.</span>
+@endeach
 </nav>
 
 @raw(groups_html)

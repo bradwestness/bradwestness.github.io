@@ -1,0 +1,15 @@
+<!-- @params card: PostCard -->
+    <article class="post-card@if (card.featured) featured@endif" itemscope itemtype="http://schema.org/BlogPosting">
+        <a class="post-card-image" href="{{ card.path }}" tabindex="-1" aria-hidden="true">@if (len(card.hero_html) > 0)@raw(card.hero_html)@else<span class="placeholder">{{ default(card.first_cat, 'Blog') }}</span>@endif</a>
+        <div class="post-card-body">
+            <p class="post-meta"><time datetime="{{ card.date_rfc3339 }}">{{ card.date_short }}</time> <span aria-hidden="true">&middot;</span> <span>{{ card.read_mins }} min read</span></p>
+@if (card.featured)
+            <p class="eyebrow">Latest post</p>
+@endif
+            <h2 itemprop="name" class="post-card-title"><a href="{{ card.path }}">{{ card.title }}</a></h2>
+            <p itemprop="description" class="post-card-excerpt">{{ card.excerpt }}</p>
+@if (card.featured)
+            <a class="read-more" href="{{ card.path }}" aria-hidden="true" tabindex="-1"><span>Keep reading</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+@endif
+        </div>
+    </article>

@@ -1,12 +1,16 @@
-<!-- @params seo_html: raw, year: bytes, aria_label: bytes, cards_html: raw, pagination_html: raw -->
+<!-- @params seo_html: raw, year: bytes, aria_label: bytes, cards: PostCard[], pagination_html: raw -->
 @extends('layouts/base.trn.html')
 @slot('seo')@raw(seo_html)@endslot
 @slot('nav_home') aria-current="page"@endslot
 @slot('main_class') wide@endslot
-@slot('year'){{ year }}@endslot
+@slot('year'){{ default(year, '2026') }}@endslot
 @slot('content')
-<section class="post-list" itemscope itemtype="http://schema.org/Blog" aria-label="{{ aria_label }}">
-@raw(cards_html)
+<section class="post-list" itemscope itemtype="http://schema.org/Blog" aria-label="{{ default(aria_label, 'Latest posts') }}">
+@each (card in cards)
+@include('partials/post_card.trn.html')
+@empty
+    <p class="lead">No posts published yet.</p>
+@endeach
 </section>
 @raw(pagination_html)
 @endslot

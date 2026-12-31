@@ -66,8 +66,9 @@ Posts support Tarmac-style `@directive(...)` components expanded natively at bui
   @diagram(name="blast-radius-1.svg")
   ```
 
-### Slipform 1.1 Features
+### Slipform 1.2 Features
 
+- **Tarmac 1.2 Typed Templates:** All HTML & XML views (`views/*.trn.html`, `views/*.trn.xml`) use declarative `## Models` (`PostCard`, `IndexItem`, `CategorySummary`, `AtomEntry`), `@each ... @empty`, and `default(...)` with compile-time HTML/XML tag balance and XSS/URL safety.
 - **GFM Callouts, Footnotes, Task Lists & Strikethrough:** Posts support GitHub-style callouts (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`), footnotes (`[^1]` / `[^1]: ...`), task lists (`- [x]` / `- [ ]`), and `~~strikethrough~~`, styled in `static/content/site.css` for both Brewers light and dark themes.
 - **Syndication Feeds (`atom.xml` & `rss.xml`):** Builds emit both RFC 4287 `atom.xml` and RSS 2.0 `rss.xml` (via `ext/slipform/feed`), linked in `<head>` for feed readers.
 - **Internal Link & Anchor Auditing:** Every build runs `ext/slipform/site_index::ssg_check_links` across all generated pages and `#anchor` IDs, failing the build if any internal link or fragment is broken.

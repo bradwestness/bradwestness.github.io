@@ -13,7 +13,7 @@ blog/markdown rendering with blog chrome and XSS safety.
 - `brad_blog` (allow: `alloc`)
 
 ## Limits
-- Wasm size: <= 128 KB
+- Wasm size: <= 256 KB
 - Memory: <= 8 MB
 - Fuel: <= 50,000,000
 - Overflow: checked
@@ -23,9 +23,15 @@ blog/markdown rendering with blog chrome and XSS safety.
 ### `test_render_helpers() -> bool`
 
 Verifies SEO metadata (`ext/slipform/feed::blog_og_meta` without duplicated canonical/OG/Twitter
-tags) + JSON-LD rendering, featured/grid post cards, multi-page pagination
-(`ext/slipform/feed::paginate`), category tags, previous/next post navigation, Atom 1.0 XML entry
-escaping, and `sitemap.xml`.
+tags) + JSON-LD rendering, featured/grid post cards (including `default(card.first_cat, 'Blog')`
+fallback), multi-page pagination (`ext/slipform/feed::paginate`), category tags, previous/next post
+navigation, Atom 1.0 XML entry escaping, and `sitemap.xml`.
+
+### `test_tarmac_1_2_views() -> bool`
+
+Verifies Tarmac 1.2 typed `## Models` templates (`views/index`, `views/archive`,
+`views/categories_list`, `views/categories_single`, `views/atom`), `@each ... @empty` fallbacks,
+and `default(...)` expressions.
 
 ### `test_feeds_and_link_audit() -> bool`
 

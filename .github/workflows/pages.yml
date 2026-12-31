@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TERRANE_VERSION: "1.1.0"
+  TERRANE_VERSION: "1.2.0"
 
 jobs:
   build:

@@ -1,7 +1,7 @@
 <!-- @params seo_html: raw, year: bytes -->
 @extends('layouts/base.trn.html')
 @slot('seo')@raw(seo_html)@endslot
-@slot('year'){{ year }}@endslot
+@slot('year'){{ default(year, '2026') }}@endslot
 @slot('content')
 <section class="not-found">
     <h1>Not Found <span aria-hidden="true">:(</span></h1>

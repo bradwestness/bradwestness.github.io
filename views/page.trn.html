@@ -1,7 +1,7 @@
 <!-- @params seo_html: raw, year: bytes, tags_html: raw, title: bytes, date_rfc3339: bytes, date_human: bytes, read_mins: int, hero_html: raw, body_html: raw, nav_html: raw -->
 @extends('layouts/base.trn.html')
 @slot('seo')@raw(seo_html)@endslot
-@slot('year'){{ year }}@endslot
+@slot('year'){{ default(year, '2026') }}@endslot
 @slot('content')
 <article class="post">
     <header class="post-header">

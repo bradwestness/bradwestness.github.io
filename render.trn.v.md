@@ -2,7 +2,9 @@
 
 Pure, Z3-verified (`Only: alloc`) HTML, SEO (`ext/slipform/feed::blog_og_meta`), Schema.org
 JSON-LD, pagination (`ext/slipform/feed::paginate`), post-navigation, Atom 1.0 entry,
-`sitemap.xml`, and HTML anchor extractor helpers for `brad.westness.cc`.
+`sitemap.xml`, and HTML anchor extractor helpers for `brad.westness.cc`, backed by compile-time
+verified Tarmac 1.2 templates (`views/partials/{post_card,pagination,post_nav}.trn.html`,
+`views/partials/atom_entry.trn.xml`, and `views/sitemap.trn.xml`).
 
 ## Permissions
 - Only: `alloc`
