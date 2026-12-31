@@ -1,4 +1,4 @@
-<!-- @params updated_iso: bytes, entries_xml: raw -->
+<!-- @params updated_iso: bytes, entries: AtomEntry[] -->
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
     <title>Brad Westness</title>
@@ -8,5 +8,7 @@
     <generator uri="https://terrane.westness.cc/docs/Slipform.html">Slipform</generator>
     <updated>{{ updated_iso }}</updated>
     <id>https://brad.westness.cc/atom.xml</id>
-@raw(entries_xml)
+@each (entry in entries)
+@include('partials/atom_entry.trn.xml')
+@endeach
 </feed>

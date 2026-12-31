@@ -1,0 +1,11 @@
+<!-- @params prev_path: bytes, prev_title: bytes, next_path: bytes, next_title: bytes -->
+<nav class="post-nav" aria-label="Post navigation">
+@if (len(prev_path) > 0)
+            <a class="post-nav-link prev" href="{{ prev_path }}" rel="prev"><small><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> <span>Previous</span></small><span>{{ prev_title }}</span></a>
+@else
+            <span></span>
+@endif
+@if (len(next_path) > 0)
+            <a class="post-nav-link next" href="{{ next_path }}" rel="next"><small><span>Next</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></small><span>{{ next_title }}</span></a>
+@endif
+        </nav>

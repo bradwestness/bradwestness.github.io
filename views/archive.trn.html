@@ -1,8 +1,8 @@
-<!-- @params seo_html: raw, year: bytes, total_posts: int, jump_html: raw, groups_html: raw -->
+<!-- @params seo_html: raw, year: bytes, total_posts: int, years_nl: bytes, groups_html: raw -->
 @extends('layouts/base.trn.html')
 @slot('seo')@raw(seo_html)@endslot
 @slot('nav_archive') aria-current="page"@endslot
-@slot('year'){{ year }}@endslot
+@slot('year'){{ default(year, '2026') }}@endslot
 @slot('content')
 <header class="page-header">
     <h1>Archive</h1>
@@ -10,7 +10,11 @@
 </header>
 
 <nav class="jump-list" aria-label="Jump to year">
-@raw(jump_html)
+@each (yr in years_nl)
+    <a class="tag" href="#{{ yr }}">{{ yr }}</a>
+@empty
+    <span>No archive entries yet.</span>
+@endeach
 </nav>
 
 @raw(groups_html)

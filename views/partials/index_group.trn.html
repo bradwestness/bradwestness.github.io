@@ -1,0 +1,11 @@
+<!-- @params group_id: bytes, heading: bytes, count: int, items: IndexItem[] -->
+<section class="index-group">
+    <h2 id="{{ group_id }}">{{ heading }} <small>{{ count }}</small></h2>
+    <ul class="index-list">
+@each (item in items)
+        <li><time datetime="{{ item.date_rfc3339 }}">{{ item.date_label }}</time><a href="{{ item.path }}">{{ item.title }}</a></li>
+@empty
+        <li class="empty">No posts yet.</li>
+@endeach
+    </ul>
+</section>

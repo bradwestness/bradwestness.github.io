@@ -2,7 +2,7 @@
 @extends('layouts/base.trn.html')
 @slot('seo')@raw(seo_html)@endslot
 @slot('nav_about') aria-current="page"@endslot
-@slot('year'){{ year }}@endslot
+@slot('year'){{ default(year, '2026') }}@endslot
 @slot('content')
 <article class="about">
     <header class="page-header about-header">
